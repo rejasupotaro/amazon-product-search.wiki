@@ -1,6 +1,6 @@
 # Overview
 
-In this project, we are experimenting with the product search dataset provided introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from [here].
+In this project, we are experimenting with the product search dataset provided introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from [here](https://www.aicrowd.com/challenges/esci-challenge-for-improving-product-search/dataset_files).
 
 # Product Catalog
 
