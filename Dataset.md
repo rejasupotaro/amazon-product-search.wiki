@@ -4,6 +4,16 @@ In this project, we are experimenting with a product search dataset provided by 
 
 # Product Catalog
 
+| column               | dtype   |   nan_rate |   mean_length |
+|:---------------------|:--------|------------:|--------------:|
+| product_id           | object  | 0           |      10       |
+| product_title        | object  | 5.89864e-06 |      61.9468  |
+| product_description  | object  | 0.559306    |     154.465   |
+| product_bullet_point | object  | 0.260617    |     192.079   |
+| product_brand        | object  | 0.172243    |       8.21589 |
+| product_color_name   | object  | 0.545067    |       2.68352 |
+| product_locale       | object  | 0           |       2       |
+
 ## Title
 
 > Duduma 偏光 レンズ メンズスポーツサングラス 超軽量 UV400 紫外線をカット ／ 自転車／釣り／野球／テニス／ゴルフ／レース／ランニング／ドライブ T90 (ブラックマットフレーム/ブラックレンズ)
@@ -42,13 +52,23 @@ There are 41,730 unique colors.
 
 # Judgements
 
-## Degree of Relevance
+| column       | dtype   |   nan_rate |   mean_length |
+|:-------------|:--------|------------:|--------------:|
+| example_id   | int64   |           0 |        nan    |
+| query        | object  |           0 |         10.68 |
+| product_id   | object  |           0 |         10    |
+| query_locale | object  |           0 |          2    |
+| esci_label   | object  |           0 |          6.9  |
+
+## Query
+
+## ESCI Label
+
+### Degree of Relevance
 
 > The notion of binary relevance limits the customer experience. Specifically, classifying each product shown in response to a user query as being relevant or not typically yields detrimental results on user experience. For example, for the query “iPhone“, would an iPhone charger be relevant, irrelevant, or somewhere in between?
 
-## Noise in annotation
-
-## Label Distribution
+### Label Distribution
 
 The dataset contains many pairs labeled “exact“ as shown below.
 
@@ -59,3 +79,5 @@ I computed NDCG on the shuffled dataset and it was 0.7478.
 ![](https://user-images.githubusercontent.com/883148/198869106-c12ec5da-3236-4c81-9aa6-c4fdda7941ac.png)
 
 _"ウエストバッグ (NDCG: 0.9999)"_
+
+### Noise in annotation
