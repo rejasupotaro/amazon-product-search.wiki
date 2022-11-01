@@ -1,6 +1,6 @@
 # Overview
 
-In this project, we are experimenting with a product search dataset provided by Amazon. You can download the dataset from [here](https://www.aicrowd.com/challenges/esci-challenge-for-improving-product-search/dataset_files). [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) elaborates on the dataset.
+In this project, we are experimenting with the product search dataset provided introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from [here].
 
 # Product Catalog
 
@@ -72,11 +72,11 @@ There are 41,730 unique colors.
 
 The dataset contains many pairs labeled “exact“ as shown below.
 
-![](https://user-images.githubusercontent.com/883148/198867553-1f55c0b1-a48f-4c89-8a5c-6020d485cfc0.png)
+<img src="https://user-images.githubusercontent.com/883148/198867553-1f55c0b1-a48f-4c89-8a5c-6020d485cfc0.png" width="480">
 
 I computed NDCG on the shuffled dataset and it was 0.7478.
 
-![](https://user-images.githubusercontent.com/883148/198869106-c12ec5da-3236-4c81-9aa6-c4fdda7941ac.png)
+<img src="https://user-images.githubusercontent.com/883148/198869106-c12ec5da-3236-4c81-9aa6-c4fdda7941ac.png" width="480">
 
 _"ウエストバッグ (NDCG: 0.9999)"_
 
