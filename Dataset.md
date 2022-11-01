@@ -16,6 +16,11 @@ In this project, we are experimenting with the product search dataset provided i
 
 ## Title
 
+| product_id   |   product_title |   product_description |   product_bullet_point | product_brand      |   product_color_name | product_locale   |
+|:-------------|----------------:|----------------------:|-----------------------:|:-------------------|---------------------:|:-----------------|
+| B087P61VVL   |             nan |                   nan |                    nan | MINI-LOVE          |                  nan | jp               |
+| B082VPGY96   |             nan |                   nan |                    nan | メイドインたんたん |                  nan | jp               |
+
 > Duduma 偏光 レンズ メンズスポーツサングラス 超軽量 UV400 紫外線をカット ／ 自転車／釣り／野球／テニス／ゴルフ／レース／ランニング／ドライブ T90 (ブラックマットフレーム/ブラックレンズ)
 
 ## Description
