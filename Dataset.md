@@ -4,6 +4,30 @@ In this project, we are experimenting with a product search dataset provided by 
 
 # Product Catalog
 
+## Title
+
+## Description
+
+## Bullet Point
+
+## Brand
+
+There are 58,417 unique brands.
+
+- "ウォルト・ディズニー・ジャパン株式会社", "コナミ株式会社", ...
+- "プレイステーション", "かっぱえびせん", ...
+- "ソニー(SONY)", "SONY(ソニー)", 
+- "山善(YAMAZEN)", "SALONIA(サロニア)", "adidas(アディダス)", ...
+
+## Color
+
+There are 41,730 unique colors.
+
+- "黒", "黑", "黒色", "漆黒", "クロ", "くろ", "Black", "BLACK", "black", "ブラック", "メタルブラック", ...
+- "ブラック/ライトブルー", "赤、青、緑、黄", "色とりどり", "多様な色", ...
+- "ホワイト（APP連携・音声でコントロール・遠距離操作可）", "半袖-猫の顔-ホワイト", ...
+- "お買い得限定品", "歯みがきジェル いちご味", "11.1V 1200mAh 三本型", ...
+
 # Judgements
 
 ## Degree of Relevance
