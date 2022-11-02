@@ -1,8 +1,10 @@
 # Overview
 
-In this project, we are experimenting with the product search dataset provided introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from [here](https://www.aicrowd.com/challenges/esci-challenge-for-improving-product-search/dataset_files).
+In this project, we are experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from [here](https://www.aicrowd.com/challenges/esci-challenge-for-improving-product-search/dataset_files). It contains two files: `product_catalogue-v0.3.csv.zip` and `train-v0.3.csv.zip`. In the following sections, we walk through how they look like.
 
-# Product Catalog
+# Product Catalogue
+
+Most products seem to have titles while 44% of products have no description.
 
 | column               | dtype   |   nan_rate |   mean_length |
 |:---------------------|:--------|------------:|--------------:|
@@ -16,10 +18,14 @@ In this project, we are experimenting with the product search dataset provided i
 
 ## Title
 
+I confirmed that there are products with no description.
+
 | product_id   |   product_title |   product_description |   product_bullet_point | product_brand      |   product_color_name | product_locale   |
 |:-------------|----------------:|----------------------:|-----------------------:|:-------------------|---------------------:|:-----------------|
 | B087P61VVL   |             nan |                   nan |                    nan | MINI-LOVE          |                  nan | jp               |
 | B082VPGY96   |             nan |                   nan |                    nan | メイドインたんたん |                  nan | jp               |
+
+I checked several titles and noticed that it usually consists of the product name with attributes as shown below.
 
 > Duduma 偏光 レンズ メンズスポーツサングラス 超軽量 UV400 紫外線をカット ／ 自転車／釣り／野球／テニス／ゴルフ／レース／ランニング／ドライブ T90 (ブラックマットフレーム/ブラックレンズ)
 
