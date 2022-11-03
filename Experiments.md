@@ -33,20 +33,22 @@ title,description | 7027 | 0.0664 | 0.4628 | 0.4666 | 0.6601
 name | is_sparse_enabled | is_dense_enabled | fields | top_k
 -- | -- | -- | -- | --
 title | TRUE | FALSE | product_title | 100
-title^2,description | TRUE | FALSE | product_title^2,product_description | 100
-title^3,description | TRUE | FALSE | product_title^3,product_description | 100
-title^5,description | TRUE | FALSE | product_title^5,product_description | 100
-title^10,description | TRUE | FALSE | product_title^10,product_description | 100
+title^1,bullet_point^1 | TRUE | FALSE | product_title^1,product_bullet_point^1 | 100
+title^2,bullet_point^1 | TRUE | FALSE | product_title^2,product_bullet_point^1 | 100
+title^5,bullet_point^1 | TRUE | FALSE | product_title^5,product_bullet_point^1 | 100
+title^10,bullet_point^1 | TRUE | FALSE | product_title^10,product_bullet_point^1 | 100
 
 ### Results
 
 variant | total_hits | zero_hit_rate | recall | map | ndcg
 -- | -- | -- | -- | -- | --
-title^5,bullet_point^1 | 7135 | 0.068 | 0.4608 | 0.4896 | 0.678
-title^10,bullet_point^1 | 7135 | 0.068 | 0.4607 | 0.4896 | 0.678
-title^3,bullet_point^1 | 7135 | 0.068 | 0.4611 | 0.4893 | 0.6777
-title^2,bullet_point^1 | 7135 | 0.068 | 0.4624 | 0.4883 | 0.6773
-title^1,bullet_point^1 | 7135 | 0.068 | 0.4532 | 0.4701 | 0.6613
+title | 6601 | 0.071 | 0.4684 | 0.4905 | 0.6775
+title^5,bullet_point^1 | 7079 | 0.0682 | 0.4703 | 0.4897 | 0.6772
+title^10,bullet_point^1 | 7079 | 0.0682 | 0.4703 | 0.4897 | 0.6772
+title^2,bullet_point^1 | 7079 | 0.0682 | 0.4721 | 0.4884 | 0.6764
+title^1,bullet_point^1 | 7079 | 0.0682 | 0.4632 | 0.4689 | 0.6618
+
+
 
 ## Keyword Extraction
 
