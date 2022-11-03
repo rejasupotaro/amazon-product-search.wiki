@@ -28,3 +28,29 @@ title,color | 6633 | 0.06 | 0.4678 | 0.4866 | 0.6752
 title | 6624 | 0.068 | 0.4685 | 0.4859 | 0.6746
 title,bullet_point | 7117 | 0.066 | 0.4633 | 0.469 | 0.6619
 title,description | 7027 | 0.0664 | 0.4628 | 0.4666 | 0.6601
+
+### Different Weights
+
+#### Experimental Setup
+
+- 339,059 docs
+- 5,000 queries
+
+name | is_sparse_enabled | is_dense_enabled | fields | top_k
+-- | -- | -- | -- | --
+title | TRUE | FALSE | product_title | 100
+title^2,description | TRUE | FALSE | product_title^2,product_description | 100
+title^3,description | TRUE | FALSE | product_title^3,product_description | 100
+title^5,description | TRUE | FALSE | product_title^5,product_description | 100
+title^10,description | TRUE | FALSE | product_title^10,product_description | 100
+
+#### Results
+
+variant | total_hits | zero_hit_rate | recall | map | ndcg
+-- | -- | -- | -- | -- | --
+title^5,bullet_point^1 | 7135 | 0.068 | 0.4608 | 0.4896 | 0.678
+title^10,bullet_point^1 | 7135 | 0.068 | 0.4607 | 0.4896 | 0.678
+title^3,bullet_point^1 | 7135 | 0.068 | 0.4611 | 0.4893 | 0.6777
+title^2,bullet_point^1 | 7135 | 0.068 | 0.4624 | 0.4883 | 0.6773
+title^1,bullet_point^1 | 7135 | 0.068 | 0.4532 | 0.4701 | 0.6613
+
