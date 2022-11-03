@@ -72,3 +72,25 @@ title,position_rank(description+bullet_point) | 1916 | 0.1568 | 0.0239 | 0.5883 
 title,multipartite_rank(description+bullet_point) | 1562 | 0.1552 | 0.024 | 0.5819 | 0.7201
 title,description,bullet_point | 2932 | 0.1486 | 0.0243 | 0.5678 | 0.7105
 title,yake(description+bullet_point) | 1449 | 0.1538 | 0.0239 | 0.5569 | 0.7032
+
+## Sparse vs. Dense
+
+### Experimental Setup
+
+- 10,000 docs
+- 5,000 queries
+
+name | is_sparse_enabled | is_dense_enabled | fields | top_k
+-- | -- | -- | -- | --
+sparse | TRUE | FALSE | product_title | 100
+dense | FALSE | TRUE | product_title | 100
+hybrid | TRUE | TRUE | product_title | 100
+
+### Results
+
+variant | total_hits | zero_hit_rate | recall | map | ndcg
+-- | -- | -- | -- | -- | --
+sparse | 819 | 0.1598 | 0.0238 | 0.5916 | 0.7314
+hybrid | 891 | 0 | 0.0258 | 0.5638 | 0.7142
+dense | 100 | 0 | 0.0193 | 0.3738 | 0.5747
+
