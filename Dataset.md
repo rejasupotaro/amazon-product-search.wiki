@@ -1,10 +1,10 @@
 # Overview
 
-In this project, we are experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from [here](https://www.aicrowd.com/challenges/esci-challenge-for-improving-product-search/dataset_files). It contains two files: `product_catalogue-v0.3.csv.zip` and `train-v0.3.csv.zip`. In the following sections, we walk through how they look like.
+In this project, we are experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon, primarily focusing on Japanese. You can download the dataset from [here](https://www.aicrowd.com/challenges/esci-challenge-for-improving-product-search/dataset_files). It contains two files: `product_catalogue-v0.3.csv.zip` and `train-v0.3.csv.zip`. In the following sections, we walk through how they look.
 
 # Product Catalogue
 
-Most products seem to have titles while 44% of products have no description.
+Most products seem to have titles while 44% have no description.
 
 | column               | dtype   |   nan_rate |   mean_length |
 |:---------------------|:--------|------------:|--------------:|
@@ -16,24 +16,28 @@ Most products seem to have titles while 44% of products have no description.
 | product_color_name   | object  | 0.545067    |       2.68352 |
 | product_locale       | object  | 0           |       2       |
 
-## Title
-
-I confirmed that there are products with no description.
+It turns out that there are a small number of products with no descriptions. I exclude them from the analysis.
 
 | product_id   |   product_title |   product_description |   product_bullet_point | product_brand      |   product_color_name | product_locale   |
 |:-------------|----------------:|----------------------:|-----------------------:|:-------------------|---------------------:|:-----------------|
 | B087P61VVL   |             nan |                   nan |                    nan | MINI-LOVE          |                  nan | jp               |
 | B082VPGY96   |             nan |                   nan |                    nan | メイドインたんたん |                  nan | jp               |
 
-I checked several titles and noticed that it usually consists of the product name with attributes as shown below.
+## Title
+
+Titles usually seem to consist of the product name and their attributes as shown below.
 
 > Duduma 偏光 レンズ メンズスポーツサングラス 超軽量 UV400 紫外線をカット ／ 自転車／釣り／野球／テニス／ゴルフ／レース／ランニング／ドライブ T90 (ブラックマットフレーム/ブラックレンズ)
 
 ## Description
 
+Information that is not useful to searchers may be included in the description field.
+
 > ソフト ＆ ハード ケース はランダムとなります。<br> また、弊社都合により 付属品 メガネケース は変更させて頂く場合が御座います。ご了承下さい。<br> 素人寸法の為、多少の誤差はご了承くださいませ。<br> 商品写真は、撮影条件などのの影響により、実物とは色味に多少の差異がみられる場合が御座います。<br> あらかじめご了承いただきますようお願い申し上げます。<br> <br>
 
 ## Bullet Point
+
+The bullet point field lists attributes related to the product.
 
 > 【 セット内容 】 ： オリジナルバンブーメガネケース・マイクロファイバークロスケース・商品保証書\n【 カラーレンズ 】 ： ライトグレー/ブラック ライトイエロー/ブラック ライトブルー/ブラック ライトグリーン/レオパード ライトピンク/ブラック \u200bライトブルー/マッドブラック ライトグレー/スモーククリア・ガン ライトブルー/ミルキーグレー・ガン ライトブラウン/ミルキーベージュ・ゴールド グリーン/シャンパンゴールドクリア・ゴールド ライトブラウン×ブル\n【 クリアレンズ 】 ： クリア/ブラック クリア/レオパード クリア/マッドブラック クリア/ブラウン クリア/マッドレオパード クリア/ブラック・ゴールド クリア/レオパード・ゴールド 【 ミラーレンズ 】 ： ブルー(ミラー)/マッドブラック ピンク(ミラー)/マッドブラック シルバー(ミラー)/マッドブラック シルバー(ミラー)/マッドレオパード\n【 ダブルカラーレンズ 】 ： ライトスモーク×イエロー/マッドブラック ライトパープル×グリーン/マッドブラック ライトスモーク×ピンク/ブラック ライトブラウン×イエロー/ブラック ライトオレンジ×スモーク/レオパード ライトブルー×イエロー/マッドブラック\n【 NEWカラー 】 ： クリア/スモーククリア クリア/ミルキーグレー クリア/ミルキーベージュ・ゴールド
 
