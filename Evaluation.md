@@ -54,3 +54,27 @@ title^3,bullet_point^1 | 7135 | 0.068 | 0.4611 | 0.4893 | 0.6777
 title^2,bullet_point^1 | 7135 | 0.068 | 0.4624 | 0.4883 | 0.6773
 title^1,bullet_point^1 | 7135 | 0.068 | 0.4532 | 0.4701 | 0.6613
 
+### Keyword Extraction
+
+#### Experimental Setup
+
+- 10,000 docs
+- 5,000 queries
+
+name | is_sparse_enabled | is_dense_enabled | fields | top_k
+-- | -- | -- | -- | --
+title | TRUE | FALSE | product_title | 100
+title,description,bullet_point | TRUE | FALSE | product_title,product_description,product_bullet_point | 100
+title,yake(description+bullet_point) | TRUE | FALSE | product_title,product_description_yake | 100
+title,position_rank(description+bullet_point) | TRUE | FALSE | product_title,product_description_position_rank | 100
+title,multipartite_rank(description+bullet_point) | TRUE | FALSE | product_title,product_description_multipartite_rank | 100
+
+#### Results
+
+variant | total_hits | zero_hit_rate | recall | map | ndcg
+-- | -- | -- | -- | -- | --
+title | 824 | 0.161 | 0.0241 | 0.6041 | 0.7405
+title,position_rank(description+bullet_point) | 1916 | 0.1568 | 0.0239 | 0.5883 | 0.7266
+title,multipartite_rank(description+bullet_point) | 1562 | 0.1552 | 0.024 | 0.5819 | 0.7201
+title,description,bullet_point | 2932 | 0.1486 | 0.0243 | 0.5678 | 0.7105
+title,yake(description+bullet_point) | 1449 | 0.1538 | 0.0239 | 0.5569 | 0.7032
