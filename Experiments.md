@@ -60,10 +60,10 @@ title^1,bullet_point^1 | 7079 | 0.0682 | 0.4632 | 0.4689 | 0.6618
 name | fields | top_k
 -- | -- | --
 title | product_title | 100
-title,description,bullet_point | TRUE | FALSE | product_title,product_description,product_bullet_point | 100
-title,yake(description+bullet_point) | TRUE | FALSE | product_title,product_description_yake | 100
-title,position_rank(description+bullet_point) | TRUE | FALSE | product_title,product_description_position_rank | 100
-title,multipartite_rank(description+bullet_point) | TRUE | FALSE | product_title,product_description_multipartite_rank | 100
+title,description,bullet_point | product_title,product_description,product_bullet_point | 100
+title,yake(description+bullet_point) | product_title,product_description_yake | 100
+title,position_rank(description+bullet_point) | product_title,product_description_position_rank | 100
+title,multipartite_rank(description+bullet_point) | product_title,product_description_multipartite_rank | 100
 
 ### Results
 
