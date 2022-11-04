@@ -1,1 +1,0 @@
-[MAVE: A Product Dataset for Multi-source Attribute Value Extraction](https://arxiv.org/abs/2112.08663)
