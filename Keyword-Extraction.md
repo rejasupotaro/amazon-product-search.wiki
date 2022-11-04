@@ -1,1 +1,47 @@
-[A Review of Keyphrase Extraction](https://arxiv.org/abs/1905.05044)
+As we have seen in [[Dataset]] and [[Experiments]], indexing descriptions and bullet points along with titles increases total hits but in return, SERPs can become nosier, which adversary affects user experience. Therefore, we need a solution to extract essential information from documents.
+
+The process consists of two stages: Candidate Generation and Candidate Weighting (Filtering). At the candidate generation state, words in the same window of arbitrary size will be a candidate. It sometimes employs POS filtering but is essentially the same across different approaches.
+
+I applied YAKE (statistics-based), PositionRank (graph-based ranking), and MultipartiteRank (topic-based).
+
+## Statistics-based Methods
+
+This type of method incorporates statistical heuristics (TF, IDF, position, etc) as well as context-aware statistics such as word-word co-occurrence information.
+
+YAKE ([Campos et al., 2018b](https://link.springer.com/chapter/10.1007/978-3-319-76941-7_80)) splits the text into individual terms. Then, a set of 5 features is calculated for each individual term:
+
+- Casing ( $W_{case}$ gives importance to acronyms or words starting with a capital letter)
+- Word Position ( $W_{Position}$ values words occurring at the beginning of the document)
+- Word Frequency ( $W_{Freq}$)
+- Word Relatedness to Context ( $W_{Rel}$ computes the number of different terms that occur to the left/right side of the candidate word)
+- Word DifSentence ( $W_{DifSentence}$ gives importance to words that occurs in multiple sentences)
+
+The score $S(w)$ of each term is then calculated by the following formula.
+
+$$
+S(w)=\frac{W_{\text {Rel }} * W_{\text {Position }}}{W_{\text {case }}+\frac{W_{\text {Frea }}}{W_{\text {Rel }}}+\frac{W_{\text {Difsentence }}}{W_{\text {Rel }}}}
+$$
+
+Finally, a contiguous sequence of 1, 2, and 3-gram candidate keywords is generated using a sliding window of 3 grams. For each candidate keyword the following score is assigned:
+
+$$
+S(k w)=\frac{\prod_{w \in k w} S(w)}{Tf(k w) *\left(1+\sum_{w \in k w} S(w)\right)}
+$$
+
+The smaller the score the more meaningful the keyword will be.
+
+## Graph-based Ranking Methods
+
+This method constructs a graph where nodes are candidate phrases and each edge connects related phrases. The goal is to rank the nodes using a graph-based ranking method such as Google's PageRank ([Brin and Page, 1998](http://ilpubs.stanford.edu:8090/422/)).
+
+PositionRank is an extension of SingleRank ([Wan and Xiao, 2008](https://www.aaai.org/Papers/AAAI/2008/AAAI08-136.pdf)), which is an extension TextRank ([Mihalcea and Tarau, 2004](https://aclanthology.org/W04-3252.pdf)).
+
+## Topic-based Methods
+
+Topic-based methods attempt to extract keywords that are representative of the document in terms of the topics. Such methods usually apply clustering techniques or Latent Dirichlet Allocation to detect the main topics discussed.
+
+MultipartiteRank ([Boudin, 2018](https://arxiv.org/abs/1803.08721)) first extracts candidate phrases. Then, the candidate phrases are grouped into separate topics by clustering. In the next stage, a graph of topics is constructed whose edges are weighted and adjusted based on a measure that considers phrases' offset positions in the text. Then, rank the topics and one keyword candidate is selected from each of the N most important topics.
+
+## References
+
+- [A Review of Keyphrase Extraction](https://arxiv.org/abs/1905.05044)
