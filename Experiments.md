@@ -69,11 +69,11 @@ title,multipartite_rank(description+bullet_point) | product_title,product_descri
 
 variant | total_hits | zero_hit_rate | recall | map | ndcg
 -- | -- | -- | -- | -- | --
-title | 824 | 0.161 | 0.0241 | 0.6041 | 0.7405
-title,position_rank(description+bullet_point) | 1916 | 0.1568 | 0.0239 | 0.5883 | 0.7266
-title,multipartite_rank(description+bullet_point) | 1562 | 0.1552 | 0.024 | 0.5819 | 0.7201
-title,description,bullet_point | 2932 | 0.1486 | 0.0243 | 0.5678 | 0.7105
-title,yake(description+bullet_point) | 1449 | 0.1538 | 0.0239 | 0.5569 | 0.7032
+title | 3946 | 0.1068 | 0.1146 | 0.5851 | 0.7288
+title,multipartite_rank(description+bullet_point) | 4727 | 0.1036 | 0.1135 | 0.5738 | 0.7202
+title,position_rank(description+bullet_point) | 4883 | 0.1048 | 0.1138 | 0.5677 | 0.7162
+title,description,bullet_point | 5904 | 0.099 | 0.1156 | 0.557 | 0.7102
+title,yake(description+bullet_point) | 4646 | 0.1026 | 0.1132 | 0.5521 | 0.7054
 
 ## Sparse vs. Dense
 
