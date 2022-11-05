@@ -1,10 +1,12 @@
 # Overview
 
-In this project, we are experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon, primarily focusing on Japanese. You can download the dataset from [here](https://www.aicrowd.com/challenges/esci-challenge-for-improving-product-search/dataset_files). It contains two files: `product_catalogue-v0.3.csv.zip` and `train-v0.3.csv.zip`. In the following sections, we walk through how they look.
+In this project, I am experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from [here](https://www.aicrowd.com/challenges/esci-challenge-for-improving-product-search/dataset_files). It contains two files: `product_catalogue-v0.3.csv.zip` and `train-v0.3.csv.zip`.
+
+In the following sections, we walk through how they look. Since I am primarily working on Japanese search systems, the following analysis is based on Japanese data.
 
 # Product Catalogue
 
-Most products seem to have titles while 44% have no description.
+While almost all products have titles, 44% appear to have no description.
 
 | column               | dtype   |   nan_rate |   mean_length |
 |:---------------------|:--------|------------:|--------------:|
@@ -74,6 +76,19 @@ There are 41,730 unique colors.
 | product_id   | object  |           0 |         10    |
 | query_locale | object  |           0 |          2    |
 | esci_label   | object  |           0 |          6.9  |
+
+
+It is said that most frequent queries are easy to solve with standard state-of-the-art search engine techniques. For this reason, they used a variety of sampling strategies to extract more _interesting_ or _challenging_ queries. The following lists the sampling strategies used for the dataset.
+
+- Behavioral: Extract queries with untypical click distribution.
+- Price Pattern: Extract queries with untypical price distribution.
+- Negations: Extract queries with negations such as "2つ折り財布 小銭入れなし", "3人がけソファーカバー肘なし", and "26インチ 自転車 変速なし".
+- Parse Pattern: Extract queries with some linguistic complexity.
+  - Queries containing adjectives such as "安いヘッドセット" and "バッテリー 軽い".
+  - Queries containing quantities such as "1.5倍巻き トイレットペーパー", "28センチ クッション", and "2歳 机 椅子".
+- Other: Extract queries randomly and remove those that result in perfect or near-perfect results.
+
+Note that this made the retrieval/ranking task more interesting, but also biased the sampled queries.
 
 ## Query
 
