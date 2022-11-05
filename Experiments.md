@@ -54,7 +54,7 @@ title^1,bullet_point^1 | 7079 | 0.0682 | 0.4632 | 0.4689 | 0.6618
 
 ### Experimental Setup
 
-- 10,000 docs
+- 50,000 docs
 - 5,000 queries
 
 name | fields | top_k
