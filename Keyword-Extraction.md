@@ -1,6 +1,14 @@
-As we have seen in [[Dataset]] and [[Experiments]], indexing descriptions and bullet points along with titles increases total hits but in return, SERPs can become nosier, which adversary affects user experience. Therefore, we need a solution to extract essential information from documents.
+As we have seen in [[Dataset]] and [[Experiments]], indexing descriptions and bullet points along with titles increases total hits but in return increases the noise in SERPs, negatively impacting the user experience. Therefore, a solution is needed to extract the essential information from documents.
 
-The process consists of two stages: Candidate Generation and Candidate Weighting (Filtering). At the candidate generation state, words in the same window of arbitrary size will be a candidate. It sometimes employs POS filtering but is essentially the same across different approaches.
+There are various methods out there but the process can be seen as consisting of two stages:
+
+- Candidate Generation
+  - At the candidate generation state, words in the same window of arbitrary size will be candidates.
+  - POS tagging can be employed to filter out uninformative candidates.
+- Candidate Weighting
+  - Score each candidate in an arbitrary way.
+
+Then, get the top N candidates with the highest scores.
 
 I applied YAKE (statistics-based), PositionRank (graph-based ranking), and MultipartiteRank (topic-based).
 
