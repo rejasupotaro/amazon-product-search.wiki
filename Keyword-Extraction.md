@@ -10,7 +10,11 @@ There are various methods out there but the process can be seen as consisting of
 
 Then, get the top N candidates with the highest scores.
 
-I applied YAKE (statistics-based), PositionRank (graph-based ranking), and MultipartiteRank (topic-based).
+## What is essential information?
+
+The goal is to maximize the effectiveness of the system... This section needs to be explained in more detail.
+
+Let's see if existing methods can help us achieve our goals.
 
 ## Statistics-based Methods
 
