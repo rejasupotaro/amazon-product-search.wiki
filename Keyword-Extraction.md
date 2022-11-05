@@ -37,7 +37,7 @@ $$
 Finally, a contiguous sequence of 1, 2, and 3-gram candidate keywords is generated using a sliding window of 3 grams. For each candidate keyword the following score is assigned:
 
 $$
-S(k w)=\frac{\prod_{w \in k w} S(w)}{Tf(k w) *\left(1+\sum_{w \in k w} S(w)\right)}
+S(kw)=\frac{\prod_{w \in kw} S(w)}{TF(kw) *\left(1+\sum_{w \in kw} S(w)\right)}
 $$
 
 The smaller the score the more meaningful the keyword will be.
