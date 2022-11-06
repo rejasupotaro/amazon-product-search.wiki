@@ -58,9 +58,11 @@ Let's look into each field in detail.
 
 Titles usually seem to consist of the product name and their attributes as shown below.
 
-> - 携帯スーツケース ドール専用収納箱 防災用ボックス リアルドール用多機能備品箱 大容量収納ケース140センチ
-> - Duduma 偏光 レンズ メンズスポーツサングラス 超軽量 UV400 紫外線をカット ／ 自転車／釣り／野球／テニス／ゴルフ／レース／ランニング／ドライブ T90 (ブラックマットフレーム/ブラックレンズ)
-> - スマホケース iPhone XS MAX ケース フカップル おしゃれ iPhoneケース 携帯ケース 耐衝撃 すり傷防止 ワイヤレス充電対応 TPU素材 IMDプロセス 耐摩耗性、色あせなどの耐光性に優れています ブラック (iPhone XS MAX, she)
+> 携帯スーツケース ドール専用収納箱 防災用ボックス リアルドール用多機能備品箱 大容量収納ケース140センチ
+
+> Duduma 偏光 レンズ メンズスポーツサングラス 超軽量 UV400 紫外線をカット ／ 自転車／釣り／野球／テニス／ゴルフ／レース／ランニング／ドライブ T90 (ブラックマットフレーム/ブラックレンズ)
+
+> スマホケース iPhone XS MAX ケース フカップル おしゃれ iPhoneケース 携帯ケース 耐衝撃 すり傷防止 ワイヤレス充電対応 TPU素材 IMDプロセス 耐摩耗性、色あせなどの耐光性に優れています ブラック (iPhone XS MAX, she)
 
 Products with short titles look as follows. I wonder if they are valid products sold on Amazon.
 
@@ -79,23 +81,44 @@ Products with short titles look as follows. I wonder if they are valid products 
 
 Products with long titles are more interesting; they pack a lot of keywords (model names?) into one line.
 
-> - "Achim+Home+Furnishings+%e3%83%90%e3%83%83%e3%83%95%e3%82%a1%e3%83%ad%e3%83%bc%e3%83%81%e3%82%a7%e3%83%83%e3%82%af+%e3%82%ae%e3%83%a3%e3%82%b6%e3%83%bc+%e3%82%b9%e3%83%af%e3%83%83%e3%82%b0+%e3%82%a6%e3%82%a3%e3%83%b3%e3%83%89%e3%82%a6%e3%82%ab%e3%83%bc%e3%83%86%e3%83%b3+%e3%83%9a%e3%82%a2+72%e3%82%a4%e3%83%b3%e3%83%81+x+63%e3%82%a4%e3%83%b3%e3%83%81+%e3%83%8d%e3%82%a4%e3%83%93%e3%83%bc%26%e3%82%a2%" (400 characters)
-> - "対応交換用電池 Sokkia and GRX1 GPS receivers CX CX-101 CX-103 DX series total stations ES NET1200 OS FX PS SDL30M 10 SDL30M 30R SET2 30RK SET2 30RK3 SET210 SET230R SET230R3 SET230RK SET230RK3 SET3 30RK3 SET30R SET30R3 SET310 SET330 SET330R SET330R3 SET330RK SET330RK3 SET5 30RK SET5 30RK3 SET510 SET530R SET530R3 SET530RK SET530RK3 SET6 30RK SET610 SET630R SET630R3 SET630RK SETX total station" (386 characters)
-> - "LCL Brother用 ブラザー用 LC3111-4PK LC3111 LC3111BK LC3111C LC3111M LC3111Y （4色セット ブラック シアン マゼンタ イエロー） 互換インクカートリッジ 対応機種： DCP-J978N-W/DCP- DCP-J982N-W/DCP-J982N-B/DCP-J582N/ MFC-J903N/DCP-J978N-B/DCP-J978N-W/ DCP-J973N/DCP-J972N/DCP-J587N/DCP-J577N/DCP-J572N/MFC-J898N/MFC-J893N/MFC-J998DN /MFC-J998DWN/MFC-J738DN/MFC-J73" (314 characters)
+> Achim+Home+Furnishings+%e3%83%90%e3%83%83%e3%83%95%e3%82%a1%e3%83%ad%e3%83%bc%e3%83%81%e3%82%a7%e3%83%83%e3%82%af+%e3%82%ae%e3%83%a3%e3%82%b6%e3%83%bc+%e3%82%b9%e3%83%af%e3%83%83%e3%82%b0+%e3%82%a6%e3%82%a3%e3%83%b3%e3%83%89%e3%82%a6%e3%82%ab%e3%83%bc%e3%83%86%e3%83%b3+%e3%83%9a%e3%82%a2+72%e3%82%a4%e3%83%b3%e3%83%81+x+63%e3%82%a4%e3%83%b3%e3%83%81+%e3%83%8d%e3%82%a4%e3%83%93%e3%83%bc%26%e3%82%a2% (400 characters)
+
+> 対応交換用電池 Sokkia and GRX1 GPS receivers CX CX-101 CX-103 DX series total stations ES NET1200 OS FX PS SDL30M 10 SDL30M 30R SET2 30RK SET2 30RK3 SET210 SET230R SET230R3 SET230RK SET230RK3 SET3 30RK3 SET30R SET30R3 SET310 SET330 SET330R SET330R3 SET330RK SET330RK3 SET5 30RK SET5 30RK3 SET510 SET530R SET530R3 SET530RK SET530RK3 SET6 30RK SET610 SET630R SET630R3 SET630RK SETX total station (386 characters)
+
+> LCL Brother用 ブラザー用 LC3111-4PK LC3111 LC3111BK LC3111C LC3111M LC3111Y （4色セット ブラック シアン マゼンタ イエロー） 互換インクカートリッジ 対応機種： DCP-J978N-W/DCP- DCP-J982N-W/DCP-J982N-B/DCP-J582N/ MFC-J903N/DCP-J978N-B/DCP-J978N-W/ DCP-J973N/DCP-J972N/DCP-J587N/DCP-J577N/DCP-J572N/MFC-J898N/MFC-J893N/MFC-J998DN /MFC-J998DWN/MFC-J738DN/MFC-J73 (314 characters)
 
 ## Description
 
 Information that is not useful to searchers may be included in the description field.
 
+> <b><br>商品紹介<br></b><br><b>1、Dudumaの特別なところのを発見</b><br><br> 超軽量TR90フレーム：あなたはサングラスを着けていることをほとんど感じません！<br><br> TR90フレームは、最も快適なフィット感と比類を見ない耐久性を提供します。<br><br> 素晴らしいファッションの限定スポーツサングラスはスキー、ゴルフ、サイクリング、ランニング、釣り、ドライブ、クリケットや全てのアウトドアのスポーツに適しています。<br><br><b>2、特点と利点</b><br><br> カラフルなラインと美的な外観<br><br> クールなファッションスタイルはユニセックスです。<br><br> 偏光のブラックレンズサングラスは本当の色を復元するのに役立ちます。<br><br> 偏光レンズは光の反射と分散を軽減するのに役立ちます。<br><br> 女性、男の子と女の子のためのクールなサングラスをデザインします。<br><b><br>付属品<br></b><br> 1* ハード保護ケース<br><br> 1* クリーニングクロス<br><br> 1* ソフトサングラスポーチ<br><b><br>注意<br></b><br> 損傷を避けるために、ペーパータオルや衣服で拭かず、家庭用洗剤と石鹸の使用を避けてください。<br><br> いくつかの優しい石鹸はレンズを傷つけないが、市販されている商品の中にはレンズコーティングを徐々に損傷する強力な石鹸があります。<br>
+
 > ソフト ＆ ハード ケース はランダムとなります。<br> また、弊社都合により 付属品 メガネケース は変更させて頂く場合が御座います。ご了承下さい。<br> 素人寸法の為、多少の誤差はご了承くださいませ。<br> 商品写真は、撮影条件などのの影響により、実物とは色味に多少の差異がみられる場合が御座います。<br> あらかじめご了承いただきますようお願い申し上げます。<br> <br>
+
+It appears that sellers can put HTML tags such as `<b>`, `<br>`, `<p>`, `<ul>`, etc.
 
 ## Bullet Point
 
 The bullet point field seems to list attributes related to the product.
 
+> 偏光レンズ:99%のUV400保護コーティング、有害な紫外線を100％ブロック、乱反射をカットして心地良い光を取り込むことで目への負担を軽減してくれます。レンズは7枚4層です。1枚目の層は、偏光層です。 2，3枚目の層は、耐久性を増すために、層を結合しています。4，5枚目の層は、紫外線を吸収するUV保護層です。 6，7枚目の層は、飛散防止層です。\n真のRVレンズ：我々は使用した材料がすべて最高だと自負しています。当社のレンズは高品質のレンズで製造され、眩しさのない世界をあなたは見ることができます。様々なアウトドア活動で傷つけられないあなたの目を保護して、目の疲労を軽減します。同時に、私たちのメガネは、衝撃に強く傷つきにくいです。\n耐久性に優れた柔軟で快適なフレーム：私たちのサングラスフレームは、最高品質のTR90素材で製造されています。そして超軽量、耐衝撃です。弾力性のあるフレームが顔に快適であり、これは屋外の自転車、釣り、野球、テニス、ゴルフ、スキー、ランニング、ドライブや他のさまざまなスポーツ活動に従事しているとき、理想的な選択です。\nファッションの設計：ファッションの設計は主に全体的なラインと多彩なレンズに反映されています。様々なスタイルにあってかけて快適に感じます。ユニセックスの理想的な選択です。\nベストギフトの選択：あなたの家族、恋人や友人がアウトドア愛好家、釣り人、ドライバー、スポーツ選手であれば、Dudumaサングラスが最良の選択です。そして誕生日、クリスマス、バレンタインデー、母の日、父の日、感謝祭の日や記念日などの高品質な贈り物に最良の選択です。
+
 > 【 セット内容 】 ： オリジナルバンブーメガネケース・マイクロファイバークロスケース・商品保証書\n【 カラーレンズ 】 ： ライトグレー/ブラック ライトイエロー/ブラック ライトブルー/ブラック ライトグリーン/レオパード ライトピンク/ブラック \u200bライトブルー/マッドブラック ライトグレー/スモーククリア・ガン ライトブルー/ミルキーグレー・ガン ライトブラウン/ミルキーベージュ・ゴールド グリーン/シャンパンゴールドクリア・ゴールド ライトブラウン×ブル\n【 クリアレンズ 】 ： クリア/ブラック クリア/レオパード クリア/マッドブラック クリア/ブラウン クリア/マッドレオパード クリア/ブラック・ゴールド クリア/レオパード・ゴールド 【 ミラーレンズ 】 ： ブルー(ミラー)/マッドブラック ピンク(ミラー)/マッドブラック シルバー(ミラー)/マッドブラック シルバー(ミラー)/マッドレオパード\n【 ダブルカラーレンズ 】 ： ライトスモーク×イエロー/マッドブラック ライトパープル×グリーン/マッドブラック ライトスモーク×ピンク/ブラック ライトブラウン×イエロー/ブラック ライトオレンジ×スモーク/レオパード ライトブルー×イエロー/マッドブラック\n【 NEWカラー 】 ： クリア/スモーククリア クリア/ミルキーグレー クリア/ミルキーベージュ・ゴールド
 
-> 偏光レンズ:99%のUV400保護コーティング、有害な紫外線を100％ブロック、乱反射をカットして心地良い光を取り込むことで目への負担を軽減してくれます。レンズは7枚4層です。1枚目の層は、偏光層です。 2，3枚目の層は、耐久性を増すために、層を結合しています。4，5枚目の層は、紫外線を吸収するUV保護層です。 6，7枚目の層は、飛散防止層です。\n真のRVレンズ：我々は使用した材料がすべて最高だと自負しています。当社のレンズは高品質のレンズで製造され、眩しさのない世界をあなたは見ることができます。様々なアウトドア活動で傷つけられないあなたの目を保護して、目の疲労を軽減します。同時に、私たちのメガネは、衝撃に強く傷つきにくいです。\n耐久性に優れた柔軟で快適なフレーム：私たちのサングラスフレームは、最高品質のTR90素材で製造されています。そして超軽量、耐衝撃です。弾力性のあるフレームが顔に快適であり、これは屋外の自転車、釣り、野球、テニス、ゴルフ、スキー、ランニング、ドライブや他のさまざまなスポーツ活動に従事しているとき、理想的な選択です。\nファッションの設計：ファッションの設計は主に全体的なラインと多彩なレンズに反映されています。様々なスタイルにあってかけて快適に感じます。ユニセックスの理想的な選択です。\nベストギフトの選択：あなたの家族、恋人や友人がアウトドア愛好家、釣り人、ドライバー、スポーツ選手であれば、Dudumaサングラスが最良の選択です。そして誕生日、クリスマス、バレンタインデー、母の日、父の日、感謝祭の日や記念日などの高品質な贈り物に最良の選択です。
+We can see that this field contains newlines. It turns out that each product can have up to 5 bullet points.
+
+```python
+> df["product_bullet_point_num_lines"] = df["product_bullet_point"].apply(lambda s: len(s.splitlines()) if isinstance(s, str) or not math.isnan(s) else None)
+> df["product_bullet_point_num_lines"].describe()
+count    250696.000000
+mean          4.145451
+std           1.337167
+min           1.000000
+25%           3.000000
+50%           5.000000
+75%           5.000000
+max          11.000000
+```
 
 ## Brand
 
