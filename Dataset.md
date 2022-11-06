@@ -33,7 +33,7 @@ I exclude products with no description from the analysis.
 
 I examined the distribution of text lengths. It turns out that titles are longer than expected. The longest was 400 characters, which seems to be the upper limit set by the platform. The color name field also seems strange. It is possible that they are more like sentences than just color names, such as "赤" (1 character), "群青" (2 characters), etc.
 
-|       |   title_len |   description_len |    brand_len |   color_name_len |
+|       |   title_length |   description_length |    brand_length |   color_name_length |
 |:------|------------:|------------------:|-------------:|-----------------:|
 | count | 339059      |        149422     | 280660       |     154250       |
 | mean  |     61.9471 |           350.505 |      9.92549 |          5.89872 |
@@ -91,7 +91,7 @@ Information that is not useful to searchers may be included in the description f
 
 ## Bullet Point
 
-The bullet point field lists attributes related to the product.
+The bullet point field seems to list attributes related to the product.
 
 > 【 セット内容 】 ： オリジナルバンブーメガネケース・マイクロファイバークロスケース・商品保証書\n【 カラーレンズ 】 ： ライトグレー/ブラック ライトイエロー/ブラック ライトブルー/ブラック ライトグリーン/レオパード ライトピンク/ブラック \u200bライトブルー/マッドブラック ライトグレー/スモーククリア・ガン ライトブルー/ミルキーグレー・ガン ライトブラウン/ミルキーベージュ・ゴールド グリーン/シャンパンゴールドクリア・ゴールド ライトブラウン×ブル\n【 クリアレンズ 】 ： クリア/ブラック クリア/レオパード クリア/マッドブラック クリア/ブラウン クリア/マッドレオパード クリア/ブラック・ゴールド クリア/レオパード・ゴールド 【 ミラーレンズ 】 ： ブルー(ミラー)/マッドブラック ピンク(ミラー)/マッドブラック シルバー(ミラー)/マッドブラック シルバー(ミラー)/マッドレオパード\n【 ダブルカラーレンズ 】 ： ライトスモーク×イエロー/マッドブラック ライトパープル×グリーン/マッドブラック ライトスモーク×ピンク/ブラック ライトブラウン×イエロー/ブラック ライトオレンジ×スモーク/レオパード ライトブルー×イエロー/マッドブラック\n【 NEWカラー 】 ： クリア/スモーククリア クリア/ミルキーグレー クリア/ミルキーベージュ・ゴールド
 
@@ -99,7 +99,7 @@ The bullet point field lists attributes related to the product.
 
 ## Brand
 
-There are 58,417 unique brands.
+It contains 58,417 unique brands.
 
 ![](https://user-images.githubusercontent.com/883148/199227718-656f57c5-5642-46fa-aaef-b8fb9026c6c4.png)
 
@@ -108,9 +108,9 @@ There are 58,417 unique brands.
 - "ソニー(SONY)", "SONY(ソニー)", 
 - "山善(YAMAZEN)", "SALONIA(サロニア)", "adidas(アディダス)", ...
 
-## Color
+## Color Name
 
-There are 41,730 unique colors.
+It contains 41,730 unique colors.
 
 ![](https://user-images.githubusercontent.com/883148/199227763-93c786c5-f38d-4578-b5fa-236237f6fdb6.png)
 
