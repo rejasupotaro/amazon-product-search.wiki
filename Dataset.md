@@ -1,12 +1,12 @@
 # Overview
 
-In this project, I am experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from [here](https://www.aicrowd.com/challenges/esci-challenge-for-improving-product-search/dataset_files). It contains two files: `product_catalogue-v0.3.csv.zip` and `train-v0.3.csv.zip`.
+In this project, I am experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from [here](https://www.aicrowd.com/challenges/esci-challenge-for-improving-product-search/dataset_files). It contains two files: `product_catalogue-v0.3.csv.zip` (Product Catalogue) and `train-v0.3.csv.zip` (Relevance Judgements).
 
 In the following sections, we walk through how they look. Since I am primarily working on Japanese search systems, the following analysis is based on Japanese data.
 
 # Product Catalogue
 
-While almost all products have titles, 44% appear to have no description.
+It contains 339,061 rows. While almost all products have titles, 44% appear to have no description.
 
 | column               | dtype   |   nan_rate |   mean_length |
 |:---------------------|:--------|------------:|--------------:|
@@ -18,18 +18,70 @@ While almost all products have titles, 44% appear to have no description.
 | product_color_name   | object  | 0.545067    |       2.68352 |
 | product_locale       | object  | 0           |       2       |
 
-It turns out that there are a small number of products with no descriptions. I exclude them from the analysis.
+I exclude products with no description from the analysis.
+
+<details>
+
+<summary>Products with no description</summary>
 
 | product_id   |   product_title |   product_description |   product_bullet_point | product_brand      |   product_color_name | product_locale   |
 |:-------------|----------------:|----------------------:|-----------------------:|:-------------------|---------------------:|:-----------------|
 | B087P61VVL   |             nan |                   nan |                    nan | MINI-LOVE          |                  nan | jp               |
 | B082VPGY96   |             nan |                   nan |                    nan | メイドインたんたん |                  nan | jp               |
 
+</details>
+
+I examined the distribution of text lengths. It turns out that titles are longer than expected. The longest was 400 characters, which seems to be the upper limit set by the platform. The color name field also seems strange. It is possible that they are more like sentences than just color names, such as "赤" (1 character), "群青" (2 characters), etc.
+
+|       |   title_len |   description_len |    brand_len |   color_name_len |
+|:------|------------:|------------------:|-------------:|-----------------:|
+| count | 339059      |        149422     | 280660       |     154250       |
+| mean  |     61.9471 |           350.505 |      9.92549 |          5.89872 |
+| std   |     39.4298 |           329.388 |      5.98189 |          4.774   |
+| min   |      1      |             1     |      1       |          1       |
+| 25%   |     33      |           110     |      6       |          4       |
+| 50%   |     53      |           248     |      8       |          4       |
+| 75%   |     81      |           497     |     13       |          7       |
+| max   |    400      |          3940     |     91       |        100       |
+
+The paper provides the meaning of each field.
+
+> - product_title: the title of the product as it appears in the amazon.com site
+> - product_description: the product description field as it appears in the amazon.com site
+> - product_bullet_point: the bullet point descriptions of the product as it appears in the amazon.com site
+> - product_brand: string representing the brand of the product
+> - product_color: string representing the color of the product, if applicable
+
+Let's look into each field in detail.
+
 ## Title
 
 Titles usually seem to consist of the product name and their attributes as shown below.
 
-> Duduma 偏光 レンズ メンズスポーツサングラス 超軽量 UV400 紫外線をカット ／ 自転車／釣り／野球／テニス／ゴルフ／レース／ランニング／ドライブ T90 (ブラックマットフレーム/ブラックレンズ)
+> - 携帯スーツケース ドール専用収納箱 防災用ボックス リアルドール用多機能備品箱 大容量収納ケース140センチ
+> - Duduma 偏光 レンズ メンズスポーツサングラス 超軽量 UV400 紫外線をカット ／ 自転車／釣り／野球／テニス／ゴルフ／レース／ランニング／ドライブ T90 (ブラックマットフレーム/ブラックレンズ)
+> - スマホケース iPhone XS MAX ケース フカップル おしゃれ iPhoneケース 携帯ケース 耐衝撃 すり傷防止 ワイヤレス充電対応 TPU素材 IMDプロセス 耐摩耗性、色あせなどの耐光性に優れています ブラック (iPhone XS MAX, she)
+
+Products with short titles look as follows. I wonder if they are valid products sold on Amazon.
+
+| product_id   | product_title   |   product_description |   product_bullet_point | product_brand         |   product_color_name |
+|:-------------|:----------------|----------------------:|-----------------------:|:----------------------|---------------------:|
+| B07FCTYPZN   | R               |                   nan |                    nan | nan                   |                  nan |
+| B085ZPT4LZ   | 靴              |                   nan |                    nan | CosyInSofa            |                  nan |
+| B077KKDTZ5   | 光              |                   nan |                    nan | nan                   |                  nan |
+| B082NZYM8Y   | 点              |                   nan |                    nan | nan                   |                  nan |
+| B00SF9OGM6   | 暁              |                   nan |                    nan | フロンティア ワークス |                  nan |
+| B000BV7SSU   | Z               |                   nan |                    nan | バップ                |                  nan |
+| B087D7QXRT   | 8               |                   nan |                    nan | nan                   |                  nan |
+| B07YYNTVVB   | 雨              |                   nan |                    nan | nan                   |                  nan |
+| B01J4A49S0   | 謎              |                   nan |                    nan | nan                   |                  nan |
+| B0191S7MH0   | 1               |                   nan |                    nan | nan                   |                  nan |
+
+Products with long titles are more interesting; they pack a lot of keywords (model names?) into one line.
+
+> - "Achim+Home+Furnishings+%e3%83%90%e3%83%83%e3%83%95%e3%82%a1%e3%83%ad%e3%83%bc%e3%83%81%e3%82%a7%e3%83%83%e3%82%af+%e3%82%ae%e3%83%a3%e3%82%b6%e3%83%bc+%e3%82%b9%e3%83%af%e3%83%83%e3%82%b0+%e3%82%a6%e3%82%a3%e3%83%b3%e3%83%89%e3%82%a6%e3%82%ab%e3%83%bc%e3%83%86%e3%83%b3+%e3%83%9a%e3%82%a2+72%e3%82%a4%e3%83%b3%e3%83%81+x+63%e3%82%a4%e3%83%b3%e3%83%81+%e3%83%8d%e3%82%a4%e3%83%93%e3%83%bc%26%e3%82%a2%" (400 characters)
+> - "対応交換用電池 Sokkia and GRX1 GPS receivers CX CX-101 CX-103 DX series total stations ES NET1200 OS FX PS SDL30M 10 SDL30M 30R SET2 30RK SET2 30RK3 SET210 SET230R SET230R3 SET230RK SET230RK3 SET3 30RK3 SET30R SET30R3 SET310 SET330 SET330R SET330R3 SET330RK SET330RK3 SET5 30RK SET5 30RK3 SET510 SET530R SET530R3 SET530RK SET530RK3 SET6 30RK SET610 SET630R SET630R3 SET630RK SETX total station" (386 characters)
+> - "LCL Brother用 ブラザー用 LC3111-4PK LC3111 LC3111BK LC3111C LC3111M LC3111Y （4色セット ブラック シアン マゼンタ イエロー） 互換インクカートリッジ 対応機種： DCP-J978N-W/DCP- DCP-J982N-W/DCP-J982N-B/DCP-J582N/ MFC-J903N/DCP-J978N-B/DCP-J978N-W/ DCP-J973N/DCP-J972N/DCP-J587N/DCP-J577N/DCP-J572N/MFC-J898N/MFC-J893N/MFC-J998DN /MFC-J998DWN/MFC-J738DN/MFC-J73" (314 characters)
 
 ## Description
 
@@ -67,7 +119,9 @@ There are 41,730 unique colors.
 - "ホワイト（APP連携・音声でコントロール・遠距離操作可）", "半袖-猫の顔-ホワイト", ...
 - "お買い得限定品", "歯みがきジェル いちご味", "11.1V 1200mAh 三本型", ...
 
-# Judgements
+# Relevance Judgements
+
+It contains 312,397 rows.
 
 | column       | dtype   |   nan_rate |   mean_length |
 |:-------------|:--------|------------:|--------------:|
@@ -77,9 +131,9 @@ There are 41,730 unique colors.
 | query_locale | object  |           0 |          2    |
 | esci_label   | object  |           0 |          6.9  |
 
+We can merge this dataset with the catalog dataset on `product_id`.
 
 ## Query
-
 
 It is said that most frequent queries are easy to solve with standard state-of-the-art search engine techniques. For this reason, they used a variety of sampling strategies to extract more _interesting_ or _challenging_ queries. The following lists the sampling strategies used for the dataset.
 
@@ -120,7 +174,7 @@ I found the definition of judgment ambiguous.
 
 They estimated the accuracy of the human annotations by randomly sampling 100 cases and inspecting the assigned labels. While the overall agreement is 91%, the majority of the discrepancies (≈50% of them) were observed in irrelevant cases that were considered valid substitutes.
 
-A tiny percentage of discrepancies (about 15%) correspond to extreme cases, such as the confusion between Exact and Irrelevant, which probably is due to annotation mistakes.
+A small percentage of discrepancies (about 15%) correspond to extreme cases, such as the confusion between Exact and Irrelevant, which probably is due to annotation mistakes.
 
 ### Label Distribution
 
@@ -128,10 +182,6 @@ The dataset contains many pairs labeled "exact" as shown below.
 
 <img width="600" src="https://user-images.githubusercontent.com/883148/200149019-2a09e261-844a-4765-8453-c102aa6292c6.png">
 
-I computed NDCG on the shuffled dataset and it was 0.7478.
+Some queries have a tiny number of non "exact" labels. A strategy to rationally select negatives for such queries would be necessary when training a ranking model.
 
 <img src="https://user-images.githubusercontent.com/883148/198869106-c12ec5da-3236-4c81-9aa6-c4fdda7941ac.png" width="600">
-
-_"ウエストバッグ (NDCG: 0.9999)"_
-
-### Noise in annotation
