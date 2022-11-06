@@ -78,6 +78,9 @@ There are 41,730 unique colors.
 | esci_label   | object  |           0 |          6.9  |
 
 
+## Query
+
+
 It is said that most frequent queries are easy to solve with standard state-of-the-art search engine techniques. For this reason, they used a variety of sampling strategies to extract more _interesting_ or _challenging_ queries. The following lists the sampling strategies used for the dataset.
 
 - Behavioral: Extract queries with untypical click distribution.
@@ -90,8 +93,6 @@ It is said that most frequent queries are easy to solve with standard state-of-t
 
 Note that this made the retrieval/ranking task more interesting, but also biased the sampled queries.
 
-## Query
-
 It contains 12,687 unique queries.
 
 - "30cm シフトノブ", "30ｍｍビジネスバックル", ...
@@ -103,19 +104,33 @@ It contains 12,687 unique queries.
 
 ## ESCI Label
 
-### Degree of Relevance
+Each query-result pair was manually annotated with Exact/Substitute/Complement/Irrelevant labels by humans trained on the task.
 
-> The notion of binary relevance limits the customer experience. Specifically, classifying each product shown in response to a user query as being relevant or not typically yields detrimental results on user experience. For example, for the query “iPhone“, would an iPhone charger be relevant, irrelevant, or somewhere in between?
+- Exact (E): Item satisfying all query specifications (e.g. product, material, and size)
+  - Query: "単4 充電池 8本" => Product: "Amazonベーシック 充電池 単4形8個セット"
+- Substitute (S): Items failing to fulfill some aspects of the query 
+  - Query: "赤星 缶ビール" => Product: "サッポロラガー(赤星) 大瓶 x 6本"
+- Complement (C): Items failing to fulfill the query, but could be used in combination with an exact item (e.g. track pants for "running shoes" query)
+  - Query: "充電器 あいふぉん" => Product: "iPhone 充電ケーブル ライトニングケーブル"
+- Irrelevant (I): Items failing to fulfill a central aspect of the query
+  - Query: "風呂 ふた 溝なし" => Product: "重曹の激落ちくん 粉末タイプ 1kg"
+  - Query: "カップ麺 札幌" => "九州ドライベジ 乾燥野菜 九州産 野菜&わかめ ミックス 100g 1袋 みそ汁の具 ラーメンの具 カップ麵の具 インスタントラーメン スープ 非常食"
+
+I found the definition of judgment ambiguous.
+
+They estimated the accuracy of the human annotations by randomly sampling 100 cases and inspecting the assigned labels. While the overall agreement is 91%, the majority of the discrepancies (≈50% of them) were observed in irrelevant cases that were considered valid substitutes.
+
+A tiny percentage of discrepancies (about 15%) correspond to extreme cases, such as the confusion between Exact and Irrelevant, which probably is due to annotation mistakes.
 
 ### Label Distribution
 
-The dataset contains many pairs labeled “exact“ as shown below.
+The dataset contains many pairs labeled "exact" as shown below.
 
-<img src="https://user-images.githubusercontent.com/883148/198867553-1f55c0b1-a48f-4c89-8a5c-6020d485cfc0.png" width="480">
+<img width="600" src="https://user-images.githubusercontent.com/883148/200149019-2a09e261-844a-4765-8453-c102aa6292c6.png">
 
 I computed NDCG on the shuffled dataset and it was 0.7478.
 
-<img src="https://user-images.githubusercontent.com/883148/198869106-c12ec5da-3236-4c81-9aa6-c4fdda7941ac.png" width="480">
+<img src="https://user-images.githubusercontent.com/883148/198869106-c12ec5da-3236-4c81-9aa6-c4fdda7941ac.png" width="600">
 
 _"ウエストバッグ (NDCG: 0.9999)"_
 
