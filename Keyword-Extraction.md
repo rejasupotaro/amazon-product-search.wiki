@@ -58,6 +58,8 @@ MultipartiteRank ([Boudin, 2018](https://arxiv.org/abs/1803.08721)) first extrac
 
 ## Embedding-based Methods
 
+KeyBERT ([Sharma and Li, 2018](https://github.com/MaartenGr/KeyBERT)) is based on the premise that representative keywords should be close to the whole text in the latent space. It converts the given text and candidate keywords into embeddings using BERT and their cosine similarity is used as the score.
+
 # Supervised Methods
 
 # References
