@@ -1,18 +1,18 @@
-As we have seen in [[Dataset]] and [[Experiments]], indexing descriptions and bullet points along with titles increases total hits but in return increases the noise in SERPs, negatively impacting the user experience. Therefore, a solution is needed to extract the essential information from documents.
+As we have seen in [[Dataset]] and [[Experiments]], indexing descriptions and bullet points along with titles increases total hits but in return increases the noise in SERPs, negatively impacting the user experience. Therefore, a solution is needed to extract the essential information from documents for indexing.
 
 There are various methods out there but the process can be seen as consisting of two stages:
 
-- Candidate Generation
-  - At the candidate generation state, words in the same window of arbitrary size will be candidates.
-  - POS tagging can be employed to filter out uninformative candidates.
-- Candidate Weighting
-  - Score each candidate in an arbitrary way.
+- **Candidate Generation** generates a set of candidates from the given text.
+  - Usually, words in the same window of arbitrary size (unigram, bigram, trigram, ...) will be a candidate.
+  - The number of candidates can easily explode. POS tagging can be employed to filter out uninformative candidates before the next phase.
+- **Candidate Weighting** scores each candidate in an arbitrary way.
+  - Usually, this process, which may use a large complex model, is computationally intensive.
 
 Then, get the top N candidates with the highest scores.
 
 # What is essential information?
 
-The goal is to maximize the effectiveness of the system... This section needs to be explained in more detail.
+The goal is to maximize the effectiveness of the system. _This section needs to be discussed in more detail._
 
 Let's see if existing methods can help us achieve our goals.
 
