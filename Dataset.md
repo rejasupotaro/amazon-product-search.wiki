@@ -31,7 +31,7 @@ I exclude products with no description from the analysis.
 
 </details>
 
-I examined the distribution of text lengths. It turns out that titles are longer than expected. The longest was 400 characters, which seems to be the upper limit set by the platform. The color name field also seems strange. It is possible that they are more like sentences than just color names, such as "赤" (1 character), "群青" (2 characters), etc.
+I checked the distribution of text lengths. It turns out that titles are longer than expected. The longest was 400 characters, which seems to be the upper limit set by the platform. The color name field also seems strange. It is possible that they are more like sentences than just color names, such as "赤" (1 character), "群青" (2 characters), etc.
 
 |       |   title_length |   description_length |    brand_length |   color_name_length |
 |:------|------------:|------------------:|-------------:|-----------------:|
@@ -64,7 +64,7 @@ Titles usually seem to consist of the product name and their attributes as shown
 
 > スマホケース iPhone XS MAX ケース フカップル おしゃれ iPhoneケース 携帯ケース 耐衝撃 すり傷防止 ワイヤレス充電対応 TPU素材 IMDプロセス 耐摩耗性、色あせなどの耐光性に優れています ブラック (iPhone XS MAX, she)
 
-Products with short titles look as follows. I wonder if they are valid products sold on Amazon.
+Examples of products with short titles are as follows. I wonder if they are valid products sold on Amazon.
 
 | product_id   | product_title   |   product_description |   product_bullet_point | product_brand         |   product_color_name |
 |:-------------|:----------------|----------------------:|-----------------------:|:----------------------|---------------------:|
@@ -99,16 +99,16 @@ It appears that sellers can put HTML tags such as `<b>`, `<br>`, `<p>`, `<ul>`, 
 
 ## Bullet Point
 
-The bullet point field seems to list attributes related to the product.
+The bullet point field appears to list attributes related to the product.
 
 > 偏光レンズ:99%のUV400保護コーティング、有害な紫外線を100％ブロック、乱反射をカットして心地良い光を取り込むことで目への負担を軽減してくれます。レンズは7枚4層です。1枚目の層は、偏光層です。 2，3枚目の層は、耐久性を増すために、層を結合しています。4，5枚目の層は、紫外線を吸収するUV保護層です。 6，7枚目の層は、飛散防止層です。\n真のRVレンズ：我々は使用した材料がすべて最高だと自負しています。当社のレンズは高品質のレンズで製造され、眩しさのない世界をあなたは見ることができます。様々なアウトドア活動で傷つけられないあなたの目を保護して、目の疲労を軽減します。同時に、私たちのメガネは、衝撃に強く傷つきにくいです。\n耐久性に優れた柔軟で快適なフレーム：私たちのサングラスフレームは、最高品質のTR90素材で製造されています。そして超軽量、耐衝撃です。弾力性のあるフレームが顔に快適であり、これは屋外の自転車、釣り、野球、テニス、ゴルフ、スキー、ランニング、ドライブや他のさまざまなスポーツ活動に従事しているとき、理想的な選択です。\nファッションの設計：ファッションの設計は主に全体的なラインと多彩なレンズに反映されています。様々なスタイルにあってかけて快適に感じます。ユニセックスの理想的な選択です。\nベストギフトの選択：あなたの家族、恋人や友人がアウトドア愛好家、釣り人、ドライバー、スポーツ選手であれば、Dudumaサングラスが最良の選択です。そして誕生日、クリスマス、バレンタインデー、母の日、父の日、感謝祭の日や記念日などの高品質な贈り物に最良の選択です。
 
 > 【 セット内容 】 ： オリジナルバンブーメガネケース・マイクロファイバークロスケース・商品保証書\n【 カラーレンズ 】 ： ライトグレー/ブラック ライトイエロー/ブラック ライトブルー/ブラック ライトグリーン/レオパード ライトピンク/ブラック \u200bライトブルー/マッドブラック ライトグレー/スモーククリア・ガン ライトブルー/ミルキーグレー・ガン ライトブラウン/ミルキーベージュ・ゴールド グリーン/シャンパンゴールドクリア・ゴールド ライトブラウン×ブル\n【 クリアレンズ 】 ： クリア/ブラック クリア/レオパード クリア/マッドブラック クリア/ブラウン クリア/マッドレオパード クリア/ブラック・ゴールド クリア/レオパード・ゴールド 【 ミラーレンズ 】 ： ブルー(ミラー)/マッドブラック ピンク(ミラー)/マッドブラック シルバー(ミラー)/マッドブラック シルバー(ミラー)/マッドレオパード\n【 ダブルカラーレンズ 】 ： ライトスモーク×イエロー/マッドブラック ライトパープル×グリーン/マッドブラック ライトスモーク×ピンク/ブラック ライトブラウン×イエロー/ブラック ライトオレンジ×スモーク/レオパード ライトブルー×イエロー/マッドブラック\n【 NEWカラー 】 ： クリア/スモーククリア クリア/ミルキーグレー クリア/ミルキーベージュ・ゴールド
 
-We can see that this field contains newlines. It turns out that each product can have up to 5 bullet points.
+We can see that this field contains newlines.
 
 ```python
-> df["product_bullet_point_num_lines"] = df["product_bullet_point"].apply(lambda s: len(s.splitlines()) if isinstance(s, str) or not math.isnan(s) else None)
+> df["product_bullet_point_num_lines"] = df["product_bullet_point"].apply(lambda s: len(s.splitlines()) if isinstance(s, str) else None)
 > df["product_bullet_point_num_lines"].describe()
 count    250696.000000
 mean          4.145451
@@ -160,13 +160,13 @@ We can merge this dataset with the catalog dataset on `product_id`.
 
 It is said that most frequent queries are easy to solve with standard state-of-the-art search engine techniques. For this reason, they used a variety of sampling strategies to extract more _interesting_ or _challenging_ queries. The following lists the sampling strategies used for the dataset.
 
-- Behavioral: Extract queries with untypical click distribution.
-- Price Pattern: Extract queries with untypical price distribution.
-- Negations: Extract queries with negations such as "2つ折り財布 小銭入れなし", "3人がけソファーカバー肘なし", and "26インチ 自転車 変速なし".
-- Parse Pattern: Extract queries with some linguistic complexity.
+- **Behavioral**: Extract queries with untypical click distribution.
+- **Price Pattern**: Extract queries with untypical price distribution.
+- **Negations**: Extract queries with negations such as "2つ折り財布 小銭入れなし", "3人がけソファーカバー肘なし", and "26インチ 自転車 変速なし".
+- **Parse Pattern**: Extract queries with some linguistic complexity.
   - Queries containing adjectives such as "安いヘッドセット" and "バッテリー 軽い".
   - Queries containing quantities such as "1.5倍巻き トイレットペーパー", "28センチ クッション", and "2歳 机 椅子".
-- Other: Extract queries randomly and remove those that result in perfect or near-perfect results.
+- **Other**: Extract queries randomly and remove those that result in perfect or near-perfect results.
 
 Note that this made the retrieval/ranking task more interesting, but also biased the sampled queries.
 
@@ -183,13 +183,13 @@ It contains 12,687 unique queries.
 
 Each query-result pair was manually annotated with Exact/Substitute/Complement/Irrelevant labels by humans trained on the task.
 
-- Exact (E): Item satisfying all query specifications (e.g. product, material, and size)
+- **Exact**: Item satisfying all query specifications (e.g. product, material, and size)
   - Query: "単4 充電池 8本" => Product: "Amazonベーシック 充電池 単4形8個セット"
-- Substitute (S): Items failing to fulfill some aspects of the query 
+- **Substitute**: Items failing to fulfill some aspects of the query 
   - Query: "赤星 缶ビール" => Product: "サッポロラガー(赤星) 大瓶 x 6本"
-- Complement (C): Items failing to fulfill the query, but could be used in combination with an exact item (e.g. track pants for "running shoes" query)
+- **Complement**: Items failing to fulfill the query, but could be used in combination with an exact item (e.g. track pants for "running shoes" query)
   - Query: "充電器 あいふぉん" => Product: "iPhone 充電ケーブル ライトニングケーブル"
-- Irrelevant (I): Items failing to fulfill a central aspect of the query
+- **Irrelevant**: Items failing to fulfill a central aspect of the query
   - Query: "風呂 ふた 溝なし" => Product: "重曹の激落ちくん 粉末タイプ 1kg"
   - Query: "カップ麺 札幌" => "九州ドライベジ 乾燥野菜 九州産 野菜&わかめ ミックス 100g 1袋 みそ汁の具 ラーメンの具 カップ麵の具 インスタントラーメン スープ 非常食"
 
