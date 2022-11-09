@@ -48,7 +48,42 @@ title^10,bullet_point^1 | 7079 | 0.0682 | 0.4703 | 0.4897 | 0.6772
 title^2,bullet_point^1 | 7079 | 0.0682 | 0.4721 | 0.4884 | 0.6764
 title^1,bullet_point^1 | 7079 | 0.0682 | 0.4632 | 0.4689 | 0.6618
 
+## Synonym Expansion
 
+### Experimental Setup
+
+- 339,059 docs
+- 5,000 queries
+
+name | fields | enable_synonym_expansion | top_k
+-- | -- | -- | --
+title | product_title | FALSE | 100
+title,description | product_title,product_description | FALSE | 100
+title,bullet_point | product_title,product_bullet_point | FALSE | 100
+title,brand | product_title,product_brand | FALSE | 100
+title,color | product_title,product_color_name | FALSE | 100
+query expansion + title | product_title | TRUE | 100
+query expansion + title,description | product_title,product_description | TRUE | 100
+query expansion + title,bullet_point | product_title,product_bullet_point | TRUE | 100
+query expansion + title,brand | product_title,product_brand | TRUE | 100
+query expansion + title,color | product_title,product_color_name | TRUE | 100
+
+
+
+### Results
+
+variant | total_hits | zero_hit_rate | recall | map | ndcg
+-- | -- | -- | -- | -- | --
+query expansion + title,brand | 6637 | 0.0458 | 0.4916 | 0.4823 | 0.6719
+query expansion + title,color | 6629 | 0.0434 | 0.4823 | 0.4828 | 0.6727
+query expansion + title | 6620 | 0.0512 | 0.4823 | 0.4823 | 0.6719
+query expansion + title,description | 7017 | 0.049 | 0.4762 | 0.4598 | 0.6539
+query expansion + title,bullet_point | 7112 | 0.0494 | 0.4761 | 0.4603 | 0.6546
+title,brand | 6552 | 0.0608 | 0.4753 | 0.4888 | 0.6749
+title,color | 6545 | 0.0566 | 0.4644 | 0.49 | 0.676
+title | 6534 | 0.0676 | 0.4643 | 0.4892 | 0.6747
+title,description | 6940 | 0.064 | 0.4587 | 0.4698 | 0.6604
+title,bullet_point | 7035 | 0.064 | 0.4584 | 0.4693 | 0.6603
 
 ## Keyword Extraction
 
