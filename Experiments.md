@@ -110,6 +110,32 @@ title,position_rank(description+bullet_point) | 4883 | 0.1048 | 0.1138 | 0.5677 
 title,description,bullet_point | 5904 | 0.099 | 0.1156 | 0.557 | 0.7102
 title,yake(description+bullet_point) | 4646 | 0.1026 | 0.1132 | 0.5521 | 0.7054
 
+## Reranking
+
+### Experimental Setup
+
+- 339,059 docs
+- 5,000 queries
+
+name | fields | enable_synonym_expansion | top_k | reranker
+-- | -- | -- | -- | --
+title | product_title | FALSE | 100 | NoOpReranker
+title,bullet_point | product_title,product_description | FALSE | 100 | NoOpReranker
+title + random reranker | product_title | FALSE | 100 | RandomReranker
+title,bullet_point + random reranker | product_title,product_description | FALSE | 100 | RandomReranker
+
+### Results
+
+variant | total_hits | zero_hit_rate | recall | map | ndcg
+-- | -- | -- | -- | -- | --
+title | 6652 | 0.0654 | 0.4676 | 0.494 | 0.6786
+title,bullet_point | 7066 | 0.0638 | 0.4631 | 0.4724 | 0.6619
+title + random reranker | 6652 | 0.0654 | 0.4676 | 0.1845 | 0.4485
+title,bullet_point + random reranker | 7066 | 0.0638 | 0.4631 | 0.1758 | 0.4392
+
+
+
+
 ## Sparse vs. Dense
 
 ### Experimental Setup
