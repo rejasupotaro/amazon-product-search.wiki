@@ -15,7 +15,7 @@ It contains 339,061 rows. While almost all products have titles, 44% appear to h
 | product_description  | object  | 0.559306    |     154.465   |
 | product_bullet_point | object  | 0.260617    |     192.079   |
 | product_brand        | object  | 0.172243    |       8.21589 |
-| product_color_name   | object  | 0.545067    |       2.68352 |
+| product_color        | object  | 0.545067    |       2.68352 |
 | product_locale       | object  | 0           |       2       |
 
 I exclude products with no description from the analysis.
@@ -24,7 +24,7 @@ I exclude products with no description from the analysis.
 
 <summary>Products with no description</summary>
 
-| product_id   |   product_title |   product_description |   product_bullet_point | product_brand      |   product_color_name | product_locale   |
+| product_id   |   product_title |   product_description |   product_bullet_point | product_brand      |   product_color | product_locale   |
 |:-------------|----------------:|----------------------:|-----------------------:|:-------------------|---------------------:|:-----------------|
 | B087P61VVL   |             nan |                   nan |                    nan | MINI-LOVE          |                  nan | jp               |
 | B082VPGY96   |             nan |                   nan |                    nan | メイドインたんたん |                  nan | jp               |
@@ -33,7 +33,7 @@ I exclude products with no description from the analysis.
 
 I checked the distribution of text lengths. It turns out that titles are longer than expected. The longest was 400 characters, which seems to be the upper limit set by the platform. The color name field also seems strange. It is possible that they are more like sentences than just color names, such as "赤" (1 character), "群青" (2 characters), etc.
 
-|       |   title_length |   description_length |    brand_length |   color_name_length |
+|       |   title_length |   description_length |    brand_length |   color_length |
 |:------|------------:|------------------:|-------------:|-----------------:|
 | count | 339059      |        149422     | 280660       |     154250       |
 | mean  |     61.9471 |           350.505 |      9.92549 |          5.89872 |
@@ -66,7 +66,7 @@ Titles usually seem to consist of the product name and their attributes as shown
 
 Examples of products with short titles are as follows. I wonder if they are valid products sold on Amazon.
 
-| product_id   | product_title   |   product_description |   product_bullet_point | product_brand         |   product_color_name |
+| product_id   | product_title   |   product_description |   product_bullet_point | product_brand         |   product_color |
 |:-------------|:----------------|----------------------:|-----------------------:|:----------------------|---------------------:|
 | B07FCTYPZN   | R               |                   nan |                    nan | nan                   |                  nan |
 | B085ZPT4LZ   | 靴              |                   nan |                    nan | CosyInSofa            |                  nan |
