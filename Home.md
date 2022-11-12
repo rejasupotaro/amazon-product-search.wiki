@@ -5,6 +5,6 @@
 - [[Keyword Extraction]]
 - Keyword Generation
 - Attribute Value Extraction
-- Synonym Expansion
+- [[Synonym Expansion]]
 - Dense Retrieval
 - Re-Ranking
