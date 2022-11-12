@@ -1,6 +1,10 @@
 # Overview
 
-In this project, I am experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from [here](https://www.aicrowd.com/challenges/esci-challenge-for-improving-product-search/dataset_files). It contains two files: `product_catalogue-v0.3.csv.zip` (Product Catalogue) and `train-v0.3.csv.zip` (Relevance Judgements).
+In this project, I am experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from https://github.com/amazon-science/esci-data. It contains three files:
+
+- `shopping_queries_dataset_examples.parquet` (Relevance Judgements)
+- `shopping_queries_dataset_products.parquet` (Product Catalogue)
+- `shopping_queries_dataset_sources.csv` (Query Sampling Source)
 
 In the following sections, we walk through how they look. Since I am primarily working on Japanese search systems, the following analysis is based on Japanese data.
 
