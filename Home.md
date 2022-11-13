@@ -1,9 +1,9 @@
 - [[Dataset]]
 - [[Evaluation]]
 - [[Experiments]]
-- Indexing
+- [[Indexing]]
 - [[Keyword Extraction]]
-- Keyword Generation
+- [[Keyword Generation]]
 - Attribute Value Extraction
 - [[Synonym Expansion]]
 - Dense Retrieval
