@@ -1,1 +1,105 @@
-- https://github.com/castorini/docTTTTTquery
+https://github.com/castorini/docTTTTTquery
+
+## Before Fine-Tuning
+
+- Source: 鳥オウム止まり、天然木鳥パーチスタンドプラットフォーム足研削スティックセット鳥ケージアクセサリーparakeetsのため、オカメインコ、セキセイインコ、conures - 7-8センチメートル15センチメートル
+  - Ground Truth (Query): 記録映画オウム インコ
+  - Generated Query 1: 鳥パーチの身長
+  - Generated Query 2: 鳥オウム止まりの大きさ
+  - Generated Query 3: 鳥のパーチとは何ですか
+- Source: 【創業１４６年べっ甲の菊池セール中】本鼈甲 かんざし 本珊瑚付 １９ 和装髪飾り べっ甲 かんざし 鼈甲 ピン べっこう 珊瑚かんざし【全商品セール中】鼈甲櫛 ピン
+  - Ground Truth (Query): べっ甲の菊池
+  - Generated Query 1: 本鼈甲付
+  - Generated Query 2: べっ甲ピンの種類
+  - Generated Query 3: べっ甲は何色ですか
+- Source: iphone 充電ケーブル 短い, DETHINTONライトニングケーブル25cm 高耐久ナイロン USB充電ケーブル 急速充電iPhone8/ iPhone8 Plus/iPhone X/ iPhone7/iPhone7 Plus/6/6S//6 Plus/5/SE/iPad/iPod対応のlightning ケーブル断線防止 (5本セット/ホワイト))
+  - Ground Truth (Query): iphone 充電ケーブル 0.25
+  - Generated Query 1: iPhone用のライトニングケーブルの種類
+  - Generated Query 2: iPhone用のライトニングケーブル
+  - Generated Query 3: iPhoneの充電ケーブルはどのくらいですか
+- Source: ツインバード マイナスイオン発生空気清浄機 ~12畳 パールホワイト AC-D358PW
+  - Ground Truth (Query): パナソニック 空気清浄機 加湿なし
+  - Generated Query 1: ツインバード空気清浄機
+  - Generated Query 2: ツインバード空気清浄機のサイズ
+  - Generated Query 3: ツインバード空気清浄機はどれくらい良いですか
+- Source: Echo Dot (エコードット)第3世代 - スマートスピーカー with Alexa、チャコールGround Truth (Query): アレクサ
+  - Generated Query 1: オハイオ州のどのスマートスピーカーがエコードットですか?
+  - Generated Query 2: エコードットは何世代ですか
+  - Generated Query 3: エコードットとは
+- Source: 尾木ママの「叱らない」子育て論Ground Truth (Query): しからない 子育て
+  - Generated Query 1: 尾木ママは叱らない
+  - Generated Query 2: 尾木ママの叱らない子育て論は何ですか
+  - Generated Query 3: 尾木ママは叱らない子育て論をどのように説明しましたか
+- Source: KAMIKA クリアスカルプミスト [ 医薬部外品 ドライシャンプー 汗 消臭 デオドラント ] 1本 60ml
+  - Ground Truth (Query): kamika シャンプー
+  - Generated Query 1: kamikaの頭皮用液体は乾くのを防ぎますか
+  - Generated Query 2: カモリカのスカルプミストは誰ですか
+  - Generated Query 3: カミックシャンプーの量
+- Source: livinbox パーツキャビネット 14引き出し ブラック A9-1310-BK
+  - Ground Truth (Query): 引き出し工具入れ
+  - Generated Query 1: livinボックスの引き出し
+  - Generated Query 2: livinboxボックス
+  - Generated Query 3: 詰め替えキャビネットの寸法は何ですか
+- Source: ブルーラベル ルームフレグランス オーシャンブルー 50ml(芳香剤 リードディフューザー 海の爽快さを思い出させる香り)
+  - Ground Truth (Query): グローバル プロダクト プランニング
+  - Generated Query 1: オーシャンブルーの香水の匂いはどうですか
+  - Generated Query 2: オーシャンブルーに適したフレグランス
+  - Generated Query 3: 海の香水のボトル
+- Source: [エドウイン] ジーンズ 503 スリムテーパード E50302 メンズ ワンウォッシュ 31
+  - Ground Truth (Query): エドウィン503メンズ
+  - Generated Query 1: エドウェインとは
+  - Generated Query 2: エドウインスリムテーパード
+  - Generated Query 3: エドウインジーンズとは
+- Source: TIANSHU ソファーカバー 3人掛け 肘なし 無地 縦横弾力 ストレッチ フィットタイプ 肘付き 滑り止め 柔らかい 伸縮素材伸び良く 四季適用 超便利 (肘なし,ベージュ)
+  - Ground Truth (Query): 伸びるソファーカバー 肘なし
+  - Generated Query 1: テイナスの肘なしシート
+  - Generated Query 2: ネクタイシューチェアカバーのサイズ
+  - Generated Query 3: ティアンシャソファとは
+
+## After Fine-Tuning
+
+- Source: 天然生活 ジューシーカルパス (500g) 訳あり おつまみ おやつ 国内製造 業務用 お徳用 ドライソーセージ
+  - Ground Truth (Query): サラミソーセージ 訳あり
+  - Generated Query 1: ジャングル リットル サービング
+  - Generated Query 2: ジューシー カルパス
+  - Generated Query 3: サービング オリジナル 缶詰
+- Source: ファブリーズ 消臭芳香剤 クローゼット専用 置き型 さわやかなランドリーの香り 本体130g
+  - Ground Truth (Query): ファブリーズ クローゼット
+  - Generated Query 1: ランドリー 水のいらない粉なし食器カバー
+  - Generated Query 2: ランドリーの香りがする芳香剤
+  - Generated Query 3: フロリダ ティッシュ 箱なし
+- Source: wisers タッチペン・保護フィルム付 docomo dtab Compact d-42A 8.0インチ タブレット 専用 ケース カバー [2020 年 新型] ダークブルー
+  - Ground Truth (Query): ドコモタブレットdtabカバー
+  - Generated Query 1: d-42a ケース タブレット
+  - Generated Query 2: タブレット タブレットケース
+  - Generated Query 3: タブレット ケース
+- Source: イワタニ スモークレス焼肉グリル やきまる CB-SLG-1
+  - Ground Truth (Query): 煙 出 ない バーベキュー コンロ
+  - Generated Query 1: 焼肉プレート 煙が出ない
+  - Generated Query 2: 煙が出ない鍋
+  - Generated Query 3: スモークレス焼肉グリル
+- Source: ぼくたちは勉強ができない 14 (ジャンプコミックスDIGITAL)
+  - Ground Truth (Query): 僕たちは勉強ができない
+  - Generated Query 1: ぼくたちは勉強できない
+  - Generated Query 2: ぼくたちは勉強ができない
+  - Generated Query 3: ぼくたちは勉強できません
+- Source: サロモン(SALOMON) スノーボード 板 ボード ASSASSIN（アサシン）2021-22年モデル メンズ L41504300 159 one color
+  - Ground Truth (Query): inline skate salomon
+  - Generated Query 1: スノーモン スノーボード
+  - Generated Query 2: スノーシュー かっこいい
+  - Generated Query 3: salomon 板
+- Source: AGLED LEDシーリングライト 8畳 調光 メーカー保証 リモコン付き アイリスオーヤマ 省エネ 長寿命 照明ライト インテリア照明 簡単取付 部屋 和室 ACL-8DG
+  - Ground Truth (Query): シーリングライト 8畳
+  - Generated Query 1: シーリングライト
+  - Generated Query 2: アイリスオーヤマ シーリングライト 8畳
+  - Generated Query 3: シーリングライト アイリスオーヤマ
+- Source: 強炭酸水 KUOS クオス 大分県日田産 500ml × 24本
+  - Ground Truth (Query): 炭酸水 ラベルなし
+  - Generated Query 1: クオス水のいらない水のいらない水のいらない液体水のいらない液体水のいらない水のいらない液体液体水のいらない水のいらない水のいらない液体液体炭酸水
+  - Generated Query 2: きゅうりの甘水とは何ですか
+  - Generated Query 3: クオス 水のいらない水のいらない水のいらない水を洗い流さない方法
+- Source: わたしの心が傷つかないように ひとりでいたいけど、ひとりになりたくない自分のために
+  - Ground Truth (Query): きずつかない
+  - Generated Query 1: 心を傷つかないようにひとりでいたいけどどこかでいたいけど、ひとりでいたいけど、ひとりでいたいのだけどひとりでいたいのだけどひとりでいたいのだけどひとりでいたいけど、ひとりでいたいけど、ひとりでいたいのだけどひとりでいたいけど、ひとりになりたくない ကိုယ့္ために
+  - Generated Query 2: 心が傷つかないように ひとりでいたいけど、ひとりでいたいのだけど、ひとりでいたいけれど、ひとりでいたいのだけど、ひとりになりたくない自分を思いつかないように ひとりでいたいのだけど、ひとりでいたいのだけど、ひとりでいたいのだけど、ひとりでいたいのだけど、ひとりでいたいのだけど、ひとりになりたくない自分を
+  - Generated Query 3: 心を傷つかないように
