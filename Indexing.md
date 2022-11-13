@@ -1,5 +1,4 @@
-- https://beam.apache.org/
-- https://cloud.google.com/blog/products/data-analytics/ml-inference-in-dataflow-pipelines
+The document indexing pipeline is built on top of [Apache Beam](https://beam.apache.org/). It follows the machine learning patterns described in [Machine learning patterns with Apache Beam and the Dataflow Runner, part I](https://cloud.google.com/blog/products/data-analytics/ml-inference-in-dataflow-pipelines). The pipeline processes and indexes products as illustrated below.
 
 ```mermaid
 graph TD
