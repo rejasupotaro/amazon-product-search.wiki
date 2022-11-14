@@ -1,24 +1,19 @@
-As we have seen in [[Dataset]] and [[Experiments]], indexing descriptions and bullet points along with titles increases total hits but in return increases the noise in SERPs, negatively impacting the user experience. Therefore, a solution is needed to extract the essential information from documents for indexing.
+[[Dataset]] and [[Experiments]] shows that indexing descriptions and bullet points along with titles increases total hits but in return increases the noise in SERPs, negatively impacting user experience. Therefore, a solution is needed to extract a set of representative keywords from a document.
 
-There are various methods out there but the process can be seen as consisting of two stages:
+There are various methods but in general, this task can be broken down into two stages:
 
 - **Candidate Generation** generates a set of candidates from the given text.
   - Usually, words in the same window of arbitrary size (unigram, bigram, trigram, ...) will be a candidate.
   - The number of candidates can easily explode. POS tagging can be employed to filter out uninformative candidates before the next phase.
 - **Candidate Weighting** scores each candidate in an arbitrary way.
   - Usually, this process, which may use a large complex model, is computationally intensive.
+  - Then return top N candidates with the highest scores.
 
-Then, get the top N candidates with the highest scores.
+The following sections elabroate on each method.
 
-# What is essential information?
+## Supervised Methods
 
-The goal is to maximize the effectiveness of the system. _This section needs to be discussed in more detail._
-
-Let's see if existing methods can help us achieve our goals.
-
-# Supervised Methods
-
-## Statistics-based Methods
+### Statistics-based Methods
 
 This type of method incorporates statistical heuristics (TF, IDF, position, etc) as well as context-aware statistics such as word-word co-occurrence information.
 
@@ -44,24 +39,37 @@ $$
 
 The smaller the score the more meaningful the keyword will be.
 
-## Graph-based Ranking Methods
+### Graph-based Ranking Methods
 
 This method constructs a graph where nodes are candidate phrases and each edge connects related phrases. The goal is to rank the nodes using a graph-based ranking method such as Google's PageRank ([Brin and Page, 1998](http://ilpubs.stanford.edu:8090/422/)).
 
 PositionRank is an extension of SingleRank ([Wan and Xiao, 2008](https://www.aaai.org/Papers/AAAI/2008/AAAI08-136.pdf)), which is an extension TextRank ([Mihalcea and Tarau, 2004](https://aclanthology.org/W04-3252.pdf)).
 
-## Topic-based Methods
+### Topic-based Methods
 
 Topic-based methods attempt to extract keywords that are representative of the document in terms of the topics. Such methods usually apply clustering techniques or Latent Dirichlet Allocation to detect the main topics discussed.
 
 MultipartiteRank ([Boudin, 2018](https://arxiv.org/abs/1803.08721)) first extracts candidate phrases. Then, the candidate phrases are grouped into separate topics by clustering. In the next stage, a graph of topics is constructed whose edges are weighted and adjusted based on a measure that considers phrases' offset positions in the text. Then, rank the topics and one keyword candidate is selected from each of the N most important topics.
 
-## Embedding-based Methods
+### Embedding-based Methods
 
 KeyBERT ([Sharma and Li, 2018](https://github.com/MaartenGr/KeyBERT)) is based on the premise that representative keywords should be close to the whole text in the latent space. It converts the given text and candidate keywords into embeddings using BERT and their cosine similarity is used as the score.
 
-# Supervised Methods
+## Supervised Methods
 
-# References
+## Experimental Setup
+
+We compare three indices:
+
+- (1) Title
+- (2) Title + Description + Bullet Point
+- Title + Keywords extracted from Description and Bullet Point
+  - (3) YAKE
+  - (4) PositionRank
+  - (5) MultipartiteRank
+
+## Results
+
+## References
 
 - [A Review of Keyphrase Extraction](https://arxiv.org/abs/1905.05044)
