@@ -1,3 +1,18 @@
+This wiki describes the work on the dataset and the search system.
+
+- [[Dataset]]
+- [[Evaluation]]
+- [[Experiments]]
+- [[Indexing]]
+- [[Keyword Extraction]]
+- [[Keyword Generation]]
+- Attribute Value Extraction
+- [[Synonym Expansion]]
+- Dense Retrieval
+- Re-Ranking
+
+Each section is connected as illustrated below.
+
 ```mermaid
 flowchart TD
     subgraph Dataset
@@ -34,14 +49,3 @@ flowchart TD
     Sources --> Evaluation
     Synonyms --> Retrieval
 ```
-
-- [[Dataset]]
-- [[Evaluation]]
-- [[Experiments]]
-- [[Indexing]]
-- [[Keyword Extraction]]
-- [[Keyword Generation]]
-- Attribute Value Extraction
-- [[Synonym Expansion]]
-- Dense Retrieval
-- Re-Ranking
