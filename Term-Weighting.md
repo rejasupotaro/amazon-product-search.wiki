@@ -3,3 +3,4 @@
 - https://arxiv.org/abs/2104.12016
 - https://arxiv.org/abs/2010.00768
 - https://arxiv.org/abs/2104.07186
+- [Wacky Weights in Learned Sparse Representations and the Revenge of Score-at-a-Time Query Evaluation](https://arxiv.org/abs/2110.11540)
