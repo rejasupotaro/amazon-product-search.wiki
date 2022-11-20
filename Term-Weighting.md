@@ -3,4 +3,5 @@
 - https://arxiv.org/abs/2104.12016
 - https://arxiv.org/abs/2010.00768
 - https://arxiv.org/abs/2104.07186
+- [SPLADE v2: Sparse Lexical and Expansion Model for Information Retrieval](https://arxiv.org/abs/2109.10086)
 - [Wacky Weights in Learned Sparse Representations and the Revenge of Score-at-a-Time Query Evaluation](https://arxiv.org/abs/2110.11540)
