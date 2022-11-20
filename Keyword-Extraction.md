@@ -7,11 +7,9 @@ There are various methods but in general, this task can be broken down into two 
   - The number of candidates can easily explode. POS tagging can be employed to filter out uninformative candidates before the next phase.
 - **Candidate Weighting** scores each candidate in an arbitrary way.
   - Usually, this process, which may use a large complex model, is computationally intensive.
-  - Then return top N candidates with the highest scores.
+  - Then return the top N candidates with the highest scores.
 
 The following sections elabroate on each method.
-
-## Supervised Methods
 
 ### Statistics-based Methods
 
@@ -54,8 +52,6 @@ MultipartiteRank ([Boudin, 2018](https://arxiv.org/abs/1803.08721)) first extrac
 ### Embedding-based Methods
 
 KeyBERT ([Sharma and Li, 2018](https://github.com/MaartenGr/KeyBERT)) is based on the premise that representative keywords should be close to the whole text in the latent space. It converts the given text and candidate keywords into embeddings using BERT and their cosine similarity is used as the score.
-
-## Supervised Methods
 
 ## Experimental Setup
 
