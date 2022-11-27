@@ -68,8 +68,6 @@ query expansion + title,bullet_point | product_title,product_bullet_point | TRUE
 query expansion + title,brand | product_title,product_brand | TRUE | 100
 query expansion + title,color | product_title,product_color_name | TRUE | 100
 
-
-
 ### Results
 
 variant | total_hits | zero_hit_rate | recall | map | ndcg
@@ -133,9 +131,6 @@ title,bullet_point | 7066 | 0.0638 | 0.4631 | 0.4724 | 0.6619
 title + random reranker | 6652 | 0.0654 | 0.4676 | 0.1845 | 0.4485
 title,bullet_point + random reranker | 7066 | 0.0638 | 0.4631 | 0.1758 | 0.4392
 
-
-
-
 ## Sparse vs. Dense
 
 ### Experimental Setup
@@ -156,4 +151,3 @@ variant | total_hits | zero_hit_rate | recall | map | ndcg
 sparse | 819 | 0.1598 | 0.0238 | 0.5916 | 0.7314
 hybrid | 891 | 0 | 0.0258 | 0.5638 | 0.7142
 dense | 100 | 0 | 0.0193 | 0.3738 | 0.5747
-
