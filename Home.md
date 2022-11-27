@@ -1,17 +1,17 @@
-This wiki describes the work on the dataset and the search system.
+This wiki is the place to share work on product search. The list of projects are as follows:
 
-- [[Dataset]]
-- [[Evaluation]]
-- [[Experiments]]
-- [[Indexing]]
-- [[Keyword Extraction]]
-- [[Keyword Generation]]
+- [[Dataset]] describes the dataset introduced by Amazon and performs exploratory data analysis.
+- [[Evaluation]] discusses how to evaluate search features using the dataset.
+- [[Experiments]] shares the results of various experiments implemented in this repository.
+- [[Indexing]] explains how products are indexed in this repository.
+- [[Synonym Expansion]] discusses the vocabulary mismatch problem and possible solutions.
+- [[Keyword Extraction]] introduces techniques for extracting keywords from text.
+- [[Keyword Generation]] introduces techniques for generating keywords from text.
 - Attribute Value Extraction
-- [[Synonym Expansion]]
 - Dense Retrieval
 - Re-Ranking
 
-Each section is connected as illustrated below.
+Each search component is connected as shown in the figure below.
 
 ```mermaid
 flowchart TD
