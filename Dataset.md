@@ -35,7 +35,7 @@ I exclude products with no description from the analysis.
 
 </details>
 
-I checked the distribution of text lengths. It turns out that the titles are longer than I expected. The longest was 400 characters, which seems to be the upper limit set by the platform. Color names also look strange. It is possible that they are more like sentences than just color names, such as "赤" (1 character), "群青" (2 characters), etc.
+I checked the distribution of text lengths. It turns out that the titles are longer than I expected. The longest was 400 characters, which seems to be the upper limit set by the platform. The color field also looks strange. It is possible that they are more like sentences than just regular color names, such as "赤" (1 character), "群青" (2 characters), etc.
 
 |       |   title_length |   description_length |    brand_length |   color_length |
 |:------|------------:|------------------:|-------------:|-----------------:|
