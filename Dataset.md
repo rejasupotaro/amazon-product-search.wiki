@@ -1,12 +1,12 @@
 # Overview
 
-In this project, I am experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from https://github.com/amazon-science/esci-data. It contains three files:
+In this project, I'm experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from https://github.com/amazon-science/esci-data. It contains three files:
 
 - `shopping_queries_dataset_examples.parquet` (Relevance Judgements)
 - `shopping_queries_dataset_products.parquet` (Product Catalogue)
 - `shopping_queries_dataset_sources.csv` (Query Sampling Source)
 
-In the following sections, we walk through how they look. Since I am primarily working on Japanese search systems, the following analysis is based on Japanese data.
+In the following sections, we walk through how they look. Since I'm primarily working on Japanese search systems, the following analysis is based on Japanese data.
 
 # Product Catalogue
 
@@ -35,7 +35,7 @@ I exclude products with no description from the analysis.
 
 </details>
 
-I checked the distribution of text lengths. It turns out that titles are longer than expected. The longest was 400 characters, which seems to be the upper limit set by the platform. The color name field also seems strange. It is possible that they are more like sentences than just color names, such as "赤" (1 character), "群青" (2 characters), etc.
+I checked the distribution of text lengths. It turns out that the titles are longer than I expected. The longest was 400 characters, which seems to be the upper limit set by the platform. Color names also look strange. It is possible that they are more like sentences than just color names, such as "赤" (1 character), "群青" (2 characters), etc.
 
 |       |   title_length |   description_length |    brand_length |   color_length |
 |:------|------------:|------------------:|-------------:|-----------------:|
@@ -48,11 +48,11 @@ I checked the distribution of text lengths. It turns out that titles are longer 
 | 75%   |     81      |           497     |     13       |          7       |
 | max   |    400      |          3940     |     91       |        100       |
 
-The paper provides the meaning of each field.
+The paper provides the definition of each field.
 
-> - product_title: the title of the product as it appears in the amazon.com site
+> - product_title: the title of the product as it appears on the amazon.com site
 > - product_description: the product description field as it appears in the amazon.com site
-> - product_bullet_point: the bullet point descriptions of the product as it appears in the amazon.com site
+> - product_bullet_point: the bullet point descriptions of the product as it appears on the amazon.com site
 > - product_brand: string representing the brand of the product
 > - product_color: string representing the color of the product, if applicable
 
