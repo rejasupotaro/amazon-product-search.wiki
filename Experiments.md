@@ -15,13 +15,15 @@ title,color | product_title,product_color_name | 100
 
 ### Results
 
-variant | total_hits | zero_hit_rate | recall | map | ndcg
+variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
 -- | -- | -- | -- | -- | --
-title,brand | 6641 | 0.0614 | 0.4805 | 0.4873 | 0.676
-title,color | 6633 | 0.06 | 0.4678 | 0.4866 | 0.6752
-title | 6624 | 0.068 | 0.4685 | 0.4859 | 0.6746
-title,bullet_point | 7117 | 0.066 | 0.4633 | 0.469 | 0.6619
-title,description | 7027 | 0.0664 | 0.4628 | 0.4666 | 0.6601
+title,brand | 6711 | 0.0794 | 0.464 | 0.673 | 0.928
+title,color | 6703 | 0.082 | 0.4472 | 0.6704 | 0.9283
+title | 6694 | 0.0954 | 0.4477 | 0.6693 | 0.9274
+title,description | 7088 | 0.0934 | 0.4416 | 0.6568 | 0.9253
+title,bullet_point | 7180 | 0.0934 | 0.4412 | 0.6546 | 0.925
+
+
 
 ## Different Weights
 
@@ -141,8 +143,8 @@ title,bullet_point + random reranker | 7066 | 0.0638 | 0.4631 | 0.1758 | 0.4392
 name | fields | top_k
 -- | -- | --
 sparse | product_title | 100
-dense | product_title | 100
-hybrid | product_title | 100
+dense | product_vector | 100
+hybrid | product_title,product_vector | 100
 
 ### Results
 
