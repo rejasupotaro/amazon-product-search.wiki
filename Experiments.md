@@ -135,7 +135,7 @@ title,bullet_point + random reranker | 7066 | 0.0638 | 0.4631 | 0.1758 | 0.4392
 
 ### Experimental Setup
 
-- 10,000 docs
+- 94,475 docs
 - 5,000 queries
 
 name | fields | top_k
@@ -146,8 +146,8 @@ hybrid | product_title | 100
 
 ### Results
 
-variant | total_hits | zero_hit_rate | recall | map | ndcg
+variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
 -- | -- | -- | -- | -- | --
-sparse | 819 | 0.1598 | 0.0238 | 0.5916 | 0.7314
-hybrid | 891 | 0 | 0.0258 | 0.5638 | 0.7142
-dense | 100 | 0 | 0.0193 | 0.3738 | 0.5747
+sparse | 5238 | 0.1098 | 0.1375 | 0.7054 | 0.9549
+hybrid | 5280 | 0 | 0.1547 | 0.6796 | 0.9547
+dense | 100 | 0 | 0.1149 | 0.5853 | 0.9534
