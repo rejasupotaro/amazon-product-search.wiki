@@ -23,8 +23,6 @@ title | 6694 | 0.0954 | 0.4477 | 0.6693 | 0.9274
 title,description | 7088 | 0.0934 | 0.4416 | 0.6568 | 0.9253
 title,bullet_point | 7180 | 0.0934 | 0.4412 | 0.6546 | 0.925
 
-
-
 ## Different Weights
 
 ### Experimental Setup
