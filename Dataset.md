@@ -1,16 +1,16 @@
 # Overview
 
-In this project, I'm experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from https://github.com/amazon-science/esci-data. It contains three files:
+In this project, I'm experimenting with the product search dataset introduced in [Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search](https://arxiv.org/abs/2206.06588) published by Amazon. You can download the dataset from https://github.com/amazon-science/esci-data. It contains the three files below:
 
-- `shopping_queries_dataset_examples.parquet` (Relevance Judgements)
 - `shopping_queries_dataset_products.parquet` (Product Catalogue)
+- `shopping_queries_dataset_examples.parquet` (Relevance Judgements)
 - `shopping_queries_dataset_sources.csv` (Query Sampling Source)
 
-In the following sections, we walk through how they look. Since I'm primarily working on Japanese search systems, the following analysis is based on Japanese data.
+In the following sections, we walk through how they look. Because I'm primarily working on Japanese search systems, the following analysis is based on the Japanese data where `product_locale == "jp"`.
 
 # Product Catalogue
 
-It contains 339,061 rows. While almost all products have titles, 44% appear to have no description.
+It contains 339,061 rows. While almost all products have titles, 56% of the items appear to have no description.
 
 | column               | dtype   |   nan_rate |   mean_length |
 |:---------------------|:--------|------------:|--------------:|
@@ -28,14 +28,14 @@ I exclude products with no description from the analysis.
 
 <summary>Products with no description</summary>
 
-| product_id   |   product_title |   product_description |   product_bullet_point | product_brand      |   product_color | product_locale   |
-|:-------------|----------------:|----------------------:|-----------------------:|:-------------------|---------------------:|:-----------------|
-| B087P61VVL   |             nan |                   nan |                    nan | MINI-LOVE          |                  nan | jp               |
-| B082VPGY96   |             nan |                   nan |                    nan | メイドインたんたん |                  nan | jp               |
+| product_id | product_title | product_description | product_bullet_point | product_brand | product_color | product_locale |
+|--|--|--|--|--|--|--|
+| B087P61VVL | nan | nan | nan | MINI-LOVE | nan | jp |
+| B082VPGY96 | nan | nan | nan | メイドインたんたん | nan | jp |
 
 </details>
 
-I checked the distribution of text lengths. It turns out that the titles are longer than I expected. The longest was 400 characters, which seems to be the upper limit set by the platform. The color field also looks strange. It is possible that they are more like sentences than just regular color names, such as "赤" (1 character), "群青" (2 characters), etc.
+I checked the distribution of text lengths. It turns out that the titles are longer than I expected. The longest was 400 characters, which seems to be the upper limit set by the platform. The color field also looks strange. It is possible that they are more like sentences than just common color names, such as "赤" (1 character), "群青" (2 characters), etc.
 
 |       |   title_length |   description_length |    brand_length |   color_length |
 |:------|------------:|------------------:|-------------:|-----------------:|
@@ -83,7 +83,7 @@ Examples of products with short titles are as follows. I wonder if they are vali
 | B01J4A49S0   | 謎              |                   nan |                    nan | nan                   |                  nan |
 | B0191S7MH0   | 1               |                   nan |                    nan | nan                   |                  nan |
 
-Products with long titles are more interesting; they pack a lot of keywords (model names?) into one line.
+Products with long titles are more interesting; they stuff a lot of keywords (model names?) into one line.
 
 > Achim+Home+Furnishings+%e3%83%90%e3%83%83%e3%83%95%e3%82%a1%e3%83%ad%e3%83%bc%e3%83%81%e3%82%a7%e3%83%83%e3%82%af+%e3%82%ae%e3%83%a3%e3%82%b6%e3%83%bc+%e3%82%b9%e3%83%af%e3%83%83%e3%82%b0+%e3%82%a6%e3%82%a3%e3%83%b3%e3%83%89%e3%82%a6%e3%82%ab%e3%83%bc%e3%83%86%e3%83%b3+%e3%83%9a%e3%82%a2+72%e3%82%a4%e3%83%b3%e3%83%81+x+63%e3%82%a4%e3%83%b3%e3%83%81+%e3%83%8d%e3%82%a4%e3%83%93%e3%83%bc%26%e3%82%a2% (400 characters)
 
@@ -95,9 +95,11 @@ Products with long titles are more interesting; they pack a lot of keywords (mod
 
 Information that is not useful to searchers may be included in the description field.
 
-> <b><br>商品紹介<br></b><br><b>1、Dudumaの特別なところのを発見</b><br><br> 超軽量TR90フレーム：あなたはサングラスを着けていることをほとんど感じません！<br><br> TR90フレームは、最も快適なフィット感と比類を見ない耐久性を提供します。<br><br> 素晴らしいファッションの限定スポーツサングラスはスキー、ゴルフ、サイクリング、ランニング、釣り、ドライブ、クリケットや全てのアウトドアのスポーツに適しています。<br><br><b>2、特点と利点</b><br><br> カラフルなラインと美的な外観<br><br> クールなファッションスタイルはユニセックスです。<br><br> 偏光のブラックレンズサングラスは本当の色を復元するのに役立ちます。<br><br> 偏光レンズは光の反射と分散を軽減するのに役立ちます。<br><br> 女性、男の子と女の子のためのクールなサングラスをデザインします。<br><b><br>付属品<br></b><br> 1* ハード保護ケース<br><br> 1* クリーニングクロス<br><br> 1* ソフトサングラスポーチ<br><b><br>注意<br></b><br> 損傷を避けるために、ペーパータオルや衣服で拭かず、家庭用洗剤と石鹸の使用を避けてください。<br><br> いくつかの優しい石鹸はレンズを傷つけないが、市販されている商品の中にはレンズコーティングを徐々に損傷する強力な石鹸があります。<br>
+```
+<b><br>商品紹介<br></b><br><b>1、Dudumaの特別なところのを発見</b><br><br> 超軽量TR90フレーム：あなたはサングラスを着けていることをほとんど感じません！<br><br> TR90フレームは、最も快適なフィット感と比類を見ない耐久性を提供します。<br><br> 素晴らしいファッションの限定スポーツサングラスはスキー、ゴルフ、サイクリング、ランニング、釣り、ドライブ、クリケットや全てのアウトドアのスポーツに適しています。<br><br><b>2、特点と利点</b><br><br> カラフルなラインと美的な外観<br><br> クールなファッションスタイルはユニセックスです。<br><br> 偏光のブラックレンズサングラスは本当の色を復元するのに役立ちます。<br><br> 偏光レンズは光の反射と分散を軽減するのに役立ちます。<br><br> 女性、男の子と女の子のためのクールなサングラスをデザインします。<br><b><br>付属品<br></b><br> 1* ハード保護ケース<br><br> 1* クリーニングクロス<br><br> 1* ソフトサングラスポーチ<br><b><br>注意<br></b><br> 損傷を避けるために、ペーパータオルや衣服で拭かず、家庭用洗剤と石鹸の使用を避けてください。<br><br> いくつかの優しい石鹸はレンズを傷つけないが、市販されている商品の中にはレンズコーティングを徐々に損傷する強力な石鹸があります。<br>
 
-> ソフト ＆ ハード ケース はランダムとなります。<br> また、弊社都合により 付属品 メガネケース は変更させて頂く場合が御座います。ご了承下さい。<br> 素人寸法の為、多少の誤差はご了承くださいませ。<br> 商品写真は、撮影条件などのの影響により、実物とは色味に多少の差異がみられる場合が御座います。<br> あらかじめご了承いただきますようお願い申し上げます。<br> <br>
+ソフト ＆ ハード ケース はランダムとなります。<br> また、弊社都合により 付属品 メガネケース は変更させて頂く場合が御座います。ご了承下さい。<br> 素人寸法の為、多少の誤差はご了承くださいませ。<br> 商品写真は、撮影条件などのの影響により、実物とは色味に多少の差異がみられる場合が御座います。<br> あらかじめご了承いただきますようお願い申し上げます。<br> <br>
+```
 
 It appears that sellers can put HTML tags such as `<b>`, `<br>`, `<p>`, `<ul>`, etc.
 
@@ -105,9 +107,21 @@ It appears that sellers can put HTML tags such as `<b>`, `<br>`, `<p>`, `<ul>`, 
 
 The bullet point field appears to list attributes related to the product.
 
-> 偏光レンズ:99%のUV400保護コーティング、有害な紫外線を100％ブロック、乱反射をカットして心地良い光を取り込むことで目への負担を軽減してくれます。レンズは7枚4層です。1枚目の層は、偏光層です。 2，3枚目の層は、耐久性を増すために、層を結合しています。4，5枚目の層は、紫外線を吸収するUV保護層です。 6，7枚目の層は、飛散防止層です。\n真のRVレンズ：我々は使用した材料がすべて最高だと自負しています。当社のレンズは高品質のレンズで製造され、眩しさのない世界をあなたは見ることができます。様々なアウトドア活動で傷つけられないあなたの目を保護して、目の疲労を軽減します。同時に、私たちのメガネは、衝撃に強く傷つきにくいです。\n耐久性に優れた柔軟で快適なフレーム：私たちのサングラスフレームは、最高品質のTR90素材で製造されています。そして超軽量、耐衝撃です。弾力性のあるフレームが顔に快適であり、これは屋外の自転車、釣り、野球、テニス、ゴルフ、スキー、ランニング、ドライブや他のさまざまなスポーツ活動に従事しているとき、理想的な選択です。\nファッションの設計：ファッションの設計は主に全体的なラインと多彩なレンズに反映されています。様々なスタイルにあってかけて快適に感じます。ユニセックスの理想的な選択です。\nベストギフトの選択：あなたの家族、恋人や友人がアウトドア愛好家、釣り人、ドライバー、スポーツ選手であれば、Dudumaサングラスが最良の選択です。そして誕生日、クリスマス、バレンタインデー、母の日、父の日、感謝祭の日や記念日などの高品質な贈り物に最良の選択です。
+```
+偏光レンズ:99%のUV400保護コーティング、有害な紫外線を100％ブロック、乱反射をカットして心地良い光を取り込むことで目への負担を軽減してくれます。レンズは7枚4層です。1枚目の層は、偏光層です。 2，3枚目の層は、耐久性を増すために、層を結合しています。4，5枚目の層は、紫外線を吸収するUV保護層です。 6，7枚目の層は、飛散防止層です。
+真のRVレンズ：我々は使用した材料がすべて最高だと自負しています。当社のレンズは高品質のレンズで製造され、眩しさのない世界をあなたは見ることができます。様々なアウトドア活動で傷つけられないあなたの目を保護して、目の疲労を軽減します。同時に、私たちのメガネは、衝撃に強く傷つきにくいです。
+耐久性に優れた柔軟で快適なフレーム：私たちのサングラスフレームは、最高品質のTR90素材で製造されています。そして超軽量、耐衝撃です。弾力性のあるフレームが顔に快適であり、これは屋外の自転車、釣り、野球、テニス、ゴルフ、スキー、ランニング、ドライブや他のさまざまなスポーツ活動に従事しているとき、理想的な選択です。
+ファッションの設計：ファッションの設計は主に全体的なラインと多彩なレンズに反映されています。様々なスタイルにあってかけて快適に感じます。ユニセックスの理想的な選択です。
+ベストギフトの選択：あなたの家族、恋人や友人がアウトドア愛好家、釣り人、ドライバー、スポーツ選手であれば、Dudumaサングラスが最良の選択です。そして誕生日、クリスマス、バレンタインデー、母の日、父の日、感謝祭の日や記念日などの高品質な贈り物に最良の選択です。
+```
 
-> 【 セット内容 】 ： オリジナルバンブーメガネケース・マイクロファイバークロスケース・商品保証書\n【 カラーレンズ 】 ： ライトグレー/ブラック ライトイエロー/ブラック ライトブルー/ブラック ライトグリーン/レオパード ライトピンク/ブラック \u200bライトブルー/マッドブラック ライトグレー/スモーククリア・ガン ライトブルー/ミルキーグレー・ガン ライトブラウン/ミルキーベージュ・ゴールド グリーン/シャンパンゴールドクリア・ゴールド ライトブラウン×ブル\n【 クリアレンズ 】 ： クリア/ブラック クリア/レオパード クリア/マッドブラック クリア/ブラウン クリア/マッドレオパード クリア/ブラック・ゴールド クリア/レオパード・ゴールド 【 ミラーレンズ 】 ： ブルー(ミラー)/マッドブラック ピンク(ミラー)/マッドブラック シルバー(ミラー)/マッドブラック シルバー(ミラー)/マッドレオパード\n【 ダブルカラーレンズ 】 ： ライトスモーク×イエロー/マッドブラック ライトパープル×グリーン/マッドブラック ライトスモーク×ピンク/ブラック ライトブラウン×イエロー/ブラック ライトオレンジ×スモーク/レオパード ライトブルー×イエロー/マッドブラック\n【 NEWカラー 】 ： クリア/スモーククリア クリア/ミルキーグレー クリア/ミルキーベージュ・ゴールド
+```
+【 セット内容 】 ： オリジナルバンブーメガネケース・マイクロファイバークロスケース・商品保証書
+【 カラーレンズ 】 ： ライトグレー/ブラック ライトイエロー/ブラック ライトブルー/ブラック ライトグリーン/レオパード ライトピンク/ブラック \u200bライトブルー/マッドブラック ライトグレー/スモーククリア・ガン ライトブルー/ミルキーグレー・ガン ライトブラウン/ミルキーベージュ・ゴールド グリーン/シャンパンゴールドクリア・ゴールド ライトブラウン×ブル
+【 クリアレンズ 】 ： クリア/ブラック クリア/レオパード クリア/マッドブラック クリア/ブラウン クリア/マッドレオパード クリア/ブラック・ゴールド クリア/レオパード・ゴールド 【 ミラーレンズ 】 ： ブルー(ミラー)/マッドブラック ピンク(ミラー)/マッドブラック シルバー(ミラー)/マッドブラック シルバー(ミラー)/マッドレオパード
+【 ダブルカラーレンズ 】 ： ライトスモーク×イエロー/マッドブラック ライトパープル×グリーン/マッドブラック ライトスモーク×ピンク/ブラック ライトブラウン×イエロー/ブラック ライトオレンジ×スモーク/レオパード ライトブルー×イエロー/マッドブラック
+【 NEWカラー 】 ： クリア/スモーククリア クリア/ミルキーグレー クリア/ミルキーベージュ・ゴールド
+```
 
 We can see that this field contains newlines.
 
@@ -126,25 +140,25 @@ max          11.000000
 
 ## Brand
 
-It contains 58,417 unique brands.
+It contains 58,417 unique brands. It appears that not normalized company/brand/product names are in this field.
+
+- Company: "ウォルト・ディズニー・ジャパン株式会社", "コナミ株式会社", ...
+- Compnay with synonym: "ソニー(SONY)", "SONY(ソニー)", "adidas(アディダス)", ...
+- Product: "プレイステーション", "かっぱえびせん", ...
+
+The most common brand is "ノーブランド品". Is it equivalent to None?
 
 ![](https://user-images.githubusercontent.com/883148/199227718-656f57c5-5642-46fa-aaef-b8fb9026c6c4.png)
 
-- "ウォルト・ディズニー・ジャパン株式会社", "コナミ株式会社", ...
-- "プレイステーション", "かっぱえびせん", ...
-- "ソニー(SONY)", "SONY(ソニー)", 
-- "山善(YAMAZEN)", "SALONIA(サロニア)", "adidas(アディダス)", ...
-
 ## Color Name
 
-It contains 41,730 unique colors.
+It contains 41,730 unique colors. The distribution of color names is as follows.
 
 ![](https://user-images.githubusercontent.com/883148/199227763-93c786c5-f38d-4578-b5fa-236237f6fdb6.png)
 
-- "黒", "黑", "黒色", "漆黒", "クロ", "くろ", "Black", "BLACK", "black", "ブラック", "メタルブラック", ...
-- "ブラック/ライトブルー", "赤、青、緑、黄", "色とりどり", "多様な色", ...
-- "ホワイト（APP連携・音声でコントロール・遠距離操作可）", "半袖-猫の顔-ホワイト", ...
-- "お買い得限定品", "歯みがきジェル いちご味", "11.1V 1200mAh 三本型", ...
+This field contains unnormalized color names. For example, "Black" can be represented as "黒", "黑", "黒色", "漆黒", "クロ", "くろ", "Black", "BLACK", "black", "ブラック", "メタルブラック", etc. In addition, it can contain multiple colors such as "ブラック/ライトブルー", "赤、青、緑、黄", "色とりどり", and "多様な色".
+
+I thought it was inevitable since the concept of color is subjective and color resolution can vary by category, but there are some that are no longer colors like "ホワイト（APP連携・音声でコントロール・遠距離操作可）", "半袖-猫の顔-ホワイト", "お買い得限定品", "歯みがきジェル いちご味", "11.1V 1200mAh 三本型", ...
 
 # Relevance Judgements
 
