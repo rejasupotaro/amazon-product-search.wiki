@@ -70,18 +70,18 @@ Titles usually seem to consist of the product name and their attributes as shown
 
 Examples of products with short titles are as follows. I wonder if they are valid products sold on Amazon.
 
-| product_id   | product_title   |   product_description |   product_bullet_point | product_brand         |   product_color |
-|:-------------|:----------------|----------------------:|-----------------------:|:----------------------|---------------------:|
-| B07FCTYPZN   | R               |                   nan |                    nan | nan                   |                  nan |
-| B085ZPT4LZ   | 靴              |                   nan |                    nan | CosyInSofa            |                  nan |
-| B077KKDTZ5   | 光              |                   nan |                    nan | nan                   |                  nan |
-| B082NZYM8Y   | 点              |                   nan |                    nan | nan                   |                  nan |
-| B00SF9OGM6   | 暁              |                   nan |                    nan | フロンティア ワークス |                  nan |
-| B000BV7SSU   | Z               |                   nan |                    nan | バップ                |                  nan |
-| B087D7QXRT   | 8               |                   nan |                    nan | nan                   |                  nan |
-| B07YYNTVVB   | 雨              |                   nan |                    nan | nan                   |                  nan |
-| B01J4A49S0   | 謎              |                   nan |                    nan | nan                   |                  nan |
-| B0191S7MH0   | 1               |                   nan |                    nan | nan                   |                  nan |
+| product_id | product_title | product_description | product_bullet_point | product_brand | product_color |
+|--|--|--|--|--|--|
+| B07FCTYPZN | R | nan | nan | nan | nan |
+| B085ZPT4LZ | 靴 | nan | nan | CosyInSofa | nan |
+| B077KKDTZ5 | 光 | nan | nan | nan | nan |
+| B082NZYM8Y | 点 | nan | nan | nan | nan |
+| B00SF9OGM6 | 暁 | nan | nan | フロンティア ワークス | nan |
+| B000BV7SSU | Z | nan | nan | バップ | nan |
+| B087D7QXRT | 8 | nan | nan | nan | nan |
+| B07YYNTVVB | 雨 | nan | nan | nan | nan |
+| B01J4A49S0 | 謎 | nan | nan | nan | nan |
+| B0191S7MH0 | 1 | nan | nan | nan | nan |
 
 Products with long titles are more interesting; they stuff a lot of keywords (model names?) into one line.
 
@@ -162,7 +162,17 @@ I thought it was inevitable since the concept of color is subjective and color r
 
 # Relevance Judgements
 
-It contains 312,397 rows.
+`shopping_queries_dataset_examples.parquet` contains queries, product IDs, and the corresponding labels.
+
+| example_id | query | query_id | product_id | product_locale | esci_label | small_version | large_version | split |
+|--|--|--|--|--|--|--|--|--|
+| 3502 | &ハニー シャンプー | 116 | B09GTY16XW | jp | S | 1 | 1 | train |
+| 3503 | &ハニー シャンプー | 116 | B07WTBVY3S | jp | E | 1 | 1 | train |
+| 3504 | &ハニー シャンプー | 116 | B07X4Y3WHX | jp | S | 1 | 1 | train |
+| 3505 | &ハニー シャンプー | 116 | B07X8GQTCX | jp | E | 1 | 1 | train |
+| 3506 | &ハニー シャンプー | 116 | B07XPBDWZ6 | jp | S | 1 | 1 | train |
+
+It has 446,053 rows in total (train: 327,146, test: 118,907). Unlike the product catalog, there is no example with None, so there seems to be no need to filter out invalid rows.
 
 | column       | dtype   |   nan_rate |   mean_length |
 |:-------------|:--------|------------:|--------------:|
@@ -171,8 +181,6 @@ It contains 312,397 rows.
 | product_id   | object  |           0 |         10    |
 | query_locale | object  |           0 |          2    |
 | esci_label   | object  |           0 |          6.9  |
-
-We can merge this dataset with the catalog dataset on `product_id`.
 
 ## Query
 
@@ -221,8 +229,25 @@ A small percentage of discrepancies (about 15%) correspond to extreme cases, suc
 
 The dataset contains many pairs labeled "exact" as shown below.
 
-<img width="600" src="https://user-images.githubusercontent.com/883148/200149019-2a09e261-844a-4765-8453-c102aa6292c6.png">
+<img width="400" alt="Screen Shot 2022-12-11 at 8 59 55" src="https://user-images.githubusercontent.com/883148/206880120-ae39d322-7a58-494d-a578-2ab88850e6f6.png">
 
 Some queries have a tiny number of non "exact" labels. A strategy to rationally select negatives for such queries would be necessary when training a ranking model.
 
-<img src="https://user-images.githubusercontent.com/883148/198869106-c12ec5da-3236-4c81-9aa6-c4fdda7941ac.png" width="600">
+| query | product_id | esci_label |
+|--|--|--|
+| ウエストバッグ | B089FJZPFR | E |
+| ウエストバッグ | B088WQQQ5T | E |
+| ウエストバッグ | B088QM3GFS | E |
+| ウエストバッグ | B07TWSF1J3 | E |
+| ウエストバッグ | B07MGXV69X | E |
+| ウエストバッグ | B07KYGLSR1 | E |
+| ウエストバッグ | B07KXPM6CV | E |
+| ウエストバッグ | B07JZCJDL7 | E |
+| ウエストバッグ | B07JJQZRQ3 | E |
+| ウエストバッグ | B07BNKJF9S | E |
+| ウエストバッグ | B078JD1MKF | E |
+| ウエストバッグ | B01MZ7X0FR | E |
+| ウエストバッグ | B01EKTHSEM | E |
+| ウエストバッグ | B01DIP6PSO | I |
+| ウエストバッグ | B004KJDGSA | E |
+| ウエストバッグ | B07GS7MCCX | E |
