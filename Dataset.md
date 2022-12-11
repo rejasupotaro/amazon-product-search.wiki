@@ -219,11 +219,9 @@ Each query-result pair was manually annotated with Exact/Substitute/Complement/I
   - Query: "風呂 ふた 溝なし" => Product: "重曹の激落ちくん 粉末タイプ 1kg"
   - Query: "カップ麺 札幌" => "九州ドライベジ 乾燥野菜 九州産 野菜&わかめ ミックス 100g 1袋 みそ汁の具 ラーメンの具 カップ麵の具 インスタントラーメン スープ 非常食"
 
-I found the definition of judgment ambiguous.
+I found the definition of judgment ambiguous. They estimated the accuracy of the human annotations by randomly sampling 100 cases and inspecting the assigned labels. While the overall agreement is 91%, the majority of the discrepancies (≈50% of them) were observed in irrelevant cases that were considered valid substitutes. A small percentage of discrepancies (about 15%) correspond to extreme cases, such as the confusion between Exact and Irrelevant, which probably is due to annotation mistakes.
 
-They estimated the accuracy of the human annotations by randomly sampling 100 cases and inspecting the assigned labels. While the overall agreement is 91%, the majority of the discrepancies (≈50% of them) were observed in irrelevant cases that were considered valid substitutes.
-
-A small percentage of discrepancies (about 15%) correspond to extreme cases, such as the confusion between Exact and Irrelevant, which probably is due to annotation mistakes.
+Let's see some examples.
 
 ### Examples of "Exact" pairs lexically matching
 
