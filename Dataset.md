@@ -198,12 +198,12 @@ Note that this made the retrieval/ranking task more interesting, but also biased
 
 It contains 12,687 unique queries. Example queries are below.
 
-- "30cm シフトノブ", "30ｍｍビジネスバックル", ...
-- "adidas スニーカー", "ジャージ 半ズボン アディダス", ...
-- "a mazon", ...
-- "adidas紐なしスパイク", "ノースフェイスウィンドブレーカー", ...
-- "岸部露伴は動かない", "どうして野菜を食べなきゃいけないの", ...
-- "1 tb external hdd", ...
+- "30cm シフトノブ" and "30ｍｍビジネスバックル" (normalization is needed)
+- "adidas スニーカー" and "ジャージ 半ズボン アディダス" (needs to deal with synonymy)
+- "adidas紐なしスパイク", "ノースフェイスウィンドブレーカー" (no whitespace between terms)
+- "a mazon" (typo: extra whitespace)
+- "岸部露伴は動かない", "どうして野菜を食べなきゃいけないの" (expected to match lexically exaclty)
+- "1 tb external hdd" (Non-Japanese queries)
 
 ## ESCI Label
 
@@ -221,9 +221,13 @@ Each query-result pair was manually annotated with Exact/Substitute/Complement/I
 
 I found the definition of judgment ambiguous. They estimated the accuracy of the human annotations by randomly sampling 100 cases and inspecting the assigned labels. While the overall agreement is 91%, the majority of the discrepancies (≈50% of them) were observed in irrelevant cases that were considered valid substitutes. A small percentage of discrepancies (about 15%) correspond to extreme cases, such as the confusion between Exact and Irrelevant, which probably is due to annotation mistakes.
 
-Let's see some examples.
+### Examples of Judgements
+
+Let's see some examples to grasp the sense of relevant signals.
 
 ### Examples of "Exact" pairs lexically matching
+
+I extracted "Exact" pairs in which the product contained all the terms of the query.
 
 | query | product_title |
 |:---|:---|
@@ -232,7 +236,13 @@ Let's see some examples.
 | **バーベキューコンロ** | キャプテンスタッグ グリルマスターライト **バーベキューコンロ**(5段階調節機能付) M-6445 |
 | **スパイダーマン tシャツ** | 子供服 キッズ 男の子 **スパイダーマン** **Tシャツ** ベビー 赤ちゃん 半袖 肌着 綿100% 変身Ｔシャツ ボーイズ 子供 幼児服 男児 寝間着 柔らかい 夏 お出かけ 90 100 110 120 130 140 |
 
+It is not strange to be told that these are "Exact". You might find these examples boaring because we can retrieve those products using a lexical-based search engine without doing anything in particular. However, this is also valueable because it is not always true that products retrieved by lexical-based search engines = relevant.
+
+So what if some of the query terms are not found in the product name?
+
 ### Examples of "Exact" pairs semantically matching
+
+Now I extracted examples of "Exact" pairs where some of the terms in the query are not included in the product.
 
 | query | product_title |
 |:---|:---|
@@ -246,7 +256,13 @@ Let's see some examples.
 | **スマホおとさない** | **カールコードストラップ** **コイルストラップ** 伸びる 太めタイプ ロック機能付き カラビナ リング キーチェーン **スマホ** **携帯** 定期 **落下**・盗難・紛失**防止** 太コイル ブラック 2個セット |
 | **鉛筆キャップ可愛い** | [**鉛筆キャップ**]**えんぴつカバー**5本セット/Everyone’s Happy Bottle JUICE |
 
+These were annotated by humans, so they are annotated not only with the given letterforms, but also with the knowledge that humans have. For example, "アイロン台 足なし" is implicitly transformed to [+アイロン台, -足]. "汗拭きシート" are "ボディシート" are considered to be synonyms. It seems to make advanced inferences that "ティーサーバー" is a "紅茶いれる道具". "ひよこちゃん" is a misnomer for "うずらちゃん", and "Trangia" is a brand that makes "アウトドア" products.
+
+One major challenge for systems using Lexical-based search engines is to bridge this semantic gap between query and retrieval object.
+
 ### Examples of "Irrelevant" pairs that appear to be matching
+
+I extracted "Irrelevant" pairs in which the product contained all the terms of the query.
 
 | query | product_title |
 | -- | -- |
@@ -255,6 +271,8 @@ Let's see some examples.
 | **コットン** | クリーン ウォーム**コットン** オードパルファム 60ml |
 | **ギターマガジン** | (CD付き) アコースティック・**ギター・マガジン** (ACOUSTIC GUITAR MAGAZINE) 2020年3月号 Vol.83 |
 | **ipad12.9** | **12.9**インチ**iPad Pro**(第4世代)用Smart Keyboard Folio - 日本語 |
+
+They look "Exact" to me as it meets all the requirements. Since labeling in any way cannot reduce noise to zero, we should probably create a noise-resistant algorithm or to heuristically remove labels that appear clearly erroneous.
 
 ### Label Distribution
 
