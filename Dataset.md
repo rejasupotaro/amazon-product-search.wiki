@@ -196,7 +196,7 @@ It is said that most frequent queries are easy to solve with standard state-of-t
 
 Note that this made the retrieval/ranking task more interesting, but also biased the sampled queries.
 
-It contains 12,687 unique queries.
+It contains 12,687 unique queries. Example queries are below.
 
 - "30cm シフトノブ", "30ｍｍビジネスバックル", ...
 - "adidas スニーカー", "ジャージ 半ズボン アディダス", ...
@@ -224,6 +224,39 @@ I found the definition of judgment ambiguous.
 They estimated the accuracy of the human annotations by randomly sampling 100 cases and inspecting the assigned labels. While the overall agreement is 91%, the majority of the discrepancies (≈50% of them) were observed in irrelevant cases that were considered valid substitutes.
 
 A small percentage of discrepancies (about 15%) correspond to extreme cases, such as the confusion between Exact and Irrelevant, which probably is due to annotation mistakes.
+
+### Examples of "Exact" pairs lexically matching
+
+| query | product_title |
+|:---|:---|
+| **プランター 木目調** | 鉢カバー **木目調** ウッドカバー １０号鉢用 インテリアカバー ウッド**プランター** |
+| **人感センサー 電球** | パナソニック LED電球 E26口金 電球60形相当 電球色相当(7.8W) 一般**電球**・**人感センサー** LDA8LGKUNS |
+| **バーベキューコンロ** | キャプテンスタッグ グリルマスターライト **バーベキューコンロ**(5段階調節機能付) M-6445 |
+| **スパイダーマン tシャツ** | 子供服 キッズ 男の子 **スパイダーマン** **Tシャツ** ベビー 赤ちゃん 半袖 肌着 綿100% 変身Ｔシャツ ボーイズ 子供 幼児服 男児 寝間着 柔らかい 夏 お出かけ 90 100 110 120 130 140 |
+
+### Examples of "Exact" pairs semantically matching
+
+| query | product_title |
+|:---|:---|
+| **アイロン台 足なし** | アダム商会(Adamusyokai) **アイロン台** ホワイト 大 |
+| **汗拭きシート** | GATSBY(ギャツビー) ギャツビー(GATSBY) **ボディペーパー** フリーズピーチ 30枚×3パック メンズ 大判 **ボディシート** |
+| **紅茶いれる道具** | ヨシカワ コーヒープレス & **ティーサーバー** 750ml ゴールド ブラウニー SJ2226 |
+| **ひよこちゃんのかくれんぼ** | **うずらちゃんのかくれんぼ** (幼児絵本シリーズ) |
+| **アウトドアケトル** | **trangia(トランギア) ケトル** 0.9L TR324 |
+| **クルマ 窓割る** | Aerser 緊急脱出用ハンマー **窓ガラスクラッシャー** 多機能 シートベルトカッター 日本語説明書付属 12ヵ月保証 カラー：黒色 |
+| **水鉄砲 こども** | **スプラトゥーン2** スプラスコープ ネオングリーン |
+| **スマホおとさない** | **カールコードストラップ** **コイルストラップ** 伸びる 太めタイプ ロック機能付き カラビナ リング キーチェーン **スマホ** **携帯** 定期 **落下**・盗難・紛失**防止** 太コイル ブラック 2個セット |
+| **鉛筆キャップ可愛い** | [**鉛筆キャップ**]**えんぴつカバー**5本セット/Everyone’s Happy Bottle JUICE |
+
+### Examples of "Irrelevant" pairs that appear to be matching
+
+| query | product_title |
+| -- | -- |
+| **king camp テント** | **KingCamp テント**マット エアーマット 自動膨張 2人用 枕付き 三段式構造 エアーベッド 耐水加工 防湿 防寒 キャンプ アウトドア テント泊 車中泊用 |
+| **ダイニングテーブル** | 萩原 **ダイニングテーブル** ホワイト 片側ベンチタイプ 4点セット LDS-4934WH |
+| **コットン** | クリーン ウォーム**コットン** オードパルファム 60ml |
+| **ギターマガジン** | (CD付き) アコースティック・**ギター・マガジン** (ACOUSTIC GUITAR MAGAZINE) 2020年3月号 Vol.83 |
+| **ipad12.9** | **12.9**インチ**iPad Pro**(第4世代)用Smart Keyboard Folio - 日本語 |
 
 ### Label Distribution
 
