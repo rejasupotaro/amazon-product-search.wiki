@@ -5,3 +5,4 @@
 - COIL: Revisit Exact Lexical Match in Information Retrieval with Contextualized Inverted List ([Gao et al., 2021](https://arxiv.org/abs/2104.07186))
 - SPLADE v2: Sparse Lexical and Expansion Model for Information Retrieval ([Formal et al., 2021](https://arxiv.org/abs/2109.10086))
 - Wacky Weights in Learned Sparse Representations and the Revenge of Score-at-a-Time Query Evaluation ([Mackenzie et al., 2021](https://arxiv.org/abs/2110.11540))
+- [Introducing Neural Bag of Whole-Words with ColBERTer: Contextualized Late Interactions using Enhanced Reduction](Hofstätter et al., 2022)
