@@ -26,7 +26,8 @@ def normalize(v: np.array) -> np.array:
     return v / l2_norm
 ```
 
-<img width="480" src="https://user-images.githubusercontent.com/883148/208325273-c206edbc-9aa5-4aa0-a83b-1028d43ba0f1.png">
+<img width="480" src="https://user-images.githubusercontent.com/883148/208326075-0c007c7f-a8eb-429f-8032-f0603d26d767.png">
+
 
 ## Distance Measures for Vectors
 
