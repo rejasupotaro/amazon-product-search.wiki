@@ -75,10 +75,18 @@ def dot_product_similarity(u: np.array, v: np.array) -> np.array:
 NumPy provides several ways to calculate Cosine Similarity.
 
 ```python
-np.dot(normalize(u), normalize(v))
-normalize(u) @ normalize(v)
-np.matmul(normalize(u), normalize(v))
-np.einsum("ij,ij->i", [normalize(a)], [normalize(b)])
+u = np.array([[1.0, 1.0], [-1.0, -1.0]])
+v = np.array([[1.0, 1.0], [1.0, -1.0]])
+
+u /= np.linalg.norm(v, axis=1)
+v /= np.linalg.norm(v, axis=1)
+
+print(np.dot(u, v.T))  #=> [[1.00000000e+00, -2.23711432e-17], [-1.00000000e+00  2.23711432e-17]]
+print(np.matmul(u, v)) #=> [[1.00000000e+00, -2.23711432e-17], [-1.00000000e+00  2.23711432e-17]]
+print(u @ v)           #=> [[1.00000000e+00, -2.23711432e-17], [-1.00000000e+00  2.23711432e-17]]
+print(np.einsum("ij,kj->ik", u, v)) #=> [[1., 0.], [-1. 0.]]
+print((u * v).sum(1))              #=> [1., 0.]
+print(np.einsum("ij,ij->i", u, v)) #=> [1., 0.]
 ```
 
 ### PyTorch
@@ -86,14 +94,8 @@ np.einsum("ij,ij->i", [normalize(a)], [normalize(b)])
 PyTorch provides similar methods to NumPy.
 
 ```python
-u = torch.tensor([
-    [1.0, 1.0],
-    [-1.0, -1.0],
-])
-v = torch.tensor([
-    [1.0, 1.0],
-    [1.0, -1.0],
-])
+u = torch.tensor([[1.0, 1.0], [-1.0, -1.0]])
+v = torch.tensor([[1.0, 1.0], [1.0, -1.0]])
 
 u = torch.nn.functional.normalize(u)
 v = torch.nn.functional.normalize(v)
@@ -113,6 +115,8 @@ print(torch.einsum("ij,kj->ik", u, v)) #=> tensor([[ 1.0000,  0.0000], [-1.0000,
 print((u * v).sum(1, keepdim=True))                         #=> tensor([[1.0000], [0.0000]])
 # Matrix multiplication in batches
 print(torch.bmm(u.unsqueeze(1), v.unsqueeze(2)).squeeze(2)) #=> tensor([[1.0000], [0.0000]])
+# einsum can also be used
+print(torch.einsum("ij,ij->i", u, v))                       #=> tensor([1.0000, 0.0000])
 
 # Cosine Similarity of two vectors
 print(torch.nn.CosineSimilarity()(u, v))           #=> tensor([1.0000, 0.0000])
