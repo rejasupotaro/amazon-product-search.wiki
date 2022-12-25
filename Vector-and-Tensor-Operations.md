@@ -8,11 +8,10 @@ $$
 
 For $p = 1$ we get the Manhattan norm (Manhattan distance, L1 norm), for $p = 2$ we get the Euclidean norm (Euclidean distance, L2 norm). In Machine Learning, the norm (usually L2 norm) is used to normalize vectors to compute the similaritiy of two vectors or for regularization that add constraints to parameters to avoid the risk of overfitting.
 
-In Python, the L2 norm can be computed using build-in operations or a numpy function.
+In Python, L2 norm can be computed using build-in operations or a NumPy function.
 
 ```python
 x = np.array([1, 2])
-x_1, x_2 = x
 
 sum(x**2)**0.5    #=> 2.236...
 np.linalg.norm(x) #=> 2.236...
@@ -20,31 +19,34 @@ np.linalg.norm(x) #=> 2.236...
 
 ## Normalization
 
+To normalize a vector, divide it by the norm of the vector.
+
 ```python
 def normalize(v: np.array) -> np.array:
     l2_norm = np.linalg.norm(v)
     return v / l2_norm
 ```
 
-<img width="480" src="https://user-images.githubusercontent.com/883148/208326075-0c007c7f-a8eb-429f-8032-f0603d26d767.png">
+As the norm of a vector is the distance from the origin,　the above formula converts a vector to a unit vector whose distance from the origin (length) is 1 as illustrated below ( $p = 2$ ).
 
+<img width="480" src="https://user-images.githubusercontent.com/883148/208326075-0c007c7f-a8eb-429f-8032-f0603d26d767.png">
 
 ## Distance Measures for Vectors
 
+In machine learning, we usually care two vectors are similar. There are several measures and their relationship is as follows.
+
 - Euclidean Distance
-  - Distance = 0: Identical
-  - Also referred to as the L2 Distance
-  - Euclidean Distance(u, v) = (2 - (2 * (1 - Cosine Similarity(u, v))) ** 2
+  - 0 means that two vectors are identical
+  - Euclidean Distance(u, v) = (2 - (2 * (1 - Cosine Similarity(u, v)))**2
 - Cosine Similarity
-  - Similarity = 1: Identical
+  - 1 means that two vectors are identical
   - Cosine Distance = 1 - Cosine Similarity
-  - Cosine Similarity(u, v) = 1 - ((Euclidean Distance(u, v) ** 2) / 2.0)
-- Dot Product (Distance)
+  - Cosine Similarity(u, v) = 1 - ((Euclidean Distance(u, v)**2) / 2.0)
+- Dot Product
   - Dot Product ∈ Inner Product
   - Cosine Similarity = Dot Product of Normalized Vectors
-- Manhattan Distance 
-- Minkowski Distance
-- Hamming Distance
+
+They can be implemented as shown below.
 
 ```python
 def euclidean_distance(u: np.array, v: np.array) -> np.array:
@@ -70,44 +72,49 @@ def dot_product_similarity(u: np.array, v: np.array) -> np.array:
 
 ### Numpy
 
+NumPy provides several ways to calculate Cosine Similarity.
+
 ```python
 np.dot(normalize(u), normalize(v))
 normalize(u) @ normalize(v)
-np.matmul(normalize(u)), normalize(v))
+np.matmul(normalize(u), normalize(v))
 np.einsum("ij,ij->i", [normalize(a)], [normalize(b)])
 ```
 
 ### PyTorch
 
+PyTorch provides similar methods to NumPy.
+
 ```python
-query_embs = torch.tensor([
+u = torch.tensor([
     [1.0, 1.0],
     [-1.0, -1.0],
 ])
-doc_embs = torch.tensor([
+v = torch.tensor([
     [1.0, 1.0],
     [1.0, -1.0],
 ])
 
-print(torch.dot(query_embs[0], doc_embs[0])) # Dot product of two vectors
-print(torch.tensordot(query_embs[0], doc_embs[0], dims=1))
+u = torch.nn.functional.normalize(u)
+v = torch.nn.functional.normalize(v)
 
-print(torch.nn.functional.normalize(query_embs))
+# Dot Product of vectors
+print(torch.dot(u[0], v[0]))               #=> tensor(1.0000)
+print(torch.tensordot(u[0], v[0], dims=1)) #=> tensor(1.0000)
 
-print(query_embs * doc_embs) # Element-wise matrix multiplication, then
-print((query_embs * doc_embs).sum(-1).unsqueeze(1))
-print((query_embs * doc_embs).sum(-1).view(-1, 1))
-print((query_embs * doc_embs).sum(-1).reshape(-1, 1))
-print((query_embs * doc_embs).sum(1, keepdim=True))
+# Matrix multiplication
+print(torch.mv(u, v[0].T))             #=> tensor([ 1.0000, -1.0000])
+print(torch.mm(u, v.T))                #=> tensor([[ 1.0000,  0.0000], [-1.0000,  0.0000]])
+print(torch.matmul(u, v.T))            #=> tensor([[ 1.0000,  0.0000], [-1.0000,  0.0000]])
+print(u @ v.T)                         #=> tensor([[ 1.0000,  0.0000], [-1.0000,  0.0000]])
+print(torch.einsum("ij,kj->ik", u, v)) #=> tensor([[ 1.0000,  0.0000], [-1.0000,  0.0000]])
 
-print(torch.matmul(query_embs, doc_embs.T)) # Matrix product of two tensors
-print(query_embs @ doc_embs.T)
-print(torch.mm(query_embs, doc_embs.T))
-print(torch.mv(query_embs, doc_embs[0].T))
-print(torch.einsum("ij,kj->ik", query_embs, doc_embs))
+# Element-wise matrix multiplication, then
+print((u * v).sum(1, keepdim=True))                         #=> tensor([[1.0000], [0.0000]])
+# Matrix multiplication in batches
+print(torch.bmm(u.unsqueeze(1), v.unsqueeze(2)).squeeze(2)) #=> tensor([[1.0000], [0.0000]])
 
-print(torch.bmm(query_embs.unsqueeze(1), doc_embs.unsqueeze(2)).squeeze(2))
-
-print(torch.nn.CosineSimilarity()(query_embs, doc_embs)) # Cosine Similarity of two tensors
-print(torch.nn.functional.cosine_similarity(query_embs, doc_embs))
+# Cosine Similarity of two vectors
+print(torch.nn.CosineSimilarity()(u, v))           #=> tensor([1.0000, 0.0000])
+print(torch.nn.functional.cosine_similarity(u, v)) #=> tensor([1.0000, 0.0000])
 ```
