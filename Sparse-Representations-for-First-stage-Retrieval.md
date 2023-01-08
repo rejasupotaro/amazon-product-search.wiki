@@ -1,3 +1,5 @@
+## References
+
 - Context-Aware Sentence/Passage Term Importance Estimation For First Stage Retrieval ([Dai and Callan, 2019](https://arxiv.org/abs/1910.10687))
 - Context-Aware Document Term Weighting for Ad-Hoc Search ([Dai and Callan, 2020](https://dl.acm.org/doi/abs/10.1145/3366423.3380258))
 - Learning Passage Impacts for Inverted Indexes ([Mallia et al., 2021](https://arxiv.org/abs/2104.12016))
@@ -10,3 +12,7 @@
 - Wacky Weights in Learned Sparse Representations and the Revenge of Score-at-a-Time Query Evaluation ([Mackenzie et al., 2021](https://arxiv.org/abs/2110.11540))
 - Introducing Neural Bag of Whole-Words with ColBERTer: Contextualized Late Interactions using Enhanced Reduction ([Hofstätter et al., 2022](https://arxiv.org/abs/2203.13088))
 - SpaDE: Improving Sparse Representations using a Dual Document Encoder for First-stage Retrieval ([Choi et al., 2022](https://arxiv.org/abs/2209.05917))
+
+## Abstract
+
+## Methods
