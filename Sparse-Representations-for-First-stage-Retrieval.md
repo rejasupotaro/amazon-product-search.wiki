@@ -1,4 +1,4 @@
-## References
+# References
 
 - Context-Aware Sentence/Passage Term Importance Estimation For First Stage Retrieval ([Dai and Callan, 2019](https://arxiv.org/abs/1910.10687))
 - Context-Aware Document Term Weighting for Ad-Hoc Search ([Dai and Callan, 2020](https://dl.acm.org/doi/abs/10.1145/3366423.3380258))
@@ -13,6 +13,8 @@
 - Introducing Neural Bag of Whole-Words with ColBERTer: Contextualized Late Interactions using Enhanced Reduction ([Hofstätter et al., 2022](https://arxiv.org/abs/2203.13088))
 - SpaDE: Improving Sparse Representations using a Dual Document Encoder for First-stage Retrieval ([Choi et al., 2022](https://arxiv.org/abs/2209.05917))
 
-## Abstract
+# Abstract
 
-## Methods
+Search systems typically consist of two stages: Retrieval and Re-ranking. In the first-stage retrieval, documents are converted into sparse representations and retrieved via exact lexical matching. The quality of the first-stage retrieval greatly affects the overall performance since it determines what to re-rank. However, conventional sparse representations suffer from the vocabulary mismatch problem. Various methods have been proposed to mitigate the issue. On this page, we will see just a part of it.
+
+# Methods
