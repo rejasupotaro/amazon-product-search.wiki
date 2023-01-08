@@ -18,3 +18,9 @@
 Search systems typically consist of two stages: Retrieval and Re-ranking. In the first-stage retrieval, documents are converted into sparse representations and retrieved via exact lexical matching. The quality of the first-stage retrieval greatly affects the overall performance since it determines what to re-rank. However, conventional sparse representations suffer from the vocabulary mismatch problem. Various methods have been proposed to mitigate the issue. On this page, we will see just a part of it.
 
 # Methods
+
+Existing pre-trained language model-based models can be categorized into three approaches depending on query-document matching paradigms as illustrated below.
+
+![](https://user-images.githubusercontent.com/883148/211225250-bfa1b276-e21f-40fd-9963-56003f1a7e0c.png)
+
+_From [SpaDE: Improving Sparse Representations using a Dual Document Encoder for First-stage Retrieval](https://arxiv.org/abs/2209.05917)_
