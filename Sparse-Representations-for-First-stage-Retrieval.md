@@ -31,4 +31,4 @@ Cross-encoder models learn all-to-all interactions across query and document ter
 :---|:---|:---
 | Cross-encoder | - | monoBERT, duoBERT |
 Bi-encoder | SparTerm, uniCOIL, SPLADE | Sentence-BERT, ANCE, ColBERT
-Uni-encoder | docT5query, DeepCT, Splade-doc | -
+Uni-encoder | docT5query, DeepCT, DeepImpact, Splade-doc | -
