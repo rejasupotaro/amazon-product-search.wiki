@@ -4,6 +4,7 @@
 - Context-Aware Document Term Weighting for Ad-Hoc Search ([Dai and Callan, 2020](https://dl.acm.org/doi/abs/10.1145/3366423.3380258))
 - Learning Passage Impacts for Inverted Indexes ([Mallia et al., 2021](https://arxiv.org/abs/2104.12016))
 - SparTerm: Learning Term-based Sparse Representation for Fast Text Retrieval ([Bai et al., 2020](https://arxiv.org/abs/2010.00768))
+  - [SparTerm: Learning Term-based Sparse Representation for Fast Text Retrieva (Slides)](https://liuquncn.github.io/talks/20210602-BAAI-IR-Forum/SparTerm%20Learning%20Term-based%20Sparse%20Representation.pdf)
 - ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT ([Khattab et al., 2020](https://arxiv.org/abs/2004.12832))
 - COIL: Revisit Exact Lexical Match in Information Retrieval with Contextualized Inverted List ([Gao et al., 2021](https://arxiv.org/abs/2104.07186))
 - SPLADE v2: Sparse Lexical and Expansion Model for Information Retrieval ([Formal et al., 2021](https://arxiv.org/abs/2109.10086))
