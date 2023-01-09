@@ -28,7 +28,23 @@ _From [SpaDE: Improving Sparse Representations using a Dual Document Encoder for
 Cross-encoder models learn all-to-all interactions across query and document terms. Bi-encoder models encode a query and a document separately and learn the interaction between them. Unlike these models, uni-encoder models do not run expensive transformers at query time for efficiency. Queries are just tokenized to retrieve documents from an inverted index and then, simple vector operations are applied to rank them. Existing methods are categorized as shown below.
 
 | | Sparse Representations | Dense Representations |
-:---|:---|:---
+:--|:--|:--
 | Cross-encoder | - | monoBERT, duoBERT |
 Bi-encoder | SparTerm, uniCOIL, SPLADE | Sentence-BERT, ANCE, ColBERT
-Uni-encoder | docT5query, DeepCT, DeepImpact, Splade-doc | -
+Uni-encoder | docT5query, DeepCT, DeepImpact, SPLADE-doc | -
+
+| Model | Unsupervised | Supervised | Sparse | Dense | Encoder Type |
+:--|:--|:--|:--|:--|:--
+TF-IDF | ✅ | | ✅ | | -
+LSI | ✅ | | | ✅ | -
+uniCOIL | | ✅ | ✅ | | Bi-encoder
+Sentence-BERT | | ✅ | | ✅ | Bi-encoder
+DeepCT | | ✅ | ✅ | | Uni-encoder
+SPLADE-doc | | ✅ | ✅ | | Uni-encoder
+
+
+In the following sections, we will see a few of the models described above.
+
+# ColBERT(er)
+
+# SPLADE
