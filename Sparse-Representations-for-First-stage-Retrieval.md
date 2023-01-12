@@ -43,13 +43,12 @@ Sentence-BERT | | ✅ | | ✅ | Bi-encoder
 DeepCT | | ✅ | ✅ | | Uni-encoder
 SPLADE-doc | | ✅ | ✅ | | Uni-encoder
 
-
 In the following sections, we will see a few of the models described above.
 
 # Conventional Representation and Scoring Function
 
 $$
-score = \sum_i^n f(q_i, D)
+\text{score} = \sum_i^n f(q_i, D)
 $$
 
 $$
