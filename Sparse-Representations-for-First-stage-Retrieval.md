@@ -46,6 +46,16 @@ SPLADE-doc | | ✅ | ✅ | | Uni-encoder
 
 In the following sections, we will see a few of the models described above.
 
+# Conventional Representation and Scoring Function
+
+$$
+score = \sum_i^n f(q_i, D)
+$$
+
+$$
+\sum_i^n I D F\left(q_i\right) \frac{f\left(q_i, D\right) *(k 1+1)}{f\left(q_i, D\right)+k 1 *\left(1-b+b * \frac{\text { fieldLen }}{\text { avgFieldLen }}\right)}
+$$
+
 # ColBERT(er)
 
 # SPLADE
