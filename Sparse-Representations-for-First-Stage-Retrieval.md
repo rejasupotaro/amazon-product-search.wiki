@@ -20,7 +20,7 @@ Search systems typically consist of two stages: Retrieval and Re-ranking. In the
 
 # Methods
 
-Typical first-stage retrievers first filter lexically matching documents and then calculate the score on the query-document pair. The scoring function is usually represented as the sum of pairs of a query term and a document.
+Typical first-stage retrievers first extract lexically matching documents and then calculate the score on each query-document pair. The scoring function is usually represented as the sum of pairs of query terms and documents.
 
 $$
 \text{score} = \sum_i^n f(q_i, D)
