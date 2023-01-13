@@ -16,9 +16,19 @@
 
 # Abstract
 
-Search systems typically consist of two stages: Retrieval and Re-ranking. In the first-stage retrieval, documents are converted into sparse representations and retrieved via exact lexical matching. The quality of the first-stage retrieval greatly affects the overall performance since it determines what to re-rank. However, conventional sparse representations suffer from the vocabulary mismatch problem. Various methods have been proposed to mitigate the issue. On this page, we will see just a part of it.
+Search systems typically consist of two stages: Retrieval and Re-ranking. In the first-stage retrieval, documents are converted into a (Bag-of-Words) sparse representation and retrieved via exact lexical matching. The quality of the first-stage retrieval greatly affects the overall performance since it determines what to re-rank. However, conventional sparse representations suffer from the vocabulary mismatch problem. Various methods have been proposed to mitigate the issue. On this page, we will see just part of it.
 
 # Methods
+
+Typical first-stage retrievers first filter lexically matching documents and then calculate the score on the query-document pair. The scoring function is usually represented as the sum of pairs of a query term and a document.
+
+$$
+\text{score} = \sum_i^n f(q_i, D)
+$$
+
+$$
+\sum_i^n I D F\left(q_i\right) \frac{f\left(q_i, D\right) *(k 1+1)}{f\left(q_i, D\right)+k 1 *\left(1-b+b * \frac{\text { fieldLen }}{\text { avgFieldLen }}\right)}
+$$
 
 Pre-trained language model-based methods can be categorized into three approaches depending on query-document matching paradigms as illustrated below.
 
@@ -34,6 +44,8 @@ Cross-encoder models learn all-to-all interactions across query and document ter
 Bi-encoder | SparTerm, uniCOIL, SPLADE | Sentence-BERT, ANCE, ColBERT
 Uni-encoder | docT5query, DeepCT, DeepImpact, SPLADE-doc | -
 
+Or it can be represented as follows?
+
 | Model | Unsupervised | Supervised | Sparse | Dense | Encoder Type |
 :--|:--|:--|:--|:--|:--
 TF-IDF | ✅ | | ✅ | | -
@@ -44,16 +56,6 @@ DeepCT | | ✅ | ✅ | | Uni-encoder
 SPLADE-doc | | ✅ | ✅ | | Uni-encoder
 
 In the following sections, we will see a few of the models described above.
-
-# Conventional Representation and Scoring Function
-
-$$
-\text{score} = \sum_i^n f(q_i, D)
-$$
-
-$$
-\sum_i^n I D F\left(q_i\right) \frac{f\left(q_i, D\right) *(k 1+1)}{f\left(q_i, D\right)+k 1 *\left(1-b+b * \frac{\text { fieldLen }}{\text { avgFieldLen }}\right)}
-$$
 
 # ColBERT(er)
 
