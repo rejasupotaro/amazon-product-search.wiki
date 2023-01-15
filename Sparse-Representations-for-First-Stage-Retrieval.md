@@ -66,15 +66,15 @@ In the following sections, we will see a few of the models described above.
 _From [Introducing Neural Bag of Whole-Words with ColBERTer: Contextualized Late Interactions using Enhanced Reduction](https://arxiv.org/abs/2203.13088)_
 
 $$
-score = score_{CLS} * w + score_{token} * (1 - w)
+s = s_{CLS} * w + s_{token} * (1 - w)
 $$
 
 $$
-score_{CLS} = query_{CLS} \cdot doc_{CLS}
+s_{CLS} = q_{CLS} \cdot d_{CLS}
 $$
 
 $$
-score_{token} = \sum \max query_i \cdot doc_j
+s_{token} = \sum \max q_i \cdot d_j
 $$
 
 ### Reranking
@@ -99,6 +99,12 @@ term_importance_estimator.estimate(
 ![splade_figure](https://user-images.githubusercontent.com/883148/212504635-51fd750a-1a8b-48a4-a2d0-9a84d1604f2c.png)
 
 From _https://github.com/naver/splade_
+
+$$
+s = q \cdot d
+$$
+
+where $q$ is a BoW representation with $|V|$ dimensions and $d$ is the logits of the Masked Language Model (MLM) layer.
 
 ### Reranking
 
