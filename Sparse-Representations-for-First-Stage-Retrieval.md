@@ -20,6 +20,19 @@ Search systems typically consist of two stages: Retrieval and Re-ranking. In the
 
 # Methods
 
+```
+{"ナイキ": 0, "の": 1, "アディダス": 2, "ユニクロ": 3, "靴": 4, "服": 5, "シャープ": 6, "加湿器": 7}
+```
+
+| | text | tokens | token_ids | one-hot |
+|:---|:---|:---|:---|:---|
+| query | "ナイキの靴" | ["ナイキ", "の", "靴"] | [0, 1, 4] | [1, 1, 0, 0, 1, 0, 0, 0] |
+| doc_1 | "ナイキ" | ["ナイキ"] | [0] | [1, 0, 0, 0, 0, 0, 0, 0] |
+| doc_2 | "ナイキの靴" | ["ナイキ", "の", "靴"] | [0, 1, 4] | [1, 1, 0, 0, 1, 0, 0, 0] |
+| doc_3 | "アディダスの靴" | ["アディダス", "の", "靴"] | [2, 1, 4] | [0, 1, 1, 0, 1, 0, 0, 0] |
+| doc_4 | "ユニクロの服" | ["ユニクロ", "の", "服"] | [3, 1, 5] | [0, 1, 0, 1, 0, 1, 0, 0] |
+| doc_5 | "シャープの加湿器" | ["シャープ", "の", "加湿器"] | [6, 1, 7] | [0, 1, 0, 0, 0, 0, 1, 1] |
+
 Typical first-stage retrievers first extract lexically matching documents and then calculate the score on each query-document pair. The scoring function is usually represented as the sum of pairs of query terms and documents.
 
 $$
@@ -29,6 +42,14 @@ $$
 $$
 \sum_i^n I D F\left(q_i\right) \frac{f\left(q_i, D\right) *(k 1+1)}{f\left(q_i, D\right)+k 1 *\left(1-b+b * \frac{\text { fieldLen }}{\text { avgFieldLen }}\right)}
 $$
+
+| query-doc | Dot Product |
+|:---|:---|
+| "ナイキ"-"ナイキの靴" | 3 |
+| "ナイキ"-"アディダスの靴" | 2 |
+| "ナイキ"-"ナイキ" | 1 |
+| "ナイキ"-"ユニクロの服" | 1 |
+| "ナイキ"-"シャープの加湿器" | 1 |
 
 ## Transformers
 
@@ -86,13 +107,23 @@ reranker.rerank(
 )
 ```
 
+| query-doc | Dot Product |
+|:---|:---|
+| "ナイキ"-"ナイキの靴" | 0.1185 |
+| "ナイキ"-"アディダスの靴" | 0.116 |
+| "ナイキ"-"ユニクロの服" | 0.1107 |
+| "ナイキ"-"ナイキ" | 0.1048 |
+| "ナイキ"-"シャープの加湿器" | 0.0852 |
+
 ### Retrieval
 
 ```pyrhon
 term_importance_estimator.estimate(
-    "[ナイキ] メンズ ランニングシューズ スニーカー エアマックスSC 通気性 クッション性 カジュアル デイリー スポーツ ウォーキング AIR MAX SC CW4555"
+    "ナイキの靴 ホワイト 高いクッション性 日本国内正規品 今なら10%オフ"
 )
 ```
+
+![](https://user-images.githubusercontent.com/883148/212527518-f05d882b-c1e1-4ab5-9162-975dee43552a.png)
 
 # SPLADE
 
