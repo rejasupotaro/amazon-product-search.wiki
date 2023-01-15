@@ -73,4 +73,38 @@ $$
 score_{token} = \sum \max query_i \cdot doc_j
 $$
 
+### Reranking
+
+```python
+reranker.rerank(
+    query="ナイキの靴",
+    products=["ナイキ", "ナイキの靴", "アディダスの靴", "ユニクロの服", "シャープの加湿器"],
+)
+```
+
+### Retrieval
+
+```pyrhon
+term_importance_estimator.estimate(
+    "[ナイキ] メンズ ランニングシューズ スニーカー エアマックスSC 通気性 クッション性 カジュアル デイリー スポーツ ウォーキング AIR MAX SC CW4555"
+)
+```
+
 # SPLADE
+
+### Reranking
+
+```python
+reranker.rerank(
+    query="ナイキの靴",
+    products=["ナイキ", "ナイキの靴", "アディダスの靴", "ユニクロの服", "シャープの加湿器"],
+)
+```
+
+### Retrieval
+
+```python
+term_generator.generate(
+    "[ナイキ] メンズ ランニングシューズ スニーカー エアマックスSC 通気性 クッション性 カジュアル デイリー スポーツ ウォーキング AIR MAX SC CW4555"
+)
+```
