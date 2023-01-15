@@ -30,6 +30,8 @@ $$
 \sum_i^n I D F\left(q_i\right) \frac{f\left(q_i, D\right) *(k 1+1)}{f\left(q_i, D\right)+k 1 *\left(1-b+b * \frac{\text { fieldLen }}{\text { avgFieldLen }}\right)}
 $$
 
+## Transformers
+
 Pre-trained language model-based methods can be categorized into three approaches depending on query-document matching paradigms as illustrated below.
 
 ![](https://user-images.githubusercontent.com/883148/211225250-bfa1b276-e21f-40fd-9963-56003f1a7e0c.png)
@@ -61,6 +63,8 @@ In the following sections, we will see a few of the models described above.
 
 ![](https://user-images.githubusercontent.com/883148/212504398-f6dfa9b4-4644-42a3-a9b4-9c069bc924b1.png)
 
+_From [Introducing Neural Bag of Whole-Words with ColBERTer: Contextualized Late Interactions using Enhanced Reduction](https://arxiv.org/abs/2203.13088)_
+
 $$
 score = score_{CLS} * w + score_{token} * (1 - w)
 $$
@@ -91,6 +95,10 @@ term_importance_estimator.estimate(
 ```
 
 # SPLADE
+
+![splade_figure](https://user-images.githubusercontent.com/883148/212504635-51fd750a-1a8b-48a4-a2d0-9a84d1604f2c.png)
+
+From _https://github.com/naver/splade_
 
 ### Reranking
 
