@@ -23,7 +23,7 @@ Search systems typically consist of two stages: Retrieval and Re-ranking. In the
 Typical first-stage retrievers first extract lexically matching documents and then calculate the score on each query-document pair. The scoring function is usually represented as the sum of pairs of query terms and documents.
 
 $$
-\text{score} = \sum_i^n f(q_i, D)
+score = \sum_i^n f(q_i, D)
 $$
 
 $$
@@ -58,5 +58,19 @@ SPLADE-doc | | ✅ | ✅ | | Uni-encoder
 In the following sections, we will see a few of the models described above.
 
 # ColBERT(er)
+
+![](https://user-images.githubusercontent.com/883148/212504398-f6dfa9b4-4644-42a3-a9b4-9c069bc924b1.png)
+
+$$
+score = score_{CLS} * w + score_{token} * (1 - w)
+$$
+
+$$
+score_{CLS} = query_{CLS} \cdot doc_{CLS}
+$$
+
+$$
+score_{token} = \sum \max query_i \cdot doc_j
+$$
 
 # SPLADE
