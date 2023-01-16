@@ -119,11 +119,11 @@ reranker.rerank(
 
 ```pyrhon
 term_importance_estimator.estimate(
-    "ナイキの靴 ホワイト 高いクッション性 日本国内正規品 今なら10%オフ"
+    "Duduma 偏光 レンズ メンズスポーツサングラス 超軽量 UV400 紫外線をカット ／ 自転車／釣り／野球／テニス／ゴルフ／レース／ランニング／ドライブ T90 (ブラックマットフレーム/ブラックレンズ)"
 )
 ```
 
-![](https://user-images.githubusercontent.com/883148/212527518-f05d882b-c1e1-4ab5-9162-975dee43552a.png)
+![](https://user-images.githubusercontent.com/883148/212607837-7b463238-d4d7-466c-9e81-c599bc9e0a8d.png)
 
 # SPLADE
 
