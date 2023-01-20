@@ -1,5 +1,6 @@
 # References
 
+- [The History of Information Retrieval Research](https://ieeexplore.ieee.org/abstract/document/6182576)
 - Context-Aware Sentence/Passage Term Importance Estimation For First Stage Retrieval ([Dai and Callan, 2019](https://arxiv.org/abs/1910.10687))
 - Context-Aware Document Term Weighting for Ad-Hoc Search ([Dai and Callan, 2020](https://dl.acm.org/doi/abs/10.1145/3366423.3380258))
 - Learning Passage Impacts for Inverted Indexes ([Mallia et al., 2021](https://arxiv.org/abs/2104.12016))
@@ -61,7 +62,9 @@ TID -- One-Hot Encoder --> SR
 TID -- Some Encoder --> DR
 ```
 
-In One-Hot Encoding, vectors have the same length as the size of the vocabulary and each element of the vector corresponds to a word in the vocabulary. The vector is all zeros except for the index that corresponds to the word, which is set to one. The resulting sparse vector is the so-called sparse representation.
+In One-Hot Encoding, vectors have the same length as the size of the vocabulary and each element of the vector corresponds to a word in the vocabulary. The vector is all zeros except for the index that corresponds to the word, which is set to one. The resulting sparse vector is so-called sparse representation.
+
+While the length of vectors in sparse representations can be very large (depending on how many words you have), vectors (the number of dimensions) are much shorter and their elements are in floating point in dense representations.
 
 # Scoring
 
