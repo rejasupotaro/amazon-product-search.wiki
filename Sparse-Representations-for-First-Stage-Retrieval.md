@@ -32,8 +32,8 @@ Search systems typically consist of two stages: Retrieval and Re-ranking. In the
 | doc_3 | "ユニクロの服" | ["ユニクロ", "の", "服"] | [3, 1, 5] | [0, 1, 0, 1, 0, 1, 0, 0] | [0.6, 0.5] |
 | doc_4 | "シャープの加湿器" | ["シャープ", "の", "加湿器"] | [6, 1, 7] | [0, 1, 0, 0, 0, 0, 1, 1] | [-0.6, -0.7] |
 
-- Text => One-Hot Encoding => Sparse ( $|V|$ dimensions where $|V|$ is the vocabulary size)
-- Text => ??? => Dense (_N_ dimensions where _N_ is much smaller than $|V|$)
+- Text => Tokenization => Token IDs => One-Hot Encoding => Sparse ( $|V|$ dimensions where $|V|$ is the vocabulary size)
+- Text => Tokenization => Token IDs => ??? Encoding => Dense (_N_ dimensions where _N_ is much smaller than $|V|$)
 
 Typical first-stage retrievers first extract lexically matching documents and then calculate the score on each query-document pair. The scoring function is usually represented as the sum of pairs of query terms and documents.
 
