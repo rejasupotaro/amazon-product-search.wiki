@@ -24,12 +24,16 @@ Search systems typically consist of two stages: Retrieval and Re-ranking. In the
 {"ナイキ": 0, "の": 1, "アディダス": 2, "ユニクロ": 3, "靴": 4, "服": 5, "シャープ": 6, "加湿器": 7}
 ```
 
-| | text | tokens | token_ids | one-hot (sparse) |
-|:---|:---|:---|:---|:---|
-| doc_1 | "ナイキの靴" | ["ナイキ", "の", "靴"] | [0, 1, 4] | [1, 1, 0, 0, 1, 0, 0, 0] |
-| doc_2 | "アディダスの靴" | ["アディダス", "の", "靴"] | [2, 1, 4] | [0, 1, 1, 0, 1, 0, 0, 0] |
-| doc_3 | "ユニクロの服" | ["ユニクロ", "の", "服"] | [3, 1, 5] | [0, 1, 0, 1, 0, 1, 0, 0] |
-| doc_4 | "シャープの加湿器" | ["シャープ", "の", "加湿器"] | [6, 1, 7] | [0, 1, 0, 0, 0, 0, 1, 1] |
+| | text | tokens | token_ids | sparse | dense |
+|:---|:---|:---|:---|:---|:---|
+| query | "ナイキ" | ["ナイキ"] | [0] | [1, 1, 0, 0, 1, 0, 0, 0] | [0.9, 0.2] |
+| doc_1 | "ナイキの靴" | ["ナイキ", "の", "靴"] | [0, 1, 4] | [1, 1, 0, 0, 1, 0, 0, 0] | [0.9, 0.1] |
+| doc_2 | "アディダスの靴" | ["アディダス", "の", "靴"] | [2, 1, 4] | [0, 1, 1, 0, 1, 0, 0, 0] | [0.8, 0.3] |
+| doc_3 | "ユニクロの服" | ["ユニクロ", "の", "服"] | [3, 1, 5] | [0, 1, 0, 1, 0, 1, 0, 0] | [0.6, 0.5] |
+| doc_4 | "シャープの加湿器" | ["シャープ", "の", "加湿器"] | [6, 1, 7] | [0, 1, 0, 0, 0, 0, 1, 1] | [-0.6, -0.7] |
+
+- Text => One-Hot Encoding => Sparse ( $|V|$ dimensions where $|V|$ is the vocabulary size)
+- Text => ??? => Dense (_N_ dimensions where _N_ is much smaller than $|V|$)
 
 Typical first-stage retrievers first extract lexically matching documents and then calculate the score on each query-document pair. The scoring function is usually represented as the sum of pairs of query terms and documents.
 
@@ -45,33 +49,18 @@ $$
 \textbf{q} \cdot \textbf{d} = \sum_{i=1}^n q_i d_i
 $$
 
-| query-doc | Dot Product |
-|:---|:---|
-| "ナイキ"-"ナイキの靴" | 1 |
-| "ナイキ"-"アディダスの靴" | 0 |
-| "ナイキ"-"ユニクロの服" | 0 |
-| "ナイキ"-"シャープの加湿器" | 0 |
+| query-doc | Dot Product (sparse) | Dot Product (dense) |
+|:---|:---|:---|
+| "ナイキ"-"ナイキの靴" | 1 | 0.83 |
+| "ナイキ"-"アディダスの靴" | 0 | 0.78 |
+| "ナイキ"-"ユニクロの服" | 0 | 0.64 |
+| "ナイキ"-"シャープの加湿器" | 0 | -0.68 |
 
 ```python
 query = [1, 0, 0, 0, 0, 0, 0, 0]       # "ナイキ"
 doc   = [1, 1, 0, 0, 1, 0, 0, 0]       # "ナイキの靴"
 sum(q * d for q, d in zip(query, doc)) # => 1
 ```
-
-| | text | dense |
-|:---|:---|:---|
-| query | "ナイキ" | [0.9, 0.2] |
-| doc_1 | "ナイキの靴" | [0.9, 0.1] |
-| doc_2 | "アディダスの靴" | [0.8, 0.3] |
-| doc_3 | "ユニクロの服" | [0.6, 0.5] |
-| doc_4 | "シャープの加湿器" | [-0.6, -0.7] |
-
-| query-doc | Score |
-|:---|:---|
-| "ナイキ"-"ナイキの靴" | 0.83 |
-| "ナイキ"-"アディダスの靴" | 0.78 |
-| "ナイキ"-"ユニクロの服" | 0.64 |
-| "ナイキ"-"シャープの加湿器" | -0.68 |
 
 ## Transformers
 
