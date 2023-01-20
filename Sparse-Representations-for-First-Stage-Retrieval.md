@@ -14,15 +14,29 @@
 - Introducing Neural Bag of Whole-Words with ColBERTer: Contextualized Late Interactions using Enhanced Reduction ([Hofstätter et al., 2022](https://arxiv.org/abs/2203.13088))
 - SpaDE: Improving Sparse Representations using a Dual Document Encoder for First-stage Retrieval ([Choi et al., 2022](https://arxiv.org/abs/2209.05917))
 
-# Abstract
+# Overview
 
 Search systems typically consist of two stages: Retrieval and Re-ranking. In the first-stage retrieval, documents are converted into a (Bag-of-Words) sparse representation and retrieved via exact lexical matching. The quality of the first-stage retrieval greatly affects the overall performance since it determines what to re-rank. However, conventional sparse representations suffer from the vocabulary mismatch problem. Various methods have been proposed to mitigate the issue. On this page, we will see just part of it.
 
-# Methods
+# Text Representations
+
+In order for computers to process natural language, texts need to be converted into some numerical form. Assume that we have the following corpus.
+
+```
+ナイキの靴
+アディダスの靴
+ユニクロの靴
+シャープの加湿器
+```
+
+
+A vocabulary consisting of pairs of unique tokens and IDs can be constructed.
 
 ```
 {"ナイキ": 0, "の": 1, "アディダス": 2, "ユニクロ": 3, "靴": 4, "服": 5, "シャープ": 6, "加湿器": 7}
 ```
+
+With this vocabulary, text can be converted into a sequence of token IDs. We can build inverted indices from them but to make it more computer-friendly, we encode them into vectors.
 
 | | text | tokens | token_ids | sparse | dense |
 |:---|:---|:---|:---|:---|:---|
@@ -32,8 +46,24 @@ Search systems typically consist of two stages: Retrieval and Re-ranking. In the
 | doc_3 | "ユニクロの服" | ["ユニクロ", "の", "服"] | [3, 1, 5] | [0, 1, 0, 1, 0, 1, 0, 0] | [0.6, 0.5] |
 | doc_4 | "シャープの加湿器" | ["シャープ", "の", "加湿器"] | [6, 1, 7] | [0, 1, 0, 0, 0, 0, 1, 1] | [-0.6, -0.7] |
 
-- Text => Tokenization => Token IDs => One-Hot Encoding => Sparse ( $|V|$ dimensions where $|V|$ is the vocabulary size)
-- Text => Tokenization => Token IDs => ??? Encoding => Dense (_N_ dimensions where _N_ is much smaller than $|V|$)
+```mermaid
+flowchart LR
+
+TX[Text]
+TID[Token IDs]
+PL[Posting List]
+SR[Sparse Representation]
+DR[Dense Representation]
+
+TX -- Tokenizer --> TID
+TID --> PL
+TID -- One-Hot Encoder --> SR
+TID -- Some Encoder --> DR
+```
+
+In One-Hot Encoding, vectors have the same length as the size of the vocabulary and each element of the vector corresponds to a word in the vocabulary. The vector is all zeros except for the index that corresponds to the word, which is set to one. The resulting sparse vector is the so-called sparse representation.
+
+# Scoring
 
 Typical first-stage retrievers first extract lexically matching documents and then calculate the score on each query-document pair. The scoring function is usually represented as the sum of pairs of query terms and documents.
 
@@ -62,7 +92,7 @@ doc   = [1, 1, 0, 0, 1, 0, 0, 0]       # "ナイキの靴"
 sum(q * d for q, d in zip(query, doc)) # => 1
 ```
 
-## Transformers
+# Transformers
 
 Pre-trained language model-based methods can be categorized into three approaches depending on query-document matching paradigms as illustrated below.
 
