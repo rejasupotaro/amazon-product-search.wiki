@@ -26,12 +26,10 @@ Search systems typically consist of two stages: Retrieval and Re-ranking. In the
 
 | | text | tokens | token_ids | one-hot |
 |:---|:---|:---|:---|:---|
-| query | "ナイキの靴" | ["ナイキ", "の", "靴"] | [0, 1, 4] | [1, 1, 0, 0, 1, 0, 0, 0] |
-| doc_1 | "ナイキ" | ["ナイキ"] | [0] | [1, 0, 0, 0, 0, 0, 0, 0] |
-| doc_2 | "ナイキの靴" | ["ナイキ", "の", "靴"] | [0, 1, 4] | [1, 1, 0, 0, 1, 0, 0, 0] |
-| doc_3 | "アディダスの靴" | ["アディダス", "の", "靴"] | [2, 1, 4] | [0, 1, 1, 0, 1, 0, 0, 0] |
-| doc_4 | "ユニクロの服" | ["ユニクロ", "の", "服"] | [3, 1, 5] | [0, 1, 0, 1, 0, 1, 0, 0] |
-| doc_5 | "シャープの加湿器" | ["シャープ", "の", "加湿器"] | [6, 1, 7] | [0, 1, 0, 0, 0, 0, 1, 1] |
+| doc_1 | "ナイキの靴" | ["ナイキ", "の", "靴"] | [0, 1, 4] | [1, 1, 0, 0, 1, 0, 0, 0] |
+| doc_2 | "アディダスの靴" | ["アディダス", "の", "靴"] | [2, 1, 4] | [0, 1, 1, 0, 1, 0, 0, 0] |
+| doc_3 | "ユニクロの服" | ["ユニクロ", "の", "服"] | [3, 1, 5] | [0, 1, 0, 1, 0, 1, 0, 0] |
+| doc_4 | "シャープの加湿器" | ["シャープ", "の", "加湿器"] | [6, 1, 7] | [0, 1, 0, 0, 0, 0, 1, 1] |
 
 Typical first-stage retrievers first extract lexically matching documents and then calculate the score on each query-document pair. The scoring function is usually represented as the sum of pairs of query terms and documents.
 
@@ -47,7 +45,6 @@ $$
 |:---|:---|
 | "ナイキ"-"ナイキの靴" | 3 |
 | "ナイキ"-"アディダスの靴" | 2 |
-| "ナイキ"-"ナイキ" | 1 |
 | "ナイキ"-"ユニクロの服" | 1 |
 | "ナイキ"-"シャープの加湿器" | 1 |
 
@@ -103,11 +100,11 @@ $$
 ```python
 reranker.rerank(
     query="ナイキの靴",
-    products=["ナイキ", "ナイキの靴", "アディダスの靴", "ユニクロの服", "シャープの加湿器"],
+    products=["ナイキの靴", "アディダスの靴", "ユニクロの服", "シャープの加湿器"],
 )
 ```
 
-| query-doc | Dot Product |
+| query-doc | Score |
 |:---|:---|
 | "ナイキ"-"ナイキの靴" | 0.1185 |
 | "ナイキ"-"アディダスの靴" | 0.116 |
@@ -142,7 +139,7 @@ where $q$ is a BoW representation with $|V|$ dimensions and $d$ is the logits of
 ```python
 reranker.rerank(
     query="ナイキの靴",
-    products=["ナイキ", "ナイキの靴", "アディダスの靴", "ユニクロの服", "シャープの加湿器"],
+    products=["ナイキの靴", "アディダスの靴", "ユニクロの服", "シャープの加湿器"],
 )
 ```
 
