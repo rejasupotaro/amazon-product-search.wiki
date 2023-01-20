@@ -74,13 +74,29 @@ $$
 score = \sum_i^n f(q_i, D)
 $$
 
-$$
-\sum_i^n I D F\left(q_i\right) \frac{f\left(q_i, D\right) *(k 1+1)}{f\left(q_i, D\right)+k 1 *\left(1-b+b * \frac{\text { fieldLen }}{\text { avgFieldLen }}\right)}
-$$
+The most common scoring function nowadays is BM25. The formula is as follows.
 
 $$
-\textbf{q} \cdot \textbf{d} = \sum_{i=1}^n q_i d_i
+score = \sum_i^n I D F\left(q_i\right) \frac{f\left(q_i, D\right) *(k 1+1)}{f\left(q_i, D\right)+k 1 *\left(1-b+b * \frac{\text { fieldLen }}{\text { avgFieldLen }}\right)}
 $$
+
+While BM25 is relatively more complex, a simpler approach where documents and queries were viewed as vectors within an N-dimensional space and the relevancy is represented as the similarity was proposed in the 1960s.
+
+$$
+score = \textbf{q} \cdot \textbf{d} = \sum_{i=1}^n q_i d_i
+$$
+
+It is easy to compute in any programming language.
+
+```python
+query = [1, 0, 0, 0, 0, 0, 0, 0]       # "ナイキ" (sparse)
+doc   = [1, 1, 0, 0, 1, 0, 0, 0]       # "ナイキの靴" (sparse)
+sum(q * d for q, d in zip(query, doc)) # => 1 (dot product)
+
+query = [0.9, 0.2]                     # "ナイキ" (dense)
+doc   = [0.9, 0.1]                     # "ナイキの靴" (dense)
+sum(q * d for q, d in zip(query, doc)) # => 0.83 (dot product)
+```
 
 | query-doc | Dot Product (sparse) | Dot Product (dense) |
 |:---|:---|:---|
@@ -89,11 +105,7 @@ $$
 | "ナイキ"-"ユニクロの服" | 0 | 0.64 |
 | "ナイキ"-"シャープの加湿器" | 0 | -0.68 |
 
-```python
-query = [1, 0, 0, 0, 0, 0, 0, 0]       # "ナイキ"
-doc   = [1, 1, 0, 0, 1, 0, 0, 0]       # "ナイキの靴"
-sum(q * d for q, d in zip(query, doc)) # => 1
-```
+Note that the score is simply the number of lexically matching words in sparse representation.
 
 # Transformers
 
