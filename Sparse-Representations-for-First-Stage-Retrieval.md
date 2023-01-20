@@ -41,9 +41,13 @@ $$
 \sum_i^n I D F\left(q_i\right) \frac{f\left(q_i, D\right) *(k 1+1)}{f\left(q_i, D\right)+k 1 *\left(1-b+b * \frac{\text { fieldLen }}{\text { avgFieldLen }}\right)}
 $$
 
+$$
+\textbf{q} \cdot \textbf{d} = \sum_{i=1}^n q_i d_i
+$$
+
 | query-doc | Dot Product |
 |:---|:---|
-| "ナイキ"-"ナイキの靴" | 1 |
+| "ナイキ"-"ナイキの靴" | 1 (`[1, 0, 0, 0, 0, 0, 0, 0] * [1, 1, 0, 0, 1, 0, 0, 0]`) |
 | "ナイキ"-"アディダスの靴" | 0 |
 | "ナイキ"-"ユニクロの服" | 0 |
 | "ナイキ"-"シャープの加湿器" | 0 |
