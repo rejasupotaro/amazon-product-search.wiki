@@ -110,7 +110,9 @@ As you can see, the score can change greatly depending on how it is converted in
 
 # Transformers
 
-I'm not going to explain what Transformer is as there are many good resources out there. Or rather, at this time we do not need to know the internals of Transformers.
+I'm not going to explain what the Transformer is as there are many good resources out there. Or rather, at this time we do not need to know the internals of Transformers. Transformers can be used in many ways.
+
+_Figure goes here_
 
 In the context of information retrieval, pre-trained language model-based methods can be categorized into three approaches depending on query-document matching paradigms as illustrated below.
 
@@ -139,7 +141,7 @@ Existing methods are categorized as shown below.
 Bi-encoder | SparTerm, uniCOIL, SPLADE | Sentence-BERT, ANCE, ColBERT
 Uni-encoder | docT5query, DeepCT, DeepImpact, SPLADE-doc | -
 
-In the following sections, we will see a few of the models described above.
+In the following sections, we will see a few of the models.
 
 # ColBERT(er)
 
