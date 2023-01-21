@@ -118,24 +118,26 @@ In the context of information retrieval, pre-trained language model-based method
 
 _From [SpaDE: Improving Sparse Representations using a Dual Document Encoder for First-stage Retrieval](https://arxiv.org/abs/2209.05917)_
 
-Cross-encoder models learn all-to-all interactions across query and document terms (`"[CLS] query [SEP] doc [SEP]" => score`). Bi-encoder models encode a query and a document separately and learn the interaction between them. Unlike these models, uni-encoder models do not run expensive transformers at query time. Queries are just tokenized to retrieve documents from an inverted index and then, simple vector operations are applied to rank them. Existing methods are categorized as shown below.
+- Cross-Encoder: Learn all-to-all interactions across query and document terms
+  - `score = f(encode("[CLS] query [SEP] doc [SEP]"))`
+- Bi-Encoder: Encode a query and a document separately and learn the interaction between them
+  - `score = f(encode(query), encode(doc))`
+- Uni-Encoder: Unlike the above encoders, uni-encoder models do not run expensive transformers at query time. Queries are just tokenized to retrieve documents from an inverted index and then, simple vector operations are applied to rank them.
+  - `score = f(one_hot_encode(query), encode(doc))`
+
+| Model | Index Time | Query Time |
+|:---|:---|:---|
+| Cross-Encoder | - | Run a computationally expensive PLM (Optimized for effectiveness) |
+| Bi-Encoder | Encode docs (PLM) | Encode query using a PLM (Hybrid) |
+| Uni-Encoder | Encode docs (PLM) | Encode query without using a PLM, run a few matrix operations (Optimized for efficiency) |
+
+Existing methods are categorized as shown below.
 
 | | Sparse Representations | Dense Representations |
 :--|:--|:--
 | Cross-encoder | - | monoBERT, duoBERT |
 Bi-encoder | SparTerm, uniCOIL, SPLADE | Sentence-BERT, ANCE, ColBERT
 Uni-encoder | docT5query, DeepCT, DeepImpact, SPLADE-doc | -
-
-Or it can be represented as follows?
-
-| Model | Unsupervised | Supervised | Sparse | Dense | Encoder Type |
-:--|:--|:--|:--|:--|:--
-TF-IDF | ✅ | | ✅ | | -
-LSI | ✅ | | | ✅ | -
-uniCOIL | | ✅ | ✅ | | Bi-encoder
-Sentence-BERT | | ✅ | | ✅ | Bi-encoder
-DeepCT | | ✅ | ✅ | | Uni-encoder
-SPLADE-doc | | ✅ | ✅ | | Uni-encoder
 
 In the following sections, we will see a few of the models described above.
 
