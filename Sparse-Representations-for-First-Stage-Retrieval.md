@@ -122,16 +122,15 @@ _From [SpaDE: Improving Sparse Representations using a Dual Document Encoder for
 
 - Cross-Encoder: Learn all-to-all interactions across query and document terms
   - `score = f(encode("[CLS] query [SEP] doc [SEP]"))`
+  - Index Time: There is nothing we can do
+  - Query Time: Run a computationally expensive PLM (Optimized for effectiveness)
 - Bi-Encoder: Encode a query and a document separately and learn the interaction between them
   - `score = f(encode(query), encode(doc))`
+  - Index Time: Encode docs (PLM)
+  - Query Time: Encode query using a PLM (Hybrid)
 - Uni-Encoder: Unlike the above encoders, uni-encoder models do not run expensive transformers at query time. Queries are just tokenized to retrieve documents from an inverted index and then, simple vector operations are applied to rank them.
   - `score = f(one_hot_encode(query), encode(doc))`
-
-| Model | Index Time | Query Time |
-|:---|:---|:---|
-| Cross-Encoder | - | Run a computationally expensive PLM (Optimized for effectiveness) |
-| Bi-Encoder | Encode docs (PLM) | Encode query using a PLM (Hybrid) |
-| Uni-Encoder | Encode docs (PLM) | Encode query without using a PLM, run a few matrix operations (Optimized for efficiency) |
+  - Encode query without using a PLM, run a few matrix operations (Optimized for efficiency)
 
 Existing methods are categorized as shown below.
 
