@@ -30,7 +30,6 @@ In order for computers to process natural language, texts need to be converted i
 シャープの加湿器
 ```
 
-
 A vocabulary consisting of pairs of unique tokens and IDs can be constructed.
 
 ```
@@ -119,7 +118,7 @@ _From [SpaDE: Improving Sparse Representations using a Dual Document Encoder for
 
 At this time we do not need to know the internals of Transformers.
 
-Cross-encoder models learn all-to-all interactions across query and document terms (`"[CLS] query [SEP] doc" => score`). Bi-encoder models encode a query and a document separately and learn the interaction between them. Unlike these models, uni-encoder models do not run expensive transformers at query time for efficiency. Queries are just tokenized to retrieve documents from an inverted index and then, simple vector operations are applied to rank them. Existing methods are categorized as shown below.
+Cross-encoder models learn all-to-all interactions across query and document terms (`"[CLS] query [SEP] doc [SEP]" => score`). Bi-encoder models encode a query and a document separately and learn the interaction between them. Unlike these models, uni-encoder models do not run expensive transformers at query time. Queries are just tokenized to retrieve documents from an inverted index and then, simple vector operations are applied to rank them. Existing methods are categorized as shown below.
 
 | | Sparse Representations | Dense Representations |
 :--|:--|:--
