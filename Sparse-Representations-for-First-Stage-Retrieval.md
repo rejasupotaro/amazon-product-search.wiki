@@ -111,15 +111,15 @@ As you can see, the score can change greatly depending on how it is converted in
 
 # Transformers
 
-At this time we do not to know the internals of Transformers.
-
 Pre-trained language model-based methods can be categorized into three approaches depending on query-document matching paradigms as illustrated below.
 
 ![](https://user-images.githubusercontent.com/883148/211225250-bfa1b276-e21f-40fd-9963-56003f1a7e0c.png)
 
 _From [SpaDE: Improving Sparse Representations using a Dual Document Encoder for First-stage Retrieval](https://arxiv.org/abs/2209.05917)_
 
-Cross-encoder models learn all-to-all interactions across query and document terms. Bi-encoder models encode a query and a document separately and learn the interaction between them. Unlike these models, uni-encoder models do not run expensive transformers at query time for efficiency. Queries are just tokenized to retrieve documents from an inverted index and then, simple vector operations are applied to rank them. Existing methods are categorized as shown below.
+At this time we do not need to know the internals of Transformers.
+
+Cross-encoder models learn all-to-all interactions across query and document terms (`"[CLS] query [SEP] doc" => score`). Bi-encoder models encode a query and a document separately and learn the interaction between them. Unlike these models, uni-encoder models do not run expensive transformers at query time for efficiency. Queries are just tokenized to retrieve documents from an inverted index and then, simple vector operations are applied to rank them. Existing methods are categorized as shown below.
 
 | | Sparse Representations | Dense Representations |
 :--|:--|:--
