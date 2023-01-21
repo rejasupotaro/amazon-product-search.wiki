@@ -107,6 +107,8 @@ sum(q * d for q, d in zip(query, doc)) # => 0.83 (dot product)
 
 Note that the score is simply the number of lexically matching words in sparse representation.
 
+As you can see, the score can change greatly depending on how it is converted into a vector representation.
+
 # Transformers
 
 Pre-trained language model-based methods can be categorized into three approaches depending on query-document matching paradigms as illustrated below.
