@@ -204,9 +204,21 @@ term_importance_estimator.estimate(
 
 # SPLADE
 
-![splade_figure](https://user-images.githubusercontent.com/883148/212504635-51fd750a-1a8b-48a4-a2d0-9a84d1604f2c.png)
+<img src="https://user-images.githubusercontent.com/883148/212504635-51fd750a-1a8b-48a4-a2d0-9a84d1604f2c.png" width="540">
 
 From _https://github.com/naver/splade_
+
+```mermaid
+flowchart LR
+
+OV[one-hot vector]
+SV[sparse vector]
+DP[Dot Product]
+
+Query -- Tokenizer --> OV --> DP
+Doc -- BERT --> SV --> DP
+DP --> Score
+```
 
 $$
 s = q \cdot d
@@ -224,6 +236,25 @@ reranker.rerank(
 ```
 
 ## Retrieval
+
+
+```mermaid
+flowchart LR
+
+S[Source]
+F[Filter]
+GT[Generated Tokens]
+L[logits]
+SE[Search Engine]
+
+subgraph Indexing
+    direction LR
+    Doc -- BERT --> L --> F --> GT
+end
+
+S --> Doc
+GT --> SE
+```
 
 ```python
 term_generator.generate(
