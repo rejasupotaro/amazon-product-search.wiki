@@ -261,3 +261,5 @@ term_generator.generate(
     "[ナイキ] メンズ ランニングシューズ スニーカー エアマックスSC 通気性 クッション性 カジュアル デイリー スポーツ ウォーキング AIR MAX SC CW4555"
 )
 ```
+
+<img width="800" src="https://user-images.githubusercontent.com/883148/213895868-cd5ccad2-3ff9-49d0-87da-5ecb9024f510.png">
