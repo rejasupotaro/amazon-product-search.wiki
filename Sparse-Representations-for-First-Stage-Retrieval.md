@@ -257,7 +257,7 @@ GT --> SE
 ```
 
 ```python
-term_generator.generate(
+token_generator.generate(
     "[ナイキ] メンズ ランニングシューズ スニーカー エアマックスSC 通気性 クッション性 カジュアル デイリー スポーツ ウォーキング AIR MAX SC CW4555"
 )
 ```
