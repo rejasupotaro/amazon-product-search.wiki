@@ -160,7 +160,7 @@ $$
 s_{token} = \sum \max q_i \cdot d_j
 $$
 
-### Reranking
+## Reranking
 
 ```python
 reranker.rerank(
@@ -176,9 +176,25 @@ reranker.rerank(
 | "ナイキ"-"ユニクロの服" | 0.1107 |
 | "ナイキ"-"シャープの加湿器" | 0.0852 |
 
-### Retrieval
+## Retrieval
 
-```pyrhon
+```mermaid
+flowchart LR
+
+DOTS[...]
+DOTS2[...]
+TV[token vecs]
+SI[stopwords importance]
+MM[MatMul]
+TV2[token vecs]
+
+DOTS --> TV -- StopwordReducer --> SI
+SI --> MM
+TV --> MM
+MM --> TV2 --> DOTS2
+```
+
+```python
 term_importance_estimator.estimate(
     "Duduma 偏光 レンズ メンズスポーツサングラス 超軽量 UV400 紫外線をカット ／ 自転車／釣り／野球／テニス／ゴルフ／レース／ランニング／ドライブ T90 (ブラックマットフレーム/ブラックレンズ)"
 )
@@ -198,7 +214,7 @@ $$
 
 where $q$ is a BoW representation with $|V|$ dimensions and $d$ is the logits of the Masked Language Model (MLM) layer.
 
-### Reranking
+## Reranking
 
 ```python
 reranker.rerank(
@@ -207,7 +223,7 @@ reranker.rerank(
 )
 ```
 
-### Retrieval
+## Retrieval
 
 ```python
 term_generator.generate(
