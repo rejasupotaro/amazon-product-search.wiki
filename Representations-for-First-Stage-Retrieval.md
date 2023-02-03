@@ -14,6 +14,7 @@
 - Wacky Weights in Learned Sparse Representations and the Revenge of Score-at-a-Time Query Evaluation ([Mackenzie et al., 2021](https://arxiv.org/abs/2110.11540))
 - Introducing Neural Bag of Whole-Words with ColBERTer: Contextualized Late Interactions using Enhanced Reduction ([Hofstätter et al., 2022](https://arxiv.org/abs/2203.13088))
 - SpaDE: Improving Sparse Representations using a Dual Document Encoder for First-stage Retrieval ([Choi et al., 2022](https://arxiv.org/abs/2209.05917))
+- [A Dense Representation Framework for Lexical and Semantic Matching](https://arxiv.org/abs/2206.09912)
 
 # Overview
 
