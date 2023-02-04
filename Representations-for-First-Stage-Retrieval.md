@@ -142,6 +142,10 @@ Existing methods are categorized as shown below.
 Bi-encoder | SparTerm, uniCOIL, SPLADE | Sentence-BERT, ANCE, ColBERT
 Uni-encoder | docT5query, DeepCT, DeepImpact, SPLADE-doc | -
 
+<img width="1000" alt="Screen Shot 2023-02-05 at 7 03 06" src="https://user-images.githubusercontent.com/883148/216791389-0d3b55e6-39e6-445f-b387-ec11711ffda1.png">
+
+_[COIL: Revisit Exact Lexical Match in Information Retrieval with Contextualized Inverted List](https://arxiv.org/abs/2104.07186)_
+
 In the following sections, we will see a few of the models.
 
 # ColBERT(er)
