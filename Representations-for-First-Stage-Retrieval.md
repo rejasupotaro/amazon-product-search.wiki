@@ -15,6 +15,7 @@
 - Introducing Neural Bag of Whole-Words with ColBERTer: Contextualized Late Interactions using Enhanced Reduction ([Hofstätter et al., 2022](https://arxiv.org/abs/2203.13088))
 - SpaDE: Improving Sparse Representations using a Dual Document Encoder for First-stage Retrieval ([Choi et al., 2022](https://arxiv.org/abs/2209.05917))
 - [A Dense Representation Framework for Lexical and Semantic Matching](https://arxiv.org/abs/2206.09912)
+- [castorini/dhr: Dense hybrid representations for text retrieval](https://github.com/castorini/dhr)
 
 # Overview
 
