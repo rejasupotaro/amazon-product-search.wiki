@@ -148,6 +148,33 @@ _[COIL: Revisit Exact Lexical Match in Information Retrieval with Contextualized
 
 In the following sections, we will see a few of the models.
 
+# Matrix Operations
+
+## Max Pooling
+
+```
+“ナイキの靴”
+=> [“ナイキ”, “の”, “靴”]
+=> [
+    [1, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0]
+] (2d)
+=> [1, 1, 0, 0, 1, 0, 0, 0] (1d)
+```
+
+Max Pooling ~= `OR`
+
+[Don't Settle for Average, Go for the Max: Fuzzy Sets and Max-Pooled Word Vectors](https://arxiv.org/abs/1904.13264)
+
+## Dot Product
+
+```
+Query: "ナイキ", Doc: "ナイキの靴"
+=> Query: [1, 0, 0, 0, 0, 0, 0, 0], Doc: [1, 1, 0, 0, 1, 0, 0, 0]
+=> 1 + 0 + 0 + 0 + 0 + 0 + 0 + 0 = 1
+```
+
 # ColBERT(er)
 
 ![](https://user-images.githubusercontent.com/883148/212504398-f6dfa9b4-4644-42a3-a9b4-9c069bc924b1.png)
