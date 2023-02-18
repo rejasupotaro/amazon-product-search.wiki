@@ -19,7 +19,7 @@
 
 # Overview
 
-Search systems typically consist of two stages: Retrieval and Re-ranking. In the first-stage retrieval, documents are converted into a (Bag-of-Words) sparse representation and retrieved via exact lexical matching. The quality of the first-stage retrieval greatly affects the overall performance since it determines what to re-rank. However, conventional sparse representations suffer from the vocabulary mismatch problem. Various methods have been proposed to mitigate the issue. On this page, we will see just part of it.
+Search systems typically consist of two stages: Retrieval and Re-ranking. In the first-stage retrieval, documents are converted into a (Bag-of-Words) sparse representation and retrieved via exact lexical matching. The quality of the first-stage retrieval greatly affects the overall performance since it determines what to re-rank. However, conventional sparse representations suffer from the vocabulary mismatch problem. Various methods have been proposed to mitigate the issue as we can find many resources on the internet like [caiyinqiong/Semantic-Retrieval-Models: A curated list of awesome papers for Semantic Retrieval (TOIS Accepted: Semantic Models for the First-stage Retrieval: A Comprehensive Review)]( https://github.com/caiyinqiong/Semantic-Retrieval-Models). We will see just part of it.
 
 # Text Representations
 
@@ -32,13 +32,13 @@ In order for computers to process natural language, texts need to be converted i
 シャープの加湿器
 ```
 
-A vocabulary consisting of pairs of unique tokens and IDs can be constructed.
+We can construct a vocabulary consisting of pairs of unique tokens and IDs.
 
 ```
 {"ナイキ": 0, "の": 1, "アディダス": 2, "ユニクロ": 3, "靴": 4, "服": 5, "シャープ": 6, "加湿器": 7}
 ```
 
-With this vocabulary, text can be converted into a sequence of token IDs. We can build inverted indices from them but to make it more computer-friendly, we encode them into vectors.
+With this vocabulary, texts can be converted into sequences of token IDs. The resulting vectors are so-called sparse vectors, where a sparse vector is a one-dimensional array of elements that has many zeros. The length is the same as the size of the vocabulary. The above texts can be represented as follows.
 
 | | text | tokens | token_ids | sparse | dense |
 |:---|:---|:---|:---|:---|:---|
@@ -48,24 +48,66 @@ With this vocabulary, text can be converted into a sequence of token IDs. We can
 | doc_3 | "ユニクロの服" | ["ユニクロ", "の", "服"] | [3, 1, 5] | [0, 1, 0, 1, 0, 1, 0, 0] | [0.6, 0.5] |
 | doc_4 | "シャープの加湿器" | ["シャープ", "の", "加湿器"] | [6, 1, 7] | [0, 1, 0, 0, 0, 0, 1, 1] | [-0.6, -0.7] |
 
+Note that the dense vectors are based on my experience that "ナイキ" and "ナイキの靴" should be close, and "ナイキの靴" and "アディダスの靴" should also be close. However "ナイキの靴" and "シャープの加湿器" are different and should be far from each other.
+
+There are some interesting differences between sparse and dense representations. In the sparse representation, each dimension represents a token (e.g. 0: "ナイキ") while each dimension of a dense vector is considered to represent some feature or an aspect of the data that is learned by the model, which may not be interpretable for humans. Also, the sparse representation is order-invariant, meaning that the two sentences have the same meaning.
+
+- "A cat chased a mouse"
+- "A mouse chased a cat"
+
+Representations that have this property are sometimes called BoW (Bag-of-Words) representations.
+
 ```mermaid
 flowchart LR
 
 TX[Text]
 TID[Token IDs]
-PL[Posting List]
-SR[Sparse Representation]
-DR[Dense Representation]
+SV[Sparse Vector]
+DV[Dense Vector]
 
 TX -- Tokenizer --> TID
-TID --> PL
-TID -- One-Hot Encoder --> SR
-TID -- Some Encoder --> DR
+TID -- One-Hot Encoder --> SV
+TID -- Some Encoder --> DV
 ```
 
-In One-Hot Encoding, vectors have the same length as the size of the vocabulary and each element of the vector corresponds to a word in the vocabulary. The vector is all zeros except for the index that corresponds to the word, which is set to one. The resulting sparse vector is so-called sparse representation.
+Lexical matching search engines such as Elasticsearch can be considered to represent texts in a BoW sparse representation. Sparse Retrieval... Dense Retrieval...
 
-While the length of vectors in sparse representations can be very large (depending on how many words you have), vectors (the number of dimensions) are much shorter and their elements are in floating point in dense representations.
+# Matrix Operations
+
+There are two operations that are used in information retrieval.
+
+## Max Pooling
+
+Max pooling is a pooling operation that calculates the maximum value for patches of a feature map, and uses it to create a downsampled (pooled) feature map.
+
+```
+“ナイキの靴”
+=> [“ナイキ”, “の”, “靴”]
+=> [
+    [1, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0]
+] (2d)
+=> [1, 1, 0, 0, 1, 0, 0, 0] (1d)
+```
+
+According to [Don't Settle for Average, Go for the Max: Fuzzy Sets and Max-Pooled Word Vectors](https://arxiv.org/abs/1904.13264), max pooling can be considered to be a OR operator (`max_pooling([“ナイキ”, “の”, “靴”])` => `"ナイキ" OR "の" OR "靴"`).
+
+## Dot Product
+
+```
+Query: "ナイキ", Doc: "ナイキの靴"
+=> Query: [1, 0, 0, 0, 0, 0, 0, 0], Doc: [1, 1, 0, 0, 1, 0, 0, 0]
+=> 1 + 0 + 0 + 0 + 0 + 0 + 0 + 0 = 1
+```
+
+```
+Query: "ナイキ", Doc: "ナイキの靴"
+=> Query: [0.9, 0.2], Doc: [0.9, 0.1]
+=> 0.81 + 0.02 = 0.83
+```
+
+[0.9, 0.2]
 
 # Scoring
 
@@ -147,33 +189,6 @@ Uni-encoder | docT5query, DeepCT, DeepImpact, SPLADE-doc | -
 _[COIL: Revisit Exact Lexical Match in Information Retrieval with Contextualized Inverted List](https://arxiv.org/abs/2104.07186)_
 
 In the following sections, we will see a few of the models.
-
-# Matrix Operations
-
-## Max Pooling
-
-```
-“ナイキの靴”
-=> [“ナイキ”, “の”, “靴”]
-=> [
-    [1, 0, 0, 0, 0, 0, 0, 0],
-    [0, 1, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 1, 0, 0, 0]
-] (2d)
-=> [1, 1, 0, 0, 1, 0, 0, 0] (1d)
-```
-
-Max Pooling ~= `OR`
-
-[Don't Settle for Average, Go for the Max: Fuzzy Sets and Max-Pooled Word Vectors](https://arxiv.org/abs/1904.13264)
-
-## Dot Product
-
-```
-Query: "ナイキ", Doc: "ナイキの靴"
-=> Query: [1, 0, 0, 0, 0, 0, 0, 0], Doc: [1, 1, 0, 0, 1, 0, 0, 0]
-=> 1 + 0 + 0 + 0 + 0 + 0 + 0 + 0 = 1
-```
 
 # ColBERT(er)
 
