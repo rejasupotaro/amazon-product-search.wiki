@@ -1,0 +1,5 @@
+# References
+
+- [CS324 - Large Language Models](https://stanford-cs324.github.io/winter2022/)
+- [A Theory of Emergent In-Context Learning as Implicit Structure Induction](https://arxiv.org/abs/2303.07971)
+- [GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models](https://arxiv.org/abs/2303.10130)
