@@ -154,65 +154,63 @@ There are two operations that are used in information retrieval.
 Max pooling is a pooling operation that calculates the maximum value for patches of a feature map, and uses it to create a downsampled (pooled) feature map.
 
 ```
-“ナイキの靴”
-=> [“ナイキ”, “の”, “靴”]
-=> [
-    [1, 0, 0, 0, 0, 0, 0, 0],
-    [0, 1, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 1, 0, 0, 0]
-] (2d)
-=> [1, 1, 0, 0, 1, 0, 0, 0] (1d)
+"ナイキの靴"
+=> ["ナイキ", "の", "靴"]
+=> max_pool([
+    [1, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0, 0]
+]) (2D)
+=> [1, 1, 0, 0, 1, 0, 0, 0, 0] (1D)
 ```
 
-According to [Don't Settle for Average, Go for the Max: Fuzzy Sets and Max-Pooled Word Vectors](https://arxiv.org/abs/1904.13264), max pooling can be considered to be a OR operator (`max_pooling([“ナイキ”, “の”, “靴”])` => `"ナイキ" OR "の" OR "靴"`).
+According to [Don't Settle for Average, Go for the Max: Fuzzy Sets and Max-Pooled Word Vectors](https://arxiv.org/abs/1904.13264), max pooling can be considered to be an OR operator (`max_pooling([“ナイキ”, “の”, “靴”])` => `"ナイキ" OR "の" OR "靴"`).
 
 ## Dot Product
 
-```
-Query: "ナイキ", Doc: "ナイキの靴"
-=> Query: [1, 0, 0, 0, 0, 0, 0, 0], Doc: [1, 1, 0, 0, 1, 0, 0, 0]
-=> 1 + 0 + 0 + 0 + 0 + 0 + 0 + 0 = 1
-```
-
-```
-Query: "ナイキ", Doc: "ナイキの靴"
-=> Query: [0.9, 0.2], Doc: [0.9, 0.1]
-=> 0.81 + 0.02 = 0.83
-```
-
-[0.9, 0.2]
-
-# Scoring
-
-Typical first-stage retrievers first extract lexically matching documents and then calculate the score on each query-document pair. The scoring function is usually represented as the sum of pairs of query terms and documents.
+The dot product is the sum of the products of the corresponding elements in two vectors.
 
 $$
-score = \sum_i^n f(q_i, D)
+a \cdot b=\sum_{i=1}^n a_i b_i
 $$
 
-The most common scoring function nowadays is BM25. The formula is as follows.
-
-$$
-score = \sum_i^n I D F\left(q_i\right) \frac{f\left(q_i, D\right) *(k 1+1)}{f\left(q_i, D\right)+k 1 *\left(1-b+b * \frac{\text { fieldLen }}{\text { avgFieldLen }}\right)}
-$$
-
-While BM25 is relatively more complex, a simpler approach where documents and queries were viewed as vectors within an N-dimensional space and the relevancy is represented as the similarity was proposed in the 1960s.
-
-$$
-score = \textbf{q} \cdot \textbf{d} = \sum_{i=1}^n q_i d_i
-$$
-
-It is easy to compute in any programming language.
+In dense representations, it simply counts the number of matching words as shown below.
 
 ```python
-query = [1, 0, 0, 0, 0, 0, 0, 0]       # "ナイキ" (sparse)
-doc   = [1, 1, 0, 0, 1, 0, 0, 0]       # "ナイキの靴" (sparse)
-sum(q * d for q, d in zip(query, doc)) # => 1 (dot product)
+Query: "ナイキ", Doc: "ナイキの靴"
+=> dot(
+  Query: [1, 0, 0, 0, 0, 0, 0, 0, 0],
+  Doc:   [1, 1, 0, 0, 1, 0, 0, 0, 0]
+)
+=> 1 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 = 1
 
-query = [0.9, 0.2]                     # "ナイキ" (dense)
-doc   = [0.9, 0.1]                     # "ナイキの靴" (dense)
-sum(q * d for q, d in zip(query, doc)) # => 0.83 (dot product)
+Query: "ナイキ", Doc: "シャープの加湿器"
+=> dot(
+  Query: [1, 0, 0, 0, 0, 0, 0, 0, 0],
+  Doc:   [0, 0, 1, 0, 0, 0, 0, 1, 1]
+)
+=> 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 = 0
 ```
+
+Of course, the dot product can also be applied to dense vectors.
+
+```
+Query: "ナイキ", Doc: "ナイキの靴"
+=> dot(
+  Query: [0.9, 0.2],
+  Doc:   [0.9, 0.1]
+)
+=> 0.81 + 0.02 = 0.83
+
+Query: "ナイキ", Doc: "シャープの加湿器"
+=> dot(
+  Query: [0.9, 0.2],
+  Doc:   [-0.6, -0.7]
+)
+=> -0.54 + -0.14 = -0.68
+```
+
+In both representations, f("ナイキ", "ナイキの靴") > f("ナイキ", "シャープの加湿器").
 
 | query-doc | Dot Product (sparse) | Dot Product (dense) |
 |:---|:---|:---|
@@ -221,11 +219,7 @@ sum(q * d for q, d in zip(query, doc)) # => 0.83 (dot product)
 | "ナイキ"-"ユニクロの服" | 0 | 0.64 |
 | "ナイキ"-"シャープの加湿器" | 0 | -0.68 |
 
-Note that the score is simply the number of lexically matching words in sparse representation.
-
-As you can see, the score can change greatly depending on how it is converted into a vector representation. There are many ways to do this, but it is becoming more common to utilize Transformers.
-
-# Transformers
+# Models and Interactions
 
 I'm not going to explain what the Transformer is as there are many good resources out there. Or rather, at this time we do not need to know the internals of Transformers. Transformers can be used in many ways.
 
