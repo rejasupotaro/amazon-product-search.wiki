@@ -18,7 +18,7 @@ Each search component is connected as shown in the figure below.
 flowchart TD
 
 subgraph Dataset
-    Products[Products]
+    Products
     Judgements[Relevance Judgements]
     Sources[Query Sources]
 end
@@ -38,15 +38,15 @@ subgraph Requester
     Evaluation --> Experiments
 end
 
-subgraph Elasticsearch
+subgraph SearchEngine[Search Engine]
     SR[Sparse Retrieval]
     DR[Dense Retrieval]
 end
 
 Products --> Synonyms
 Judgements --> Synonyms
-Products --> Indexing --> Elasticsearch
-Requester --> Retrieval --> Elasticsearch
+Products --> Indexing --> SearchEngine
+Requester --> Retrieval --> SearchEngine
 Judgements --> Evaluation
 Sources --> Evaluation
 Synonyms --> Retrieval
