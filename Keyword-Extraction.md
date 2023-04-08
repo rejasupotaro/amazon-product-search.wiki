@@ -53,19 +53,6 @@ MultipartiteRank ([Boudin, 2018](https://arxiv.org/abs/1803.08721)) first extrac
 
 KeyBERT ([Sharma and Li, 2018](https://github.com/MaartenGr/KeyBERT)) is based on the premise that representative keywords should be close to the whole text in the latent space. It converts the given text and candidate keywords into embeddings using BERT and their cosine similarity is used as the score.
 
-## Experimental Setup
-
-We compare three indices:
-
-- (1) Title
-- (2) Title + Description + Bullet Point
-- Title + Keywords extracted from Description and Bullet Point
-  - (3) YAKE
-  - (4) PositionRank
-  - (5) MultipartiteRank
-
-## Results
-
 ## References
 
 - [A Review of Keyphrase Extraction](https://arxiv.org/abs/1905.05044)
