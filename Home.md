@@ -1,4 +1,4 @@
-This wiki is the place to share work on product search. The list of projects are as follows:
+This wiki is the place to share work on product search. The list of projects is as follows:
 
 - [[Dataset]] describes the dataset introduced by Amazon and performs exploratory data analysis.
 - [[Evaluation]] discusses how to evaluate search features using the dataset.
@@ -7,7 +7,7 @@ This wiki is the place to share work on product search. The list of projects are
 - [[Synonym Expansion]] discusses the vocabulary mismatch problem and possible solutions.
 - [[Keyword Extraction]] introduces techniques for extracting keywords from text.
 - [[Keyword Generation]] introduces techniques for generating keywords from text.
-- Attribute Value Extraction
+- [[Text Representations and Interactions]] discusses how to convert text into a numerical form that is computer-friendly.
 - Dense Retrieval
 - Re-Ranking
 
