@@ -10,6 +10,7 @@ This wiki is the place to share work on product search. The list of projects is 
 - [[Text Representations and Interactions]] discusses how to convert text into a numerical form that is computer-friendly.
 - Dense Retrieval
 - Re-Ranking
+- LLMs and Search
 
 Each search component is connected as shown in the figure below.
 
