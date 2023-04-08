@@ -16,6 +16,7 @@
 - SpaDE: Improving Sparse Representations using a Dual Document Encoder for First-stage Retrieval ([Choi et al., 2022](https://arxiv.org/abs/2209.05917))
 - [A Dense Representation Framework for Lexical and Semantic Matching](https://arxiv.org/abs/2206.09912)
 - [castorini/dhr: Dense hybrid representations for text retrieval](https://github.com/castorini/dhr)
+- [SpaDE: Improving Sparse Representations using a Dual Document Encoder for First-stage Retrieval](https://arxiv.org/abs/2209.05917)
 
 # Overview
 
@@ -221,43 +222,35 @@ In both representations, f("ナイキ", "ナイキの靴") > f("ナイキ", "シ
 
 # Models and Interactions
 
-I'm not going to explain what the Transformer is as there are many good resources out there. Or rather, at this time we do not need to know the internals of Transformers. Transformers can be used in many ways.
-
-_Figure goes here_
-
-In the context of information retrieval, pre-trained language model-based methods can be categorized into three approaches depending on query-document matching paradigms as illustrated below.
-
-![](https://user-images.githubusercontent.com/883148/211225250-bfa1b276-e21f-40fd-9963-56003f1a7e0c.png)
-
-_From [SpaDE: Improving Sparse Representations using a Dual Document Encoder for First-stage Retrieval](https://arxiv.org/abs/2209.05917)_
-
-- Cross-Encoder: Learn all-to-all interactions across query and document terms
+- Cross-Encoder (All-to-All interaction model)
   - `score = f(encode("[CLS] query [SEP] doc [SEP]"))`
   - Index Time: There is nothing we can do
   - Query Time: Run a computationally expensive PLM (Optimized for effectiveness)
-- Bi-Encoder: Encode a query and a document separately and learn the interaction between them
-  - `score = f(encode(query), encode(doc))`
+- Dense Retriever(Bi-Encoder, Two-Tower Model, Siemese Network)
+  - Encode a query and a document separately and learn the interaction between them
+    - `score = f(encode(query), encode(doc))`
   - Index Time: Encode docs (PLM)
   - Query Time: Encode query using a PLM (Hybrid)
-- Uni-Encoder: Unlike the above encoders, uni-encoder models do not run expensive transformers at query time. Queries are just tokenized to retrieve documents from an inverted index and then, simple vector operations are applied to rank them.
+- Late Interaction Model
+  - Unlike the above encoders, uni-encoder models do not run expensive transformers at query time. Queries are just tokenized to retrieve documents from an inverted index and then, simple vector operations are applied to rank them.
   - `score = f(one_hot_encode(query), encode(doc))`
   - Encode query without using a PLM, run a few matrix operations (Optimized for efficiency)
 
-Existing methods are categorized as shown below.
-
-| | Sparse Representations | Dense Representations |
-:--|:--|:--
-| Cross-encoder | - | monoBERT, duoBERT |
-Bi-encoder | SparTerm, uniCOIL, SPLADE | Sentence-BERT, ANCE, ColBERT
-Uni-encoder | docT5query, DeepCT, DeepImpact, SPLADE-doc | -
-
-<img width="1000" alt="Screen Shot 2023-02-05 at 7 03 06" src="https://user-images.githubusercontent.com/883148/216791389-0d3b55e6-39e6-445f-b387-ec11711ffda1.png">
+## COIL
 
 _[COIL: Revisit Exact Lexical Match in Information Retrieval with Contextualized Inverted List](https://arxiv.org/abs/2104.07186)_
 
-In the following sections, we will see a few of the models.
+![](https://user-images.githubusercontent.com/883148/216791389-0d3b55e6-39e6-445f-b387-ec11711ffda1.png)
 
-# ColBERT(er)
+## UniCOIL
+
+[A Few Brief Notes on DeepImpact, COIL, and a Conceptual Framework for Information Retrieval Techniques](https://arxiv.org/abs/2106.14807)
+
+## ColBERT
+
+[ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](https://arxiv.org/abs/2004.12832)
+
+## ColBERTer
 
 ![](https://user-images.githubusercontent.com/883148/212504398-f6dfa9b4-4644-42a3-a9b4-9c069bc924b1.png)
 
