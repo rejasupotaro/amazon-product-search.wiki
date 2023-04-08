@@ -27,50 +27,123 @@ In order for computers to process natural language, texts need to be converted i
 
 ```
 ナイキの靴
+ナイキのシューズ
 アディダスの靴
 ユニクロの靴
 シャープの加湿器
 ```
 
-We can construct a vocabulary consisting of pairs of unique tokens and IDs.
+Users enter queries such as "ナイキ", "NIKE", "靴“, "シューズ", and so on. While we could use regex to retrieve items but it is slow and only yields binary relevance. Therefore, we must convert the text into an efficient, meaningful representation that is suitable for computation.
+
+To construct this representation, we create a vocabulary that pairs unique tokens with IDs, as follows.
 
 ```
-{"ナイキ": 0, "の": 1, "アディダス": 2, "ユニクロ": 3, "靴": 4, "服": 5, "シャープ": 6, "加湿器": 7}
+{"ナイキ": 0, "の": 1, "アディダス": 2, "ユニクロ": 3, "靴": 4, "シューズ", 5, "服": 6, "シャープ": 7, "加湿器": 8}
 ```
 
-With this vocabulary, texts can be converted into sequences of token IDs. The resulting vectors are so-called sparse vectors, where a sparse vector is a one-dimensional array of elements that has many zeros. The length is the same as the size of the vocabulary. The above texts can be represented as follows.
+I manually converted the items into both sparse and dense representations using my own heuristics.
 
 | | text | tokens | token_ids | sparse | dense |
 |:---|:---|:---|:---|:---|:---|
-| query | "ナイキ" | ["ナイキ"] | [0] | [1, 0, 0, 0, 0, 0, 0, 0] | [0.9, 0.2] |
+| query | "ナイキ" | ["ナイキ"] | [0] | [1, 0, 0, 0, 0, 0, 0, 0, 0] | [0.9, 0.2] |
 | doc_1 | "ナイキの靴" | ["ナイキ", "の", "靴"] | [0, 1, 4] | [1, 1, 0, 0, 1, 0, 0, 0] | [0.9, 0.1] |
 | doc_2 | "アディダスの靴" | ["アディダス", "の", "靴"] | [2, 1, 4] | [0, 1, 1, 0, 1, 0, 0, 0] | [0.8, 0.3] |
-| doc_3 | "ユニクロの服" | ["ユニクロ", "の", "服"] | [3, 1, 5] | [0, 1, 0, 1, 0, 1, 0, 0] | [0.6, 0.5] |
-| doc_4 | "シャープの加湿器" | ["シャープ", "の", "加湿器"] | [6, 1, 7] | [0, 1, 0, 0, 0, 0, 1, 1] | [-0.6, -0.7] |
+| doc_3 | "ナイキのシューズ" | ["ナイキ", "の", "シューズ"] | [0, 1, 5] | [0, 1, 1, 0, 0, 1, 0, 0] | [0.8, 0.3] |
+| doc_4 | "ユニクロの服" | ["ユニクロ", "の", "服"] | [3, 1, 6] | [0, 1, 0, 1, 0, 0, 1, 0] | [0.6, 0.5] |
+| doc_5 | "シャープの加湿器" | ["シャープ", "の", "加湿器"] | [7, 1, 8] | [0, 1, 0, 0, 0, 0, 0, 1, 1] | [-0.6, -0.7] |
 
-Note that the dense vectors are based on my experience that "ナイキ" and "ナイキの靴" should be close, and "ナイキの靴" and "アディダスの靴" should also be close. However "ナイキの靴" and "シャープの加湿器" are different and should be far from each other.
+There are some interesting distinctions between sparse and dense representations.
 
-There are some interesting differences between sparse and dense representations. In the sparse representation, each dimension represents a token (e.g. 0: "ナイキ") while each dimension of a dense vector is considered to represent some feature or an aspect of the data that is learned by the model, which may not be interpretable for humans. Also, the sparse representation is order-invariant, meaning that the two sentences have the same meaning.
+## Sparse Representation
 
-- "A cat chased a mouse"
-- "A mouse chased a cat"
+First, let's take a look at the traditional text representation.
 
-Representations that have this property are sometimes called BoW (Bag-of-Words) representations.
+- This approach is much faster than using regex
+  - Creating a posting list allows for O(1) lookup
+- The number of dimensions can be enormous
+- Retrieval on Sparse Representations is referred to as Sparse Retrieval, in contrast to Dense Retrieval
+- This type of representation is also called a bag-of-words (BoW) representation, since it treats phrases such as "John eats apple" and "apple eats John" as equivalent
+- Term-matching methods are unable to handle polysemy
+  - In this representation, "apple" as a company is indistinguishable from "apple" as a fruit.
+- "靴" retrieves results such as "ナイキの靴" and "アディダスの靴", but does not include "ナイキのシューズ" even though it contains the word "シューズ" which is semantically equivalent to "靴"
+  - This is a well-known problem referred to as the "Vocabulary Mismatch" issue
+    - To address it, we typically have applied Synonym Expansion techniques
 
-```mermaid
-flowchart LR
+## Dense Representation
 
-TX[Text]
-TID[Token IDs]
-SV[Sparse Vector]
-DV[Dense Vector]
+Compared to sparse representations, dense representations have fewer columns and their values are almost always non-zero. Converting sparse data into dense data can be seen as a form of dimensionality reduction, where by multiple columns in the sparse space can be projected onto the same column in the dense representation.
 
-TX -- Tokenizer --> TID
-TID -- One-Hot Encoder --> SV
-TID -- Some Encoder --> DV
+The field of semantic matching dates back to the 1980s, with the emergence of Latent Semantic Analysis. This was followed by Word2Vec, FastText, Recurrent Neural Networks (RNNs), and Transformers.
+
+- Values are not restricted to being binary
+- The number of dimensions in dense representations is significantly smaller compared to sparse representations
+  - The number of dimensions in dense representations is arbitrary (say 512 to 768)
+- It is supposed to improve recall (could negatively affect precision)
+
+As mentioned earlier, there are several methods for converting text into dense representations. Let's take BERT as an example. To convert input text into a dense representation, BERT first tokenizes it into a sequence of tokens with special tokens as follows.
+
+```
+tokenize("ナイキの靴")
+=> ["[CLS]", "ナイキ", "の", "靴", "[SEP]"]
+=> [
+    [... Token vector ("[CLS]") ...],
+    [... Token vector ("ナイキ") ...],
+    [... Token vector ("の") ...],
+    [... Token vector ("靴") ...],
+    [... Token vector ("[SEP]") ...],
+] (2D vector)
 ```
 
-Lexical matching search engines such as Elasticsearch can be considered to represent texts in a BoW sparse representation. Sparse Retrieval... Dense Retrieval...
+- The special token `[CLS]` represents the high-level summary of the entire input
+- The special token `[SEP]` allows us to put multiple sentences into the input as shown below:
+
+```
+Query: "ナイキ", Doc: "ナイキの靴"
+=> ["[CLS]", "ナイキ", "[SEP]", "ナイキ", "の", "靴", "[SEP]"]
+```
+
+BERT produces dense vectors, referred to as embeddings for each token in the input text. These token vectors encapsulate the meaning of the word while considering its contextual information. Therefore, the word "apple" is no longer ambiguous and can be disambiguated based on its surrounding text.
+
+<details>
+
+<summary>Precisely speaking, "ナイキの靴" will be...</summary>
+
+```python
+from transformers import AutoTokenizer, AutoModel
+
+model_name = "cl-tohoku/bert-base-japanese"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModel.from_pretrained(model_name)
+
+text = "ナイキの靴
+
+tokenizer.encode()
+# => [2, 3977, 28580, 5, 10178, 3]
+
+tokenizer.convert_ids_to_tokens(token_ids)
+# => ['[CLS]', 'ナイ', '##キ', 'の', '靴', '[SEP]']
+
+tokens = tokenizer(["ナイキの靴"], return_tensors="pt")
+model(**tokens).last_hidden_state
+# => tensor([[[-9.3576e-04, -7.4973e-01,  5.8114e-01,  ..., -2.4896e-01,
+           1.9931e-02,  2.8122e-02],
+         [ 1.9191e-01,  7.5111e-01,  9.1816e-03,  ...,  3.1111e-01,
+          -2.7744e-01,  2.8827e-01],
+         [-1.5154e-01, -2.0920e-01,  6.2290e-02,  ..., -1.0269e+00,
+          -9.6557e-02,  1.4448e-01],
+         [ 2.8207e-02, -6.2355e-01, -3.1020e-03,  ..., -8.2310e-02,
+           2.3494e-01, -1.7168e-01],
+         [ 5.3084e-01,  1.1978e-01,  6.9479e-01,  ..., -2.0963e-01,
+          -7.4948e-01,  5.9649e-02],
+         [ 5.3614e-01, -4.5566e-01,  5.2827e-01,  ..., -1.0647e-01,
+          -2.3755e-01,  8.1002e-01]]], grad_fn=<NativeLayerNormBackward0>)
+model(**tokens).last_hidden_state.shape
+# => torch.Size([1, 6, 768])
+```
+
+"ナイキ" is further tokenized into subwords "ナイ" and "##キ".
+
+</details>
 
 # Matrix Operations
 
