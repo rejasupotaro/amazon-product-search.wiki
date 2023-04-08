@@ -1,6 +1,6 @@
-https://github.com/castorini/docTTTTTquery
+I generated queries from products using https://github.com/castorini/docTTTTTquery
 
-## Before Fine-Tuning
+## Without Fine-Tuning
 
 - Source: 鳥オウム止まり、天然木鳥パーチスタンドプラットフォーム足研削スティックセット鳥ケージアクセサリーparakeetsのため、オカメインコ、セキセイインコ、conures - 7-8センチメートル15センチメートル
   - Ground Truth (Query): 記録映画オウム インコ
@@ -56,7 +56,7 @@ https://github.com/castorini/docTTTTTquery
   - Generated Query 2: ネクタイシューチェアカバーのサイズ
   - Generated Query 3: ティアンシャソファとは
 
-## After Fine-Tuning
+## With Fine-Tuning
 
 - Source: 天然生活 ジューシーカルパス (500g) 訳あり おつまみ おやつ 国内製造 業務用 お徳用 ドライソーセージ
   - Ground Truth (Query): サラミソーセージ 訳あり
