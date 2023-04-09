@@ -91,12 +91,19 @@ class KeywordExtractor:
         return self._keybert.extract_keywords(text, top_n=10)
 ```
 
-<img width="1317" alt="Screen Shot 2023-04-09 at 9 08 38" src="https://user-images.githubusercontent.com/883148/230747688-54540699-61ea-4374-abd2-e77404960700.png">
+![](https://user-images.githubusercontent.com/883148/230747688-54540699-61ea-4374-abd2-e77404960700.png)
 
-<img width="729" alt="Screen Shot 2023-04-09 at 9 08 48" src="https://user-images.githubusercontent.com/883148/230747695-883fef1e-22cf-489e-9010-f62c772f503a.png">
+yake | position_rank | multipartite_rank | keybert
+:--|:--|:--|:--
+にくい アクリル レンズ (0.001) | ます メガネ の (0.1204) | メルトン (0.2785) | 素材 (0.4344)
+にくい アクリル (0.0078) | エイト の (0.0812) | ソフト ケース 男女 (0.2511) | 繊維 (0.412)
+アクリル レンズ (0.0081) | て い ます (0.081) | 先端 繊維 オリジナル (0.1729) | メガネ (0.4048)
+フレーム (0.0196) | すすめ point 紫外 (0.079) | メガネ メーカー (0.0967) | 眼鏡 (0.3522)
+すすめ point (0.0289) | uv カット 率 (0.0645) | デザイン (0.0944) | レンズ (0.3416)
+ソフト ケース (0.0289) | 肌 を お (0.0632) | ニッケル (0.0562) | フレーム (0.3363)
+eight tokyo (0.0457) | 共 に 日本 (0.0551) | すすめ point 紫外 (0.0501) | デザイン (0.3176)
 
-<img width="1311" alt="Screen Shot 2023-04-09 at 9 09 08" src="https://user-images.githubusercontent.com/883148/230747696-01d040a3-918e-4fd6-9568-6e618d6e4960.png">
-
+![](https://user-images.githubusercontent.com/883148/230747696-01d040a3-918e-4fd6-9568-6e618d6e4960.png)
 
 ## References
 
