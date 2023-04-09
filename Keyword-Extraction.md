@@ -91,6 +91,13 @@ class KeywordExtractor:
         return self._keybert.extract_keywords(text, top_n=10)
 ```
 
+<img width="1317" alt="Screen Shot 2023-04-09 at 9 08 38" src="https://user-images.githubusercontent.com/883148/230747688-54540699-61ea-4374-abd2-e77404960700.png">
+
+<img width="729" alt="Screen Shot 2023-04-09 at 9 08 48" src="https://user-images.githubusercontent.com/883148/230747695-883fef1e-22cf-489e-9010-f62c772f503a.png">
+
+<img width="1311" alt="Screen Shot 2023-04-09 at 9 09 08" src="https://user-images.githubusercontent.com/883148/230747696-01d040a3-918e-4fd6-9568-6e618d6e4960.png">
+
+
 ## References
 
 - [A Review of Keyphrase Extraction](https://arxiv.org/abs/1905.05044)
