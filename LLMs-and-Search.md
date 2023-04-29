@@ -10,3 +10,4 @@
 - [Is ChatGPT better than Human Annotators? Potential and Limitations of ChatGPT in Explaining Implicit Hate Speech](https://arxiv.org/abs/2302.07736)
 - [Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agent](https://arxiv.org/abs/2304.09542)
 - [Generative Relevance Feedback with Large Language Models](https://arxiv.org/abs/2304.13157)
+- [One-Shot Labeling for Automatic Relevance Estimation - Arxiv-2302.11266](https://arxiv.org/abs/2302.11266)
