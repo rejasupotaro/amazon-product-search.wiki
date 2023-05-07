@@ -8,7 +8,7 @@ This wiki is the place to share work on product search. The list of projects is 
 - [[Keyword Extraction]] introduces techniques for extracting keywords from text.
 - [[Keyword Generation]] introduces techniques for generating keywords from text.
 - [[Text Representations and Interactions]] discusses how to convert text into a numerical form that is suitable for information retrieval.
-- Dense Retrieval
+- [[Dense Retrieval]]
 - Re-Ranking
 - LLMs and Search
 
