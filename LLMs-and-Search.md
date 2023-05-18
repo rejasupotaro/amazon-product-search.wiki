@@ -12,5 +12,5 @@
 - [Generative Relevance Feedback with Large Language Models](https://arxiv.org/abs/2304.13157)
 - [One-Shot Labeling for Automatic Relevance Estimation - Arxiv-2302.11266](https://arxiv.org/abs/2302.11266)
 - [Zero-Shot Listwise Document Reranking with a Large Language Model - Arxiv-2305.02156](https://arxiv.org/abs/2305.02156)
-- [PaLM 2 Technical Report]https://ai.google/static/documents/palm2techreport.pdf)
+- [PaLM 2 Technical Report](https://ai.google/static/documents/palm2techreport.pdf)
 - [Precise Zero-Shot Dense Retrieval without Relevance Labels - Arxiv-2212.10496](https://arxiv.org/abs/2212.10496)
