@@ -40,13 +40,13 @@ title^10,bullet_point^1 | product_title^10,product_bullet_point^1 | 100
 
 ### Results
 
-variant | total_hits | zero_hit_rate | recall | map | ndcg
+variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
 -- | -- | -- | -- | -- | --
-title | 6601 | 0.071 | 0.4684 | 0.4905 | 0.6775
-title^5,bullet_point^1 | 7079 | 0.0682 | 0.4703 | 0.4897 | 0.6772
-title^10,bullet_point^1 | 7079 | 0.0682 | 0.4703 | 0.4897 | 0.6772
-title^2,bullet_point^1 | 7079 | 0.0682 | 0.4721 | 0.4884 | 0.6764
-title^1,bullet_point^1 | 7079 | 0.0682 | 0.4632 | 0.4689 | 0.6618
+title | 47 | 0.455967430897793 | 0.2593 | 0.8082 | 0.9592
+title^10,bullet_point^1 | 289 | 0.3764731090636383 | 0.2897 | 0.7737 | 0.9475
+title^5,bullet_point^1 | 289 | 0.3764731090636383 | 0.2887 | 0.77 | 0.9462
+title^2,bullet_point^1 | 289 | 0.3764731090636383 | 0.2855 | 0.7601 | 0.9447
+title^1,bullet_point^1 | 289 | 0.3764731090636383 | 0.2805 | 0.7385 | 0.9427
 
 ## Synonym Expansion
 
