@@ -17,11 +17,11 @@ title,color | product_title,product_color_name | 100
 
 variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
 -- | -- | -- | -- | -- | --
-title,brand | 48 | 0.42811227769445037 | 0.2822 | 0.8097 | 0.9579
-title | 47 | 0.455967430897793 | 0.2593 | 0.8082 | 0.9592
-title,color | 47 | 0.4366830940647097 | 0.2605 | 0.808 | 0.9584
-title,description | 246 | 0.36897364473966143 | 0.2762 | 0.7569 | 0.9484
-title,bullet_point | 289 | 0.3764731090636383 | 0.2805 | 0.7385 | 0.9427
+title,brand | 48 | 0.4281 | 0.2822 | 0.8097 | 0.9579
+title | 47 | 0.456 | 0.2593 | 0.8082 | 0.9592
+title,color | 47 | 0.4367 | 0.2605 | 0.808 | 0.9584
+title,description | 246 | 0.369 | 0.2762 | 0.7569 | 0.9484
+title,bullet_point | 289 | 0.3765 | 0.2805 | 0.7385 | 0.9427
 
 ## Different Weights
 
@@ -42,11 +42,11 @@ title^10,bullet_point^1 | product_title^10,product_bullet_point^1 | 100
 
 variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
 -- | -- | -- | -- | -- | --
-title | 47 | 0.455967430897793 | 0.2593 | 0.8082 | 0.9592
-title^10,bullet_point^1 | 289 | 0.3764731090636383 | 0.2897 | 0.7737 | 0.9475
-title^5,bullet_point^1 | 289 | 0.3764731090636383 | 0.2887 | 0.77 | 0.9462
-title^2,bullet_point^1 | 289 | 0.3764731090636383 | 0.2855 | 0.7601 | 0.9447
-title^1,bullet_point^1 | 289 | 0.3764731090636383 | 0.2805 | 0.7385 | 0.9427
+title | 47 | 0.456 | 0.2593 | 0.8082 | 0.9592
+title^10,bullet_point^1 | 289 | 0.3765 | 0.2897 | 0.7737 | 0.9475
+title^5,bullet_point^1 | 289 | 0.3765 | 0.2887 | 0.77 | 0.9462
+title^2,bullet_point^1 | 289 | 0.3765 | 0.2855 | 0.7601 | 0.9447
+title^1,bullet_point^1 | 289 | 0.3765 | 0.2805 | 0.7385 | 0.9427
 
 ## Synonym Expansion
 
@@ -112,7 +112,7 @@ title,yake(description+bullet_point) | 4646 | 0.1026 | 0.1132 | 0.5521 | 0.7054
 
 ### Experimental Setup
 
-- 94,475 docs
+- 339,059 docs
 - 5,000 queries
 
 name | fields | dense_boost | top_k
@@ -128,7 +128,7 @@ hybrid (sparse * 1.0 + dense * 20.0) | product_title,product_vector | 20.0 | 100
 
 variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
 -- | -- | -- | -- | -- | --
-sparse | 47 | 0.455967430897793 | 0.2593 | 0.8082 | 0.9592
+sparse | 47 | 0.456 | 0.2593 | 0.8082 | 0.9592
 hybrid (sparse * 1.0 + dense * 5.0) | 141 | 0 | 0.4435 | 0.66 | 0.9422
 hybrid (sparse * 1.0 + dense * 1.0) | 141 | 0 | 0.4433 | 0.6596 | 0.9419
 hybrid (sparse * 1.0 + dense * 10.0) | 141 | 0 | 0.4402 | 0.6594 | 0.9423
