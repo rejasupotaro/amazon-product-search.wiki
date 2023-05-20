@@ -17,11 +17,11 @@ title,color | product_title,product_color_name | 100
 
 variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
 -- | -- | -- | -- | -- | --
-title,brand | 6711 | 0.0794 | 0.464 | 0.673 | 0.928
-title,color | 6703 | 0.082 | 0.4472 | 0.6704 | 0.9283
-title | 6694 | 0.0954 | 0.4477 | 0.6693 | 0.9274
-title,description | 7088 | 0.0934 | 0.4416 | 0.6568 | 0.9253
-title,bullet_point | 7180 | 0.0934 | 0.4412 | 0.6546 | 0.925
+title,brand | 48 | 0.42811227769445037 | 0.2822 | 0.8097 | 0.9579
+title | 47 | 0.455967430897793 | 0.2593 | 0.8082 | 0.9592
+title,color | 47 | 0.4366830940647097 | 0.2605 | 0.808 | 0.9584
+title,description | 246 | 0.36897364473966143 | 0.2762 | 0.7569 | 0.9484
+title,bullet_point | 289 | 0.3764731090636383 | 0.2805 | 0.7385 | 0.9427
 
 ## Different Weights
 
