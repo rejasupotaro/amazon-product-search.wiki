@@ -108,6 +108,30 @@ title,position_rank(description+bullet_point) | 4883 | 0.1048 | 0.1138 | 0.5677 
 title,description,bullet_point | 5904 | 0.099 | 0.1156 | 0.557 | 0.7102
 title,yake(description+bullet_point) | 4646 | 0.1026 | 0.1132 | 0.5521 | 0.7054
 
+## Sparse vs. Dense
+
+### Experimental Setup
+
+- 94,475 docs
+- 5,000 queries
+
+name | fields | top_k
+-- | -- | --
+sparse | product_title | 100
+dense | product_vector | 100
+hybrid | product_title,product_vector | 100
+
+### Results
+
+variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
+-- | -- | -- | -- | -- | --
+sparse | 47 | 0.455967430897793 | 0.2593 | 0.8082 | 0.9592
+hybrid (sparse * 1.0 + dense * 5.0) | 141 | 0 | 0.4435 | 0.66 | 0.9422
+hybrid (sparse * 1.0 + dense * 1.0) | 141 | 0 | 0.4433 | 0.6596 | 0.9419
+hybrid (sparse * 1.0 + dense * 10.0) | 141 | 0 | 0.4402 | 0.6594 | 0.9423
+hybrid (sparse * 1.0 + dense * 20.0) | 141 | 0 | 0.3943 | 0.6539 | 0.9438
+dense | 100 | 0 | 0.3354 | 0.5511 | 0.9391
+
 ## Reranking
 
 ### Experimental Setup
@@ -130,24 +154,3 @@ title | 6652 | 0.0654 | 0.4676 | 0.494 | 0.6786
 title,bullet_point | 7066 | 0.0638 | 0.4631 | 0.4724 | 0.6619
 title + random reranker | 6652 | 0.0654 | 0.4676 | 0.1845 | 0.4485
 title,bullet_point + random reranker | 7066 | 0.0638 | 0.4631 | 0.1758 | 0.4392
-
-## Sparse vs. Dense
-
-### Experimental Setup
-
-- 94,475 docs
-- 5,000 queries
-
-name | fields | top_k
--- | -- | --
-sparse | product_title | 100
-dense | product_vector | 100
-hybrid | product_title,product_vector | 100
-
-### Results
-
-variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
--- | -- | -- | -- | -- | --
-sparse | 5238 | 0.1098 | 0.1375 | 0.7054 | 0.9549
-hybrid | 5280 | 0 | 0.1547 | 0.6796 | 0.9547
-dense | 100 | 0 | 0.1149 | 0.5853 | 0.9534
