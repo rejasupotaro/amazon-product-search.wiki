@@ -115,11 +115,14 @@ title,yake(description+bullet_point) | 4646 | 0.1026 | 0.1132 | 0.5521 | 0.7054
 - 94,475 docs
 - 5,000 queries
 
-name | fields | top_k
--- | -- | --
-sparse | product_title | 100
-dense | product_vector | 100
-hybrid | product_title,product_vector | 100
+name | fields | dense_boost | top_k
+-- | -- | -- | --
+sparse | product_title | 1.0 | 100
+dense | product_vector | 1.0 | 100
+hybrid (sparse * 1.0 + dense * 1.0) | product_title,product_vector | 1.0 | 100
+hybrid (sparse * 1.0 + dense * 5.0) | product_title,product_vector | 5.0 | 100
+hybrid (sparse * 1.0 + dense * 10.0) | product_title,product_vector | 10.0 | 100
+hybrid (sparse * 1.0 + dense * 20.0) | product_title,product_vector | 20.0 | 100
 
 ### Results
 
