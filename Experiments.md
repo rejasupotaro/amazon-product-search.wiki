@@ -73,8 +73,6 @@ title,brand,color | 49 | 0.4101 | 0.2835 | 0.2636 | 0.3069
 title + query expansion | 150 | 0.3829 | 0.2822 | 0.2554 | 0.3068
 title | 47 | 0.456 | 0.2593 | 0.2425 | 0.2834
 
-
-
 ## Sparse vs. Dense
 
 ### Experimental Setup
@@ -95,12 +93,12 @@ hybrid (sparse * 1.0 + dense * 20.0) | product_title^1,product_vector^20 | 100
 
 variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
 -- | -- | -- | -- | -- | --
-sparse | 47 | 0.456 | 0.2593 | 0.8082 | 0.9592
-hybrid (sparse * 1.0 + dense * 5.0) | 141 | 0 | 0.4435 | 0.66 | 0.9422
-hybrid (sparse * 1.0 + dense * 1.0) | 141 | 0 | 0.4433 | 0.6596 | 0.9419
-hybrid (sparse * 1.0 + dense * 10.0) | 141 | 0 | 0.4402 | 0.6594 | 0.9423
-hybrid (sparse * 1.0 + dense * 20.0) | 141 | 0 | 0.3943 | 0.6539 | 0.9438
-dense | 100 | 0 | 0.3354 | 0.5511 | 0.9391
+hybrid (sparse * 1.0 + dense * 5.0) | 141 | 0 | 0.4435 | 0.3735 | 0.4838
+hybrid (sparse * 1.0 + dense * 1.0) | 141 | 0 | 0.4433 | 0.3733 | 0.4834
+hybrid (sparse * 1.0 + dense * 10.0) | 141 | 0 | 0.4402 | 0.3715 | 0.4814
+hybrid (sparse * 1.0 + dense * 20.0) | 141 | 0 | 0.3943 | 0.3391 | 0.4412
+dense | 100 | 0 | 0.3354 | 0.2611 | 0.3861
+sparse | 47 | 0.456 | 0.2593 | 0.2425 | 0.2834
 
 # Reranking
 
