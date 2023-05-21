@@ -82,14 +82,14 @@ title | 47 | 0.456 | 0.2593 | 0.2425 | 0.2834
 - 339,059 docs
 - 5,000 queries
 
-name | fields | dense_boost | top_k
--- | -- | -- | --
+name | fields | top_k
+-- | -- | --
 sparse | product_title | 1.0 | 100
 dense | product_vector | 1.0 | 100
-hybrid (sparse * 1.0 + dense * 1.0) | product_title,product_vector | 1.0 | 100
-hybrid (sparse * 1.0 + dense * 5.0) | product_title,product_vector | 5.0 | 100
-hybrid (sparse * 1.0 + dense * 10.0) | product_title,product_vector | 10.0 | 100
-hybrid (sparse * 1.0 + dense * 20.0) | product_title,product_vector | 20.0 | 100
+hybrid (sparse * 1.0 + dense * 1.0) | product_title^1,product_vector^1 | 100
+hybrid (sparse * 1.0 + dense * 5.0) | product_title^1,product_vector^5 | 100
+hybrid (sparse * 1.0 + dense * 10.0) | product_title^1,product_vector^10 | 100
+hybrid (sparse * 1.0 + dense * 20.0) | product_title^1,product_vector^20 | 100
 
 ### Results
 
