@@ -61,8 +61,8 @@ name | fields | enable_synonym_expansion | top_k
 -- | -- | -- | --
 title | product_title | FALSE | 100
 title,brand,color | product_title,product_description | FALSE | 100
-title + query expansion | product_title,product_bullet_point | FALSE | 100
-title,brand,color + query expansion | product_title,product_brand | FALSE | 100
+title + query expansion | product_title,product_bullet_point | TRUE | 100
+title,brand,color + query expansion | product_title,product_brand | TRUE | 100
 
 ### Results
 
