@@ -44,11 +44,11 @@ title^10,bullet_point^1 | product_title^10,product_bullet_point^1 | 100
 
 variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
 -- | -- | -- | -- | -- | --
-title | 47 | 0.456 | 0.2593 | 0.8082 | 0.9592
-title^10,bullet_point^1 | 289 | 0.3765 | 0.2897 | 0.7737 | 0.9475
-title^5,bullet_point^1 | 289 | 0.3765 | 0.2887 | 0.77 | 0.9462
-title^2,bullet_point^1 | 289 | 0.3765 | 0.2855 | 0.7601 | 0.9447
-title^1,bullet_point^1 | 289 | 0.3765 | 0.2805 | 0.7385 | 0.9427
+title^10,bullet_point^1 | 289 | 0.3765 | 0.2897 | 0.2639 | 0.3137
+title^5,bullet_point^1 | 289 | 0.3765 | 0.2887 | 0.2616 | 0.3123
+title^2,bullet_point^1 | 289 | 0.3765 | 0.2855 | 0.2563 | 0.3086
+title^1,bullet_point^1 | 289 | 0.3765 | 0.2805 | 0.2475 | 0.3034
+title | 47 | 0.456 | 0.2593 | 0.2425 | 0.2834
 
 ## Synonym Expansion
 
