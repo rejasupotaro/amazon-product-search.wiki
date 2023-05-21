@@ -82,8 +82,8 @@ title | 47 | 0.456 | 0.2593 | 0.2425 | 0.2834
 
 name | fields | top_k
 -- | -- | --
-sparse | product_title | 1.0 | 100
-dense | product_vector | 1.0 | 100
+sparse | product_title | 100
+dense | product_vector | 100
 hybrid (sparse * 1.0 + dense * 1.0) | product_title^1,product_vector^1 | 100
 hybrid (sparse * 1.0 + dense * 5.0) | product_title^1,product_vector^5 | 100
 hybrid (sparse * 1.0 + dense * 10.0) | product_title^1,product_vector^10 | 100
