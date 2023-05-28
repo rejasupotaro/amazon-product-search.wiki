@@ -18,6 +18,15 @@
 
 # Sparse vs. Dense Retrieval
 
+https://github.com/rejasupotaro/amazon-product-search/wiki/Experiments#sparse-vs-dense
+
+Mean IoU was 0.0405.
+
+| matching   |   total_hits |   precision |   recall |   ndcg |
+|:-----------|-------------:|------------:|---------:|-------:|
+| dense      |      100     |      0.0433 |   0.3347 | 0.2613 |
+| sparse     |      374.684 |      0.209  |   0.3114 | 0.2709 |
+
 <img width="960" src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/bda690b9-95c0-4332-bce7-99570caad303">
 
 <img width="960" src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/7762d1bc-8762-4190-969f-91050e06f26d">
