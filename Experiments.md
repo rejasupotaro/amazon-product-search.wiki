@@ -93,12 +93,12 @@ hybrid (sparse * 1.0 + dense * 20.0) | product_title^1,product_vector^20 | 100
 
 variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
 -- | -- | -- | -- | -- | --
-hybrid (sparse * 1.0 + dense * 5.0) | 141 | 0 | 0.4435 | 0.3735 | 0.4838
-hybrid (sparse * 1.0 + dense * 1.0) | 141 | 0 | 0.4433 | 0.3733 | 0.4834
-hybrid (sparse * 1.0 + dense * 10.0) | 141 | 0 | 0.4402 | 0.3715 | 0.4814
-hybrid (sparse * 1.0 + dense * 20.0) | 141 | 0 | 0.3943 | 0.3391 | 0.4412
-dense | 100 | 0 | 0.3354 | 0.2611 | 0.3861
-sparse | 47 | 0.456 | 0.2593 | 0.2425 | 0.2834
+hybrid (sparse * 1.0 + dense * 5.0) | 465 | 0 | 0.4614 | 0.3801 | 0.4966
+hybrid (sparse * 1.0 + dense * 10.0) | 465 | 0 | 0.4602 | 0.3795 | 0.4957
+hybrid (sparse * 1.0 + dense * 1.0) | 465 | 0 | 0.459 | 0.3746 | 0.4932
+hybrid (sparse * 1.0 + dense * 20.0) | 465 | 0 | 0.4314 | 0.3615 | 0.4719
+sparse | 374 | 0.307 | 0.3114 | 0.2709 | 0.3349
+dense | 100 | 0 | 0.3347 | 0.2613 | 0.3856
 
 # Reranking
 
