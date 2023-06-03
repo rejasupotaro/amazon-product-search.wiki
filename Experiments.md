@@ -14,16 +14,18 @@ title,description | product_title,product_description | 100
 title,bullet_point | product_title,product_bullet_point | 100
 title,brand | product_title,product_brand | 100
 title,color | product_title,product_color_name | 100
+all | product_title,product_description,product_bullet_point,product_brand,product_color_name | 100
 
 ### Results
 
-variant | total_hits | zero_hit_rate | recall | ndcg | ndcg'
--- | -- | -- | -- | -- | --
-title,brand | 48 | 0.4281 | 0.2822 | 0.2621 | 0.3051
-title,description | 246 | 0.369 | 0.2762 | 0.2502 | 0.3027
-title,bullet_point | 289 | 0.3765 | 0.2805 | 0.2475 | 0.3034
-title,color | 47 | 0.4367 | 0.2605 | 0.2437 | 0.285
-title | 47 | 0.456 | 0.2593 | 0.2425 | 0.2834
+| variant            |   total_hits |   zero_hit_rate |   P@10 |   P@100 |   R@10 |   R@100 |   NDCG@10 |   NDCG@100 |
+|:-------------------|-------------:|----------------:|-------:|--------:|-------:|--------:|----------:|-----------:|
+| title,brand        |           48 |          0.4281 | 0.2982 |  0.2805 | 0.1842 |  0.2822 |    0.2039 |     0.2622 |
+| all                |          374 |          0.307  | 0.2557 |  0.209  | 0.1789 |  0.3114 |    0.1964 |     0.271  |
+| title,color        |           47 |          0.4367 | 0.2835 |  0.2676 | 0.1706 |  0.2604 |    0.1906 |     0.2437 |
+| title              |           47 |          0.456  | 0.2787 |  0.2621 | 0.1701 |  0.2593 |    0.1897 |     0.2425 |
+| title,description  |          246 |          0.369  | 0.2451 |  0.2039 | 0.1705 |  0.2762 |    0.189  |     0.2501 |
+| title,bullet_point |          289 |          0.3765 | 0.2382 |  0.1991 | 0.1661 |  0.2805 |    0.1828 |     0.2476 |
 
 ## Different Weights
 
