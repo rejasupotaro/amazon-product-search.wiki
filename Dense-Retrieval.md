@@ -195,10 +195,6 @@ Dot --> Score
 
 # Item Representation
 
-As we can see, each column is independent in the distance calculation = We can concatenate different representations such as word2vec + TF-IDF.
-
-What happens when a poor high-dimensional vector is concatenated with an accurate low-dimensional vector (`[,,,,,,,,,,,,,,] + [,]`) ? Can’t the effectiveness only be proven by experimentation?
-
 # Loss
 
 - Triplet Loss
