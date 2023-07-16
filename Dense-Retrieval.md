@@ -8,7 +8,62 @@
 
 # Overview
 
-# K-Nearest Neighbor Search
+# Nearest Neighbor Search
+
+## Distance Measures of Vectors
+
+- [Euclidean Distance](https://en.wikipedia.org/wiki/Euclidean_distance)
+  - Distance = 0: Identical
+  - Also referred to as the L2 Distance
+  - Euclidean Distance(u, v) = (2 - (2 * (1 - Cosine Similarity(u, v))) ** 2
+- [Cosine Similarity](https://en.wikipedia.org/wiki/Cosine_similarity)
+  - Similarity = 1: Identical
+  - Cosine Distance = 1 - Cosine Similarity
+  - Cosine Similarity(u, v) = 1 - ((Euclidean Distance(u, v) ** 2) / 2.0)
+- [Dot Product (Distance)](https://en.wikipedia.org/wiki/Dot_product)
+  - Dot Product ∈ Inner Product
+  - Cosine Similarity = Dot Product of Normalized Vectors
+- [Manhattan Distance](https://en.wikipedia.org/wiki/Taxicab_geometry) 
+- [Minkowski Distance](https://en.wikipedia.org/wiki/Minkowski_distance)
+- [Hamming Distance](https://en.wikipedia.org/wiki/Hamming_distance)
+
+## KNN
+
+<img src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/102062f5-5f1b-42fb-aa4c-ca6c92cdda8c" width="480">
+
+https://www.youtube.com/watch?v=rI2EBUEMfTk
+
+```python
+import heapq
+
+def k_closest(query: list[float], docs: list[list[float]], k: int) -> list[list[int]]:
+    dists = [(euclidean_distance(query, doc), doc) for doc in docs]        
+    heapq.heapify(dists)
+    return [heapq.heappop(dists)[1] for _ in range(k)]
+
+k_closest(
+    query=[0.5, 0.5],
+    docs=[[0.8, 0.8], [0.4, 0.4], [-1.0, -1.0]],
+    k=2,
+)
+# => [[0.4, 0.4], [0.8, 0.8]]
+```
+
+This cannot be faster than O(N) because `distance(query, doc)` is called N times, where N is the number of docs (We have 15,000,000 docs in the `items` index).
+
+### ANN
+
+If it is fast enough, we allow returning approximate neighbors instead of exact neighbors.
+
+The objective is to construct a data structure that enables us to find the nearest points to any query point in sublinear time. There are various types of methods available, including hash-based, tree-based, graph-based, and product quantization approaches.
+
+#### Hash-based
+
+#### Tree-based
+
+#### Graph-based
+
+#### Product Quantization
 
 # Text Representation
 
@@ -140,6 +195,10 @@ But we may want a 1-dimensional vector.
 [SentenceTransformers Documentation — Sentence-Transformers documentation](https://www.sbert.net/)
 
 # Item Representation
+
+As we can see, each column is independent in the distance calculation = We can concatenate different representations such as word2vec + TF-IDF.
+
+What happens when a poor high-dimensional vector is concatenated with an accurate low-dimensional vector (`[,,,,,,,,,,,,,,] + [,]`) ? Can’t the effectiveness only be proven by experimentation?
 
 # Loss
 
