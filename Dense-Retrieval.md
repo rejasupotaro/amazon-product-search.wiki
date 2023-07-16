@@ -202,6 +202,9 @@ What happens when a poor high-dimensional vector is concatenated with an accurat
 
 # Loss
 
+- Triplet Loss
+- InfoNCE Loss
+
 # Negative Selection
 
 - [Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval - Arxiv-2007.00808](https://arxiv.org/abs/2007.00808)
