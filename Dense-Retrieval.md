@@ -12,6 +12,8 @@
 
 # Text Representation
 
+- [SentenceTransformers Documentation — Sentence-Transformers documentation](https://www.sbert.net/)
+
 # Item Representation
 
 # Loss
@@ -20,6 +22,7 @@
 
 - [Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval - Arxiv-2007.00808](https://arxiv.org/abs/2007.00808)
 - [SimANS: Simple Ambiguous Negatives Sampling for Dense Text Retrieval](https://arxiv.org/abs/2210.11773)
+- [microsoft/SimXNS: SimXNS, a research project for information retrieval, containing official implementations, by MSRA NLC IR team.](https://github.com/microsoft/SimXNS)
 
 # Positive Selection
 
