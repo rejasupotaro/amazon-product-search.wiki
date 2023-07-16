@@ -107,7 +107,9 @@ There are two important operations used in information retrieval.
 
 ### Pooling
 
-Max pooling is a pooling operation that calculates the maximum/average value for patches of a feature map and uses it to create a downsampled (pooled) feature map.
+As described earlier, transformers produce 2D vectors comprising token vectors. We need to convert this into a 1D vector that best represents the given input sentence, and this is where the pooling operation becomes relevant.
+
+The pooling operation calculates the maximum or average value for patches of a feature map and uses it to create a downsampled (pooled) feature map.
 
 ```python
 "ナイキの靴"
