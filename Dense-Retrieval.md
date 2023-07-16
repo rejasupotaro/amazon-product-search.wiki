@@ -164,24 +164,32 @@ In both representations, f("ナイキ", "ナイキの靴") > f("ナイキ", "シ
 
 ### Token Vectors + Matrix Operations
 
-```python
-"ナイキの靴"
-=> ["[CLS]", "ナイキ", "の", "靴", "[SEP]"]
-=> [
-    [... Token vector ("[CLS]") ...],
-    [... Token vector ("ナイキ") ...],
-    [... Token vector ("の") ...],
-    [... Token vector ("靴") ...],
-    [... Token vector ("[SEP]") ...] ,   
-]  # 2D vector (5, 768)
+Dense Retrieval is performed by combining the above two components:
+
+```mermaid
+flowchart TD
+
+Query
+Document
+
+subgraph TransformerA[Transformer]
+   InputA[Input]
+   InputA -.-> CLSA[CLS Vector]
+   InputA -.-> TokenA[Token Vectors] --> PoolingA[Pooling]
+end
+
+subgraph TransformerB[Transformer]
+   InputB[Input]
+   InputB -.-> CLSB[CLS Vector]
+   InputB -.-> TokenB[Token Vectors] --> PoolingB[Pooling]
+end
+
+Query --> TransformerA
+Document --> TransformerB
+TransformerA --> Dot
+TransformerB --> Dot
+Dot --> Score
 ```
-
-But we may want a 1-dimensional vector.
-
-- Use CLS vector
-- Apply a pooling operation to all token vectors
-  - Max Pooling
-  - Mean Pooling
 
 [SentenceTransformers Documentation — Sentence-Transformers documentation](https://www.sbert.net/)
 
