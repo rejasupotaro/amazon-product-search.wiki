@@ -10,24 +10,13 @@
 
 # Nearest Neighbor Search
 
+Nearest Neighbor Search is a common problem in computer science that involves finding data points that have the smallest distance or similarity measure to a given query point within a dataset.
+
 ## Distance Measures of Vectors
 
-- [Euclidean Distance](https://en.wikipedia.org/wiki/Euclidean_distance)
-  - Distance = 0: Identical
-  - Also referred to as the L2 Distance
-  - Euclidean Distance(u, v) = (2 - (2 * (1 - Cosine Similarity(u, v))) ** 2
-- [Cosine Similarity](https://en.wikipedia.org/wiki/Cosine_similarity)
-  - Similarity = 1: Identical
-  - Cosine Distance = 1 - Cosine Similarity
-  - Cosine Similarity(u, v) = 1 - ((Euclidean Distance(u, v) ** 2) / 2.0)
-- [Dot Product (Distance)](https://en.wikipedia.org/wiki/Dot_product)
-  - Dot Product ∈ Inner Product
-  - Cosine Similarity = Dot Product of Normalized Vectors
-- [Manhattan Distance](https://en.wikipedia.org/wiki/Taxicab_geometry) 
-- [Minkowski Distance](https://en.wikipedia.org/wiki/Minkowski_distance)
-- [Hamming Distance](https://en.wikipedia.org/wiki/Hamming_distance)
+https://github.com/rejasupotaro/amazon-product-search/wiki/Vector-and-Tensor-Operations#distance-measures-for-vectors
 
-## KNN
+## Brute-Forch KNN Search
 
 <img src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/102062f5-5f1b-42fb-aa4c-ca6c92cdda8c" width="480">
 
@@ -51,7 +40,7 @@ k_closest(
 
 This cannot be faster than O(N) because `distance(query, doc)` is called N times, where N is the number of docs (We have 15,000,000 docs in the `items` index).
 
-### ANN
+### ANN Search
 
 If it is fast enough, we allow returning approximate neighbors instead of exact neighbors.
 
