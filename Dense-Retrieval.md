@@ -157,6 +157,7 @@ Dot --> Score
 
 - Triplet Loss
 - InfoNCE Loss
+- 3-part Hinge Loss
 
 # Negative Selection
 
