@@ -158,13 +158,9 @@ Dot --> Score
 
 [SentenceTransformers Documentation — Sentence-Transformers documentation](https://www.sbert.net/)
 
+# Query Representation
+
 # Product Representation
-
-# Loss
-
-- Triplet Loss
-- InfoNCE Loss
-- 3-part Hinge Loss
 
 # Negative Selection
 
@@ -173,6 +169,12 @@ Dot --> Score
 - [microsoft/SimXNS: SimXNS, a research project for information retrieval, containing official implementations, by MSRA NLC IR team.](https://github.com/microsoft/SimXNS)
 
 # Positive Selection
+
+# Loss
+
+- Triplet Loss
+- InfoNCE Loss
+- 3-part Hinge Loss
 
 # Sparse vs. Dense Retrieval
 
