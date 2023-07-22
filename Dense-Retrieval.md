@@ -162,6 +162,8 @@ Dot --> Score
 
 # Product Representation
 
+[Unified Embedding Based Personalized Retrieval in Etsy Search - Arxiv-2306.04833](https://arxiv.org/abs/2306.04833)
+
 # Negative Selection
 
 - [Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval - Arxiv-2007.00808](https://arxiv.org/abs/2007.00808)
