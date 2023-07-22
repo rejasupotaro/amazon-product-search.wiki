@@ -8,6 +8,13 @@
 
 # Overview
 
+- How do we represent texts?
+  - How do we fine-tune transformers?
+  - How do we represent queries?
+  - How do we represent products?
+- How do we select positives and negatives?
+- What loss do we use?
+
 # Text Representation
 
 ## Transformers (BERT)
@@ -151,7 +158,7 @@ Dot --> Score
 
 [SentenceTransformers Documentation — Sentence-Transformers documentation](https://www.sbert.net/)
 
-# Item Representation
+# Product Representation
 
 # Loss
 
