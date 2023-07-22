@@ -55,6 +55,10 @@ torch.Size([1, 6, 32000])
 
 In the domain of information retrieval, MLM can be employed to tackle the problem of synonymy by considering words as synonyms if they exhibit similar probabilities. Several models utilize this approach, one of which is [naver/splade: SPLADE: sparse neural search (SIGIR21, SIGIR22)](https://github.com/naver/splade).
 
+## Fine-Tuning
+
+[Web-scale semantic product search with large language models - Amazon Science](https://www.amazon.science/publications/web-scale-semantic-product-search-with-large-language-models)
+
 ## Matrix Operations
 
 There are two important operations used in information retrieval.
