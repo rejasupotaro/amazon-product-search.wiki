@@ -116,11 +116,11 @@ In this method, the final score is denoted as follows:
 lexical_score * w1 + semantic_score * w2
 ```
 
+Since each search system has a different score range, it can be beneficial to perform normalization in advance to facilitate optimization.
+
 <img width="480" src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/22ce7f23-c435-4576-9992-21ac260a14af">
 
-- [An Analysis of Fusion Functions for Hybrid Retrieval](https://arxiv.org/abs/2210.11934) (2023)
-  - (Theoretical) Min-Max Scaling
-  - Z-Score Scaling
+[An Analysis of Fusion Functions for Hybrid Retrieval](https://arxiv.org/abs/2210.11934) (2023) compares various normalization methods alongside RRF.
 
 # Performance Comparison
 
