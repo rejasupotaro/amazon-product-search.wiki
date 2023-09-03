@@ -75,6 +75,8 @@ The question is how we can effectively combine these scores.
 
 ## Reranking
 
+Feasibility aside, the optimal solution would be to feed all the retrieved results to a reranker and let the model determine the ranks.
+
 ## RRF
 
 It disregards the original scores and reassigns scores based on their ranks. The formula is score = 1 / (k + rank), where k is a hyperparameter.
