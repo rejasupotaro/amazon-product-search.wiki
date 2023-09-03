@@ -67,7 +67,6 @@ The objective now is to recompute the scores so that the final ranked list will 
 This approach is more ideal than Approach 1 because SERPs will be more accurate since the top-ranked items are likely to be relevant from both lexical and semantic perspectives.
 The question is how we can effectively combine these scores.
 
-
 # Rank Fusion
 
 - Reranking (ML/non-ML) models
@@ -77,6 +76,32 @@ The question is how we can effectively combine these scores.
 ## Reranking
 
 ## RRF
+
+It disregards the original scores and reassigns scores based on their ranks. The formula is score = 1 / (k + rank), where k is a hyperparameter.
+
+When k = 0, the scores become as follows.
+
+#### System A
+
+| Product | Rank | Original Score | RRF Score |
+|:---|:---|:---|:---|
+| "1" | 1 | 150 | 1 / 1 |
+| "2" | 2 | 89 | 1 / 2 |
+| "3" | 3 | 87 | 1 / 3 |
+
+#### System B
+
+| Product | Rank | Original Score | RRF Score |
+|:---|:---|:---|:---|
+| "3" | 1 | 0.98 | 1 / 1 |
+| "4" | 2 | 0.96 | 1 / 2 |
+| "2" | 3 | 0.90 | 1 / 3 |
+
+As k increases, the influence of each system becomes weaker as illustrated as follows.
+
+...
+
+This method may be suboptimal because RRF itself does not take into account the performance differences between each system.
 
 ## Linear Combination
 
