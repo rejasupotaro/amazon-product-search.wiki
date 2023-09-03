@@ -2,6 +2,7 @@
 
 - [caiyinqiong/Semantic-Retrieval-Models: A curated list of awesome papers for Semantic Retrieval (TOIS Accepted: Semantic Models for the First-stage Retrieval: A Comprehensive Review).](https://github.com/caiyinqiong/Semantic-Retrieval-Models)
 - [Semantic product search - Amazon Science](https://www.amazon.science/publications/semantic-product-search)
+- [Web-scale semantic product search with large language models](https://www.amazon.science/publications/web-scale-semantic-product-search-with-large-language-models)
 - [Multi-Aspect Dense Retrieval – Google Research](https://research.google/pubs/pub51472/)
 - [A Dense Representation Framework for Lexical and Semantic Matching](https://arxiv.org/abs/2206.09912)
 - [Contrastive Representation Learning | Lil'Log ](https://lilianweng.github.io/posts/2021-05-31-contrastive/)
