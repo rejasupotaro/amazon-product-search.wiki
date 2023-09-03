@@ -101,7 +101,7 @@ When k = 0, the scores become as follows.
 
 As k increases, the influence of each system becomes weaker as illustrated as follows.
 
-<img width="640" alt="Screenshot 2023-09-03 at 17 58 41" src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/456557a3-bc2d-4556-8bfe-9d6f0c2823d5">
+<img width="640" src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/456557a3-bc2d-4556-8bfe-9d6f0c2823d5">
 
 This method may be suboptimal because
 
@@ -115,6 +115,8 @@ In this method, the final score is denoted as follows:
 ```
 lexical_score * w1 + semantic_score * w2
 ```
+
+<img width="480" src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/22ce7f23-c435-4576-9992-21ac260a14af">
 
 - [An Analysis of Fusion Functions for Hybrid Retrieval](https://arxiv.org/abs/2210.11934) (2023)
   - (Theoretical) Min-Max Scaling
