@@ -101,9 +101,22 @@ As k increases, the influence of each system becomes weaker as illustrated as fo
 
 ...
 
-This method may be suboptimal because RRF itself does not take into account the performance differences between each system.
+This method may be suboptimal because
+
+- RRF ignores the intervals between scores
+- RRF itself does not take into account the performance differences between each system
 
 ## Linear Combination
+
+In this method, the final score is denoted as follows:
+
+```
+lexical_score * w1 + semantic_score * w2
+```
+
+- [An Analysis of Fusion Functions for Hybrid Retrieval](https://arxiv.org/abs/2210.11934) (2023)
+  - (Theoretical) Min-Max Scaling
+  - Z-Score Scaling
 
 # Performance Comparison
 
@@ -118,9 +131,17 @@ I examined if it is applicable to Product Search.
 
 # Implementation
 
+In practice, we need to consider how to implement Hybrid Search. The design completely differs depending on the choice of the search engine.
+
 ## Rank Fusion on Search Engine
 
+The first approach is to use a search engine capable of performing both Lexical Search and Semantic Search. Rank Fusion is performed within each node, and we do not have to consider the actual implementation. However, a drawback of this approach is that available Rank Fusion methods are limited to the search engine you use.
+
 ## Rank Fusion on Search Engine"s"
+
+The second approach is to use two separate search engines, one dedicated to Lexical Search and the other to Semantic Search, respectively.
+
+In this approach, the retrieval application needs to perform Rank Fusion on its own. This offers flexibility in choosing the Rank Fusion method. In other words, it can be said that you need to implement Rank Fusion yourself, and implementing pagination could be somewhat challenging.
 
 # References
 
