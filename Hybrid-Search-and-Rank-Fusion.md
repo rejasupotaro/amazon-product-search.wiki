@@ -25,7 +25,7 @@ Assume that we have products "1", "2", "3", ... and two search systems. Each sea
 - System A: `[{"1": 150}, {"2": 89}, {"3": 87}]`
 - System B: `[{"3": 0.98}, {"4": 0.96}, {"2": 0.90}]`
 
-To make it easier to imagine the scenario, let's assume that System A is the existing Lexical Search system currently in operation and System B is a new Semantic Search system that will soon be introduced into production.
+To make it easier to imagine the scenario, let's assume that System A is the existing Lexical Search system (with unbounded scores) currently in operation (and hence, scores are unbounded) and System B is a new Semantic Search system (with scores ranging from 0 to 1) that will soon be introduced into production.
 
 Note that
 
