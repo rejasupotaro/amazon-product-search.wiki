@@ -101,7 +101,7 @@ When k = 0, the scores become as follows.
 
 As k increases, the influence of each system becomes weaker as illustrated as follows.
 
-...
+<img width="640" alt="Screenshot 2023-09-03 at 17 58 41" src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/456557a3-bc2d-4556-8bfe-9d6f0c2823d5">
 
 This method may be suboptimal because
 
@@ -122,7 +122,7 @@ lexical_score * w1 + semantic_score * w2
 
 # Performance Comparison
 
-In the literature, it is said...
+In the literature, it is said
 
 - RRF is sensitive to its parameter (k)
 - Convex Combination (CC) outperforms RRF in in-domain and out-of-domain settings
@@ -131,13 +131,15 @@ In the literature, it is said...
 
 I examined if it is applicable to Product Search.
 
+<img width="640" src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/5b1523ba-cdb6-4a6d-90dd-b4f3a48f0240">
+
 # Implementation
 
 In practice, we need to consider how to implement Hybrid Search. The design completely differs depending on the choice of the search engine.
 
 ## Rank Fusion on Search Engine
 
-The first approach is to use a search engine capable of performing both Lexical Search and Semantic Search. Rank Fusion is performed within each node, and we do not have to consider the actual implementation. However, a drawback of this approach is that available Rank Fusion methods are limited to the search engine you use.
+The first approach is to use a search engine capable of performing both Lexical Search and Semantic Search such as Elasticsearch or Vespa. Rank Fusion is performed within each node, and we do not have to consider the actual implementation. However, a drawback of this approach is that available Rank Fusion methods are limited to the search engine you use.
 
 ## Rank Fusion on Search Engine"s"
 
