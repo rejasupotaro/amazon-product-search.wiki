@@ -131,9 +131,11 @@ In the literature, it is said
 - CC is agnostic to be the choice of score normalization
 - CC is sample efficient, requiring only a small set of examples to tune its parameters
 
-I examined if it is applicable to Product Search.
+I examined if it is applicable to Product Search. The results are below.
 
 <img width="640" src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/5b1523ba-cdb6-4a6d-90dd-b4f3a48f0240">
+
+In this experiment, each search system alone underperformed hybrid methods. When focusing on hybrid methods, Min-Max Normalization outperformed RRF. Additionally, combining Lexical Search with a higher weight yielded the best performance. This is reasonable given that Lexical Search has better performance on average compared to Semantic Search.
 
 # Implementation
 
