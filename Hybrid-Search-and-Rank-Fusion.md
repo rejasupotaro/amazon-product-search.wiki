@@ -35,6 +35,68 @@ Note that
 
 This suggests that Hybrid Search has the potential to improve recall, as A ∪ B includes more products than System A alone. Additionally, precision could also improve because some products are found in both System A and B, indicating that they match both lexically and semantically. Displaying these products in higher positions makes SERPs more accurate.
 
+
+## Approach 1: Append
+
+We can simply append the second list (semantic results) to the first one (lexical results).
+
+```
+[{"1": 150}, {"2": 89}, {"3": 87}] + [{"3": 0.98}, {"4": 0.96}, {"2": 0.90}]
+```
+
+Since products "2" and "3" are already present in the first list, they can be eliminated, resulting in the final list below.
+
+```
+[{"1": 150}, {"2": 89}, {"3": 87}, {"4": 0.96}]
+```
+
+This approach can be seen as a a defensive strategy since it always displays the products retrieved from System A first, which has been in operation and continually improved for years. In contrast, System B may carry the risk of returning random items for specific queries.
+
+## Approach 2: Combine
+
+We can map search results into the following table.
+
+| Product | Score A | Score B | Final Score |
+|:---|:---|:---|:---|
+| "1" | 150 | - | ? |
+| "2" | 89 | 0.90 | ? |
+| "3" | 87 | 0.98 | ? |
+| "4" | - | 0.96 | ? |
+
+The objective now is to recompute the scores so that the final ranked list will be optimal.
+This approach is more ideal than Approach 1 because SERPs will be more accurate since the top-ranked items are likely to be relevant from both lexical and semantic perspectives.
+The question is how we can effectively combine these scores.
+
+
+# Rank Fusion
+
+- Reranking (ML/non-ML) models
+- Reciprocal Rank Fusion (RRF)
+- Linear (Convex) Combination
+
+## Reranking
+
+## RRF
+
+## Linear Combination
+
+# Performance Comparison
+
+In the literature, it is said...
+
+- RRF is sensitive to its parameter (k)
+- Convex Combination (CC) outperforms RRF in in-domain and out-of-domain settings
+- CC is agnostic to be the choice of score normalization
+- CC is sample efficient, requiring only a small set of examples to tune its parameters
+
+I examined if it is applicable to Product Search.
+
+# Implementation
+
+## Rank Fusion on Search Engine
+
+## Rank Fusion on Search Engine"s"
+
 # References
 
 - [Semantic product search - Amazon Science](https://www.amazon.science/publications/semantic-product-search)
