@@ -145,7 +145,7 @@ In practice, we need to consider how to implement Hybrid Search. The design comp
 
 The first approach is to use a search engine capable of performing both Lexical Search and Semantic Search such as Elasticsearch or Vespa. Rank Fusion is performed within each node, and we do not have to consider the actual implementation. However, a drawback of this approach is that available Rank Fusion methods are limited to the search engine you use.
 
-<img width="400" src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/2f773785-d5a8-41d0-9be6-d12bb9e504de">
+<img src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/1d5fcfae-dcc8-4ee2-a186-1c5db7d0ada9" width="400">
 
 ## Rank Fusion on Search Engine"s"
 
