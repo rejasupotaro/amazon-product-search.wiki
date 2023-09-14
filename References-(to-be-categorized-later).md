@@ -1,0 +1,8 @@
+- [Efficient Inner Product Approximation in Hybrid Spaces](https://arxiv.org/abs/1903.08690) (2019)
+- [SpanBERT: Improving Pre-training by Representing and Predicting Spans](https://arxiv.org/abs/1907.10529) (2020)
+- [Leveraging Semantic and Lexical Matching to Improve the Recall of Document Retrieval Systems: A Hybrid Approach](https://arxiv.org/abs/2010.01195) (2020)
+- [Sparse, Dense, and Attentional Representations for Text Retrieval](https://arxiv.org/abs/2005.00181) (2021)
+- [A Replication Study of Dense Passage Retriever](https://arxiv.org/abs/2104.05740) (2021)
+- [Simple Entity-Centric Questions Challenge Dense Retrievers](https://arxiv.org/abs/2109.08535) (2022)
+- [Improving Passage Retrieval with Zero-Shot Question Generation](https://arxiv.org/abs/2204.07496) (2022)
+- [What Are You Token About? Dense Retrieval as Distributions Over the Vocabulary](https://aclanthology.org/2023.acl-long.140.pdf) (2023)
