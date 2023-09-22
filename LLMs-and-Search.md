@@ -1,3 +1,9 @@
+# Labelling
+
+- [Judging LLM-as-a-judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
+- [Large language models can accurately predict searcher preferences](https://arxiv.org/abs/2309.10621)
+- [Improving Search Ranking with Few-Shot Prompting of LLMs | Vespa Blog](https://blog.vespa.ai/improving-text-ranking-with-few-shot-prompting/)
+
 # References
 
 - [CS324 - Large Language Models](https://stanford-cs324.github.io/winter2022/)
