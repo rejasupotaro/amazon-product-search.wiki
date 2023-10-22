@@ -135,6 +135,14 @@ I examined if it is applicable to Product Search. The results are below.
 
 <img width="640" src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/5b1523ba-cdb6-4a6d-90dd-b4f3a48f0240">
 
+<details>
+
+<summary>products_us</summary>
+
+<img src="https://github.com/rejasupotaro/amazon-product-search/assets/883148/c7de7247-8076-437b-a5a2-f93d5fb9ec59" width="640">
+
+</details>
+
 In this experiment, each search system alone underperformed hybrid methods. When focusing on hybrid methods, Min-Max Normalization outperformed RRF. Additionally, combining Lexical Search with a higher weight yielded the best performance. This is reasonable given that Lexical Search has better performance on average compared to Semantic Search.
 
 # Implementation
