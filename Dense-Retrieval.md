@@ -5,6 +5,7 @@
 - [Web-scale semantic product search with large language models](https://www.amazon.science/publications/web-scale-semantic-product-search-with-large-language-models)
 - [Multi-Aspect Dense Retrieval – Google Research](https://research.google/pubs/pub51472/)
 - [A Dense Representation Framework for Lexical and Semantic Matching](https://arxiv.org/abs/2206.09912)
+- [Are We There Yet? A Decision Framework for Replacing Term Based Retrieval with Dense Retrieval Systems - Arxiv-2206.12993](https://arxiv.org/abs/2206.12993)
 - [Contrastive Representation Learning | Lil'Log ](https://lilianweng.github.io/posts/2021-05-31-contrastive/)
 
 # Overview
