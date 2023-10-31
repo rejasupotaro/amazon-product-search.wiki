@@ -20,3 +20,4 @@
 - [Zero-Shot Listwise Document Reranking with a Large Language Model - Arxiv-2305.02156](https://arxiv.org/abs/2305.02156)
 - [PaLM 2 Technical Report](https://ai.google/static/documents/palm2techreport.pdf)
 - [Precise Zero-Shot Dense Retrieval without Relevance Labels - Arxiv-2212.10496](https://arxiv.org/abs/2212.10496)
+- [Large Search Model Redefining Search Stack in the Era of LLMs - Arxiv-2310.14587](https://arxiv.org/abs/2310.14587)
