@@ -2,6 +2,7 @@
 
 - [Judging LLM-as-a-judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
 - [Large language models can accurately predict searcher preferences](https://arxiv.org/abs/2309.10621)
+- [Perspectives on Large Language Models for Relevance Judgment](https://arxiv.org/abs/2304.09161)
 - [Improving Search Ranking with Few-Shot Prompting of LLMs | Vespa Blog](https://blog.vespa.ai/improving-text-ranking-with-few-shot-prompting/)
 
 # References
@@ -12,7 +13,6 @@
 - [ChatGPT Outperforms Crowd-Workers for Text-Annotation Tasks](https://arxiv.org/abs/2303.15056)
 - [On the Origin of Hallucinations in Conversational Models: Is it the Datasets or the Models?](https://aclanthology.org/2022.naacl-main.387.pdf)
 - [GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models](https://arxiv.org/abs/2303.10130)
-- [Perspectives on Large Language Models for Relevance Judgment](https://arxiv.org/abs/2304.09161)
 - [Is ChatGPT better than Human Annotators? Potential and Limitations of ChatGPT in Explaining Implicit Hate Speech](https://arxiv.org/abs/2302.07736)
 - [Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agent](https://arxiv.org/abs/2304.09542)
 - [Generative Relevance Feedback with Large Language Models](https://arxiv.org/abs/2304.13157)
