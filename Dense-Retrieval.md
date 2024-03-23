@@ -6,6 +6,7 @@
 - [Multi-Aspect Dense Retrieval – Google Research](https://research.google/pubs/pub51472/)
 - [A Dense Representation Framework for Lexical and Semantic Matching](https://arxiv.org/abs/2206.09912)
 - [Contrastive Representation Learning | Lil'Log ](https://lilianweng.github.io/posts/2021-05-31-contrastive/)
+- [Semantic Models for the First-stage Retrieval A Comprehensive Review](https://arxiv.org/abs/2103.04831)
 
 # Overview
 
