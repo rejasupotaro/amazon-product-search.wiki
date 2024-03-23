@@ -53,3 +53,7 @@ Unsupervised synonym extraction for document enhancement in e-commerce search (H
 |:---|:---|
 | sailor moon | greek fisherman moon |
 | ninja coffee maker with frother | ninja coffee maker with latte cappuccino |
+
+## References
+
+- [Neural Word Embedding as Implicit Matrix Factorization](https://papers.nips.cc/paper_files/paper/2014/hash/feab05aa91085b7a8012516bc3533958-Abstract.html)
