@@ -2,7 +2,6 @@ This wiki is the place to share work related to product search. The list of proj
 
 - [[Dataset]] describes the dataset introduced by Amazon and performs exploratory data analysis.
 - [[Synonym Expansion]] discusses the vocabulary mismatch problem and possible solutions to address it.
-- [[Keyword Extraction]] introduces techniques for extracting keywords from text.
 - [[Keyword Generation]] introduces techniques for generating keywords from text.
 - [[Text Representations and Interactions]] discusses methods for converting text into a numerical form suitable for information retrieval purposes.
 - [[Dense Retrieval]]
