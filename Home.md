@@ -1,7 +1,6 @@
 This wiki is the place to share work related to product search. The list of projects is as follows:
 
 - [[Dataset]] describes the dataset introduced by Amazon and performs exploratory data analysis.
-- [[Experiments]] shares the results of various experiments implemented in this repository.
 - [[Indexing]] explains how products are indexed in this repository.
 - [[Synonym Expansion]] discusses the vocabulary mismatch problem and possible solutions to address it.
 - [[Keyword Extraction]] introduces techniques for extracting keywords from text.
