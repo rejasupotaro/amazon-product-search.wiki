@@ -1,7 +1,6 @@
 This wiki is the place to share work related to product search. The list of projects is as follows:
 
 - [[Dataset]] describes the dataset introduced by Amazon and performs exploratory data analysis.
-- [[Synonym Expansion]] discusses the vocabulary mismatch problem and possible solutions to address it.
 - [[Text Representations and Interactions]] discusses methods for converting text into a numerical form suitable for information retrieval purposes.
 - [[Dense Retrieval]]
 - Re-Ranking
