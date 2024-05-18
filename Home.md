@@ -1,10 +1,8 @@
 This wiki is the place to share work related to product search. The list of projects is as follows:
 
 - [[Dataset]] describes the dataset introduced by Amazon and performs exploratory data analysis.
-- [[Text Representations and Interactions]] discusses methods for converting text into a numerical form suitable for information retrieval purposes.
+- [[Text Representations and Interactions]] discusses methods for converting text into a numerical form suitable for information retrieval
 - [[Dense Retrieval]]
-- Re-Ranking
-- LLMs and Search
 
 Each search component is connected as illustrated in the figure below.
 
