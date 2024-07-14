@@ -180,10 +180,10 @@ Dot --> Score
 
 - [Robust Neural Information Retrieval An Adversarial and Out-of-distribution Perspective](https://arxiv.org/abs/2407.06992)
 
-# Representation Learning
+# Multi-Modality
 
-- [Unsupervised Multi-Modal Representation Learning for High
-Quality Retrieval of Similar Products at E-commerce Scale](https://www.amazon.science/publications/unsupervised-multi-modal-representation-learning-for-high-quality-retrieval-of-similar-products-at-e-commerce-scale)
+- [Unsupervised Multi-Modal Representation Learning for High Quality Retrieval of Similar Products at E-commerce Scale](https://www.amazon.science/publications/unsupervised-multi-modal-representation-learning-for-high-quality-retrieval-of-similar-products-at-e-commerce-scale)
+- [Bringing Multimodality to Amazon Visual Search System](https://www.amazon.science/publications/bringing-multimodality-to-amazon-visual-search-system)
 
 # Sparse vs. Dense Retrieval
 
