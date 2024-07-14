@@ -180,6 +180,10 @@ Dot --> Score
 - InfoNCE Loss
 - 3-part Hinge Loss
 
+# Interaction
+
+- [Is Cosine-Similarity of Embeddings Really About Similarity?](https://arxiv.org/abs/2403.05440)
+
 # Sparse vs. Dense Retrieval
 
 [Are We There Yet? A Decision Framework for Replacing Term Based Retrieval with Dense Retrieval Systems (2022)](https://arxiv.org/abs/2206.12993)
