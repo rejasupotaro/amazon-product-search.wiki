@@ -182,7 +182,8 @@ Dot --> Score
 
 # Representation Learning
 
-- [Unsupervised multi-modal representation learning for high quality retrieval of similar products at e-commerce scale](https://www.amazon.science/publications/unsupervised-multi-modal-representation-learning-for-high-quality-retrieval-of-similar-products-at-e-commerce-scale)
+- [Unsupervised Multi-Modal Representation Learning for High
+Quality Retrieval of Similar Products at E-commerce Scale](https://www.amazon.science/publications/unsupervised-multi-modal-representation-learning-for-high-quality-retrieval-of-similar-products-at-e-commerce-scale)
 
 # Sparse vs. Dense Retrieval
 
