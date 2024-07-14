@@ -180,9 +180,10 @@ Dot --> Score
 - InfoNCE Loss
 - 3-part Hinge Loss
 
-# Interaction
+# Metrics
 
 - [Is Cosine-Similarity of Embeddings Really About Similarity?](https://arxiv.org/abs/2403.05440)
+- [VRSD Rethinking Similarity and Diversity for Retrieval in Large Language Models](https://arxiv.org/abs/2407.04573)
 
 # Sparse vs. Dense Retrieval
 
