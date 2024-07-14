@@ -8,15 +8,6 @@
 - [Contrastive Representation Learning | Lil'Log ](https://lilianweng.github.io/posts/2021-05-31-contrastive/)
 - [Semantic Models for the First-stage Retrieval A Comprehensive Review](https://arxiv.org/abs/2103.04831)
 
-# Overview
-
-- How do we represent texts?
-  - How do we fine-tune transformers?
-  - How do we represent queries?
-  - How do we represent products?
-- How do we select positives and negatives?
-- What loss do we use?
-
 # Text Representation
 
 ## Transformers (BERT)
@@ -184,6 +175,10 @@ Dot --> Score
 
 - [Is Cosine-Similarity of Embeddings Really About Similarity?](https://arxiv.org/abs/2403.05440)
 - [VRSD Rethinking Similarity and Diversity for Retrieval in Large Language Models](https://arxiv.org/abs/2407.04573)
+
+# Robustness
+
+- [Robust Neural Information Retrieval An Adversarial and Out-of-distribution Perspective](https://arxiv.org/abs/2407.06992)
 
 # Sparse vs. Dense Retrieval
 
