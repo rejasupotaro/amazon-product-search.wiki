@@ -180,6 +180,10 @@ Dot --> Score
 
 - [Robust Neural Information Retrieval An Adversarial and Out-of-distribution Perspective](https://arxiv.org/abs/2407.06992)
 
+# Representation Learning
+
+- [Unsupervised multi-modal representation learning for high quality retrieval of similar products at e-commerce scale](https://www.amazon.science/publications/unsupervised-multi-modal-representation-learning-for-high-quality-retrieval-of-similar-products-at-e-commerce-scale)
+
 # Sparse vs. Dense Retrieval
 
 [Are We There Yet? A Decision Framework for Replacing Term Based Retrieval with Dense Retrieval Systems (2022)](https://arxiv.org/abs/2206.12993)
