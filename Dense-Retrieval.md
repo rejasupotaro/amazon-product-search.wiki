@@ -179,6 +179,7 @@ Dot --> Score
 # Robustness
 
 - [Robust Neural Information Retrieval An Adversarial and Out-of-distribution Perspective](https://arxiv.org/abs/2407.06992)
+- [More Robust Dense Retrieval with Contrastive Dual Learning](https://arxiv.org/abs/2107.07773)
 
 # Multi-Modality
 
